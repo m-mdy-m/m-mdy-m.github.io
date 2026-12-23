@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@layouts/Layout.astro';
+const releaseUrl='https://github.com/papyrxis/papers/releases/tag/latest-pre-release';
+const sourceUrl='https://github.com/papyrxis/papers/tree/main/booklets/01-data-and-the-physical-world-from-meaning-to-realization';
+const arlizUrl='https://github.com/papyrxis/Arliz';
+---
+<BaseLayout title="کتاب‌ها" description="کتاب‌ها و آثار بلند مهدی مامشلی.">
+<header class="page-header"><p class="page-eyebrow">نوشتار / انتشار</p><h1>کتاب‌ها</h1><p>کتاب‌ها، نسخه‌های پیش‌انتشار و پروژه‌های نوشتاری.</p></header>
+<article class="book-feature"><p class="page-eyebrow">ARLIZ / انتشار زنده</p><h2>داده و جهان فیزیکی</h2><p class="book-subtitle">از معنا تا تحقق فیزیکی</p>
+<p class="book-description">اثری دوزبانه درباره رابطه میان حالت‌های فیزیکی، داده، نشانه‌ها و بازنمایی، اطلاعات ریاضی، سیگنال‌ها و تحقق فیزیکی.</p>
+<div class="book-meta"><span>بخشی از <a href={arlizUrl} target="_blank" rel="noreferrer">ARLIZ ↗</a></span><span>نسخه پیش‌انتشار زنده</span><span data-release-date>در حال بررسی آخرین انتشار…</span></div>
+<div class="book-downloads" data-release-assets aria-live="polite"><p class="empty-note">در حال بارگذاری نسخه‌های PDF…</p></div>
+<div class="book-links"><a href={sourceUrl} target="_blank" rel="noreferrer">سورس LaTeX ↗</a><a href={releaseUrl} target="_blank" rel="noreferrer">آخرین انتشار ↗</a></div></article></BaseLayout>
+<script>
+const container=document.querySelector('[data-release-assets]'), dateNode=document.querySelector('[data-release-date]');
+const api='https://api.github.com/repos/papyrxis/papers/releases/tags/latest-pre-release', page='https://github.com/papyrxis/papers/releases/tag/latest-pre-release';
+async function load(){if(!container)return;try{const response=await fetch(api,{headers:{Accept:'application/vnd.github+json'}});if(!response.ok)throw new Error('Release unavailable');const release=await response.json();const assets=(release.assets||[]).filter(a=>a.name.startsWith('01-data-and-the-physical-world-from-meaning-to-realization--')&&a.name.toLowerCase().endsWith('.pdf')&&(a.name.includes('--en--')||a.name.includes('--fa--'))).sort((a,b)=>a.name.localeCompare(b.name));if(dateNode&&release.published_at)dateNode.textContent='آخرین به‌روزرسانی: '+new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(release.published_at));container.replaceChildren();if(!assets.length){const p=document.createElement('p');p.className='empty-note';p.textContent='در آخرین انتشار، نسخه PDF منطبقی پیدا نشد.';container.append(p);return;}for(const asset of assets){const a=document.createElement('a'),name=document.createElement('span'),size=document.createElement('small');a.className='book-download';a.href=asset.browser_download_url;a.target='_blank';a.rel='noreferrer';name.textContent=asset.name.includes('--en--')?'نسخه انگلیسی PDF':'نسخه فارسی PDF';size.textContent=(asset.size/1048576).toFixed(1)+' MB ↓';a.append(name,size);container.append(a);}}catch{container.replaceChildren();const p=document.createElement('p'),a=document.createElement('a');p.className='empty-note';p.append(document.createTextNode('بارگذاری پیوندهای PDF ممکن نشد. '));a.href=page;a.target='_blank';a.rel='noreferrer';a.textContent='آخرین انتشار ↗';p.append(a);container.append(p);if(dateNode)dateNode.textContent='اطلاعات انتشار در دسترس نیست';}}
+void load();
+</script>
