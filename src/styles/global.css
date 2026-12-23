@@ -747,8 +747,8 @@ a:hover { color: var(--text); }
     box-shadow .4s ease;
 }
 @keyframes bubble-ring-breathe {
-  0%, 100% { inset: 3px; opacity: .68; }
-  50% { inset: 1px; opacity: 1; }
+  0%, 100% { opacity: .62; }
+  50% { opacity: .95; }
 }
 .portrait-bubble::before {
   position: absolute;
@@ -831,7 +831,7 @@ a:hover { color: var(--text); }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-copy, .home-portrait, .portrait-bubble { animation: none !important; }
+  .home-copy, .home-portrait, .portrait-bubble, .portrait-bubble::before { animation: none !important; }
   .portrait-bubble, .portrait-bubble::before, .portrait-bubble::after,
   .portrait-bubble img { transition: none !important; }
 }
