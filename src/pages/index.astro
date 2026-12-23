@@ -1,13 +1,5 @@
 ---
 import BaseLayout from '@layouts/Layout.astro';
-const projects = [
-  { name: 'GlandJS', description: 'An event-driven Node.js framework.', meta: 'TypeScript · Framework', href: '/projects/glandjs' },
-  { name: 'CDIN', description: 'A modular, cross-platform editor.', meta: 'C · Lua · Editor', href: '/projects/cdin' },
-  { name: 'IDIOS', description: 'A local-first personal workspace.', meta: 'Go · TypeScript', href: '/projects/idios' },
-  { name: 'XORON5', description: 'An experimental operating system.', meta: 'C · Assembly', href: '/projects/xoron5' },
-  { name: 'ZINX', description: 'A small native systems-language design.', meta: 'Language design', href: '/projects/zinx' },
-  { name: 'log.c', description: 'A C11 logging library.', meta: 'C11 · Library', href: '/projects/log-c' },
-];
 ---
 <BaseLayout title="Home">
   <section class="home-intro">
@@ -16,22 +8,16 @@ const projects = [
     <p class="lead">I work on systems software, backend architecture, and developer tools. Most of my projects start with a simple question: how does this actually work?</p>
     <p class="sublead">Also known as Genix.</p>
     <div class="home-actions">
-      <a class="small-button" href="/projects">Projects</a>
+      <a class="small-button" href="/projects">Explore projects</a>
       <a class="small-button" href="/books">Books & writing</a>
-      <a class="small-button" href="mailto:bitsgenix@gmail.com">Email</a>
+      <a class="small-button" href="mailto:bitsgenix@gmail.com">Get in touch</a>
     </div>
-    <div class="home-links">
+    <div class="home-links" aria-label="External profiles">
       <a href="https://github.com/m-mdy-m" target="_blank" rel="noreferrer">GitHub ↗</a>
       <a href="https://www.npmjs.com/~medishns" target="_blank" rel="noreferrer">npm ↗</a>
       <a href="https://hub.docker.com/u/bitsgenix" target="_blank" rel="noreferrer">Docker Hub ↗</a>
       <a href="https://dev.to/m__mdy__m" target="_blank" rel="noreferrer">DEV ↗</a>
       <a href="https://orcid.org/0009-0003-9739-7736" target="_blank" rel="noreferrer">ORCID ↗</a>
-    </div>
-  </section>
-  <section class="home-projects">
-    <div class="section-heading"><h2>Selected projects</h2><a href="/projects">All projects →</a></div>
-    <div class="tile-grid">
-      {projects.map((project) => <a class="project-tile" href={project.href}><div><strong>{project.name}</strong><p>{project.description}</p></div><span>{project.meta}</span></a>)}
     </div>
   </section>
 </BaseLayout>
