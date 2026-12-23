@@ -9,16 +9,21 @@ export async function getStaticPaths() {
 
   const buildPath = async (project) => {
     const defaultBranch = project.defaultBranch || 'main';
-    const repositoryRoot = \`https://github.com/\${project.owner}/\${project.repo}/blob/\${defaultBranch}/\`;
+    const repositoryRoot =
+      'https://github.com/' + project.owner + '/' + project.repo + '/blob/' + defaultBranch + '/';
 
-    let readme = \`# \${project.name}\n\n\${project.description}\n\nREADME is not available in this build. Open the source repository to see the latest documentation.\`;
+    let readme =
+      '# ' + project.name + '\n\n' +
+      project.description + '\n\n' +
+      'README is not available in this build. Open the source repository to see the latest documentation.';
 
     // README files are fetched from raw.githubusercontent.com, not the
     // GitHub REST API, and only when live repository metadata is available.
     if (project.apiAvailable) {
       try {
         const response = await fetch(
-          \`https://raw.githubusercontent.com/\${project.owner}/\${project.repo}/\${defaultBranch}/README.md\`,
+          'https://raw.githubusercontent.com/' + project.owner + '/' +
+            project.repo + '/' + defaultBranch + '/README.md',
           { signal: AbortSignal.timeout(15_000) }
         );
         if (response.ok) readme = await response.text();
@@ -35,7 +40,10 @@ export async function getStaticPaths() {
 
         if (isImage && resolved.hostname === 'github.com') {
           const match = resolved.pathname.match(/^\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/);
-          if (match) return \`https://raw.githubusercontent.com/\${match[1]}/\${match[2]}/\${match[3]}/\${match[4]}\`;
+          if (match) {
+            return 'https://raw.githubusercontent.com/' +
+              match[1] + '/' + match[2] + '/' + match[3] + '/' + match[4];
+          }
         }
         return resolved.href;
       } catch {
@@ -59,12 +67,12 @@ export async function getStaticPaths() {
       .replace(/\s+(href|src)\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/gi, (_match, attribute, _quoted, doubleValue, singleValue, bareValue) => {
         const value = doubleValue ?? singleValue ?? bareValue ?? '';
         const url = safeHref(value, attribute.toLowerCase() === 'src');
-        return \` \${attribute.toLowerCase()}="\${escapeAttribute(url)}"\`;
+        return ' ' + attribute.toLowerCase() + '="' + escapeAttribute(url) + '"';
       })
       .replace(/<a\b([^>]*)>/gi, (_match, attributes) => {
         const withoutTarget = attributes.replace(/\s+target\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
         const withoutRel = withoutTarget.replace(/\s+rel\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
-        return \`<a\${withoutRel} target="_blank" rel="noopener noreferrer">\`;
+        return '<a' + withoutRel + ' target="_blank" rel="noopener noreferrer">';
       });
 
     const renderer = new marked.Renderer();
@@ -74,14 +82,15 @@ export async function getStaticPaths() {
     };
     renderer.link = (token) => {
       const href = escapeAttribute(safeHref(token.href ?? ''));
-      const title = token.title ? \` title="\${escapeAttribute(token.title)}"\` : '';
-      return \`<a href="\${href}"\${title} target="_blank" rel="noopener noreferrer">\${token.text ?? ''}</a>\`;
+      const title = token.title ? ' title="' + escapeAttribute(token.title) + '"' : '';
+      return '<a href="' + href + '"' + title + ' target="_blank" rel="noopener noreferrer">' +
+        (token.text ?? '') + '</a>';
     };
     renderer.image = (token) => {
       const src = escapeAttribute(safeHref(token.href ?? '', true));
       const alt = escapeAttribute(token.text ?? '');
-      const title = token.title ? \` title="\${escapeAttribute(token.title)}"\` : '';
-      return \`<img src="\${src}" alt="\${alt}"\${title} loading="lazy">\`;
+      const title = token.title ? ' title="' + escapeAttribute(token.title) + '"' : '';
+      return '<img src="' + src + '" alt="' + alt + '"' + title + ' loading="lazy">';
     };
 
     const html = marked.parse(readme, { renderer, gfm: true, breaks: false });
@@ -127,15 +136,15 @@ const repoUrl = project.htmlUrl;
 
     <div class="github-activity-grid">
       <section class="github-panel">
-        <header><h2>Issues</h2><a href={\`\${repoUrl}/issues\`} target="_blank" rel="noreferrer">Open issues ↗</a></header>
+        <header><h2>Issues</h2><a href={repoUrl + '/issues'} target="_blank" rel="noreferrer">Open issues ↗</a></header>
         <p>Browse current issues and discussions in the source repository.</p>
       </section>
       <section class="github-panel">
-        <header><h2>Pull requests</h2><a href={\`\${repoUrl}/pulls\`} target="_blank" rel="noreferrer">Open pull requests ↗</a></header>
+        <header><h2>Pull requests</h2><a href={repoUrl + '/pulls'} target="_blank" rel="noreferrer">Open pull requests ↗</a></header>
         <p>See proposed changes and ongoing contributions on GitHub.</p>
       </section>
       <section class="github-panel github-branches">
-        <header><h2>Branches</h2><a href={\`\${repoUrl}/branches\`} target="_blank" rel="noreferrer">Browse branches ↗</a></header>
+        <header><h2>Branches</h2><a href={repoUrl + '/branches'} target="_blank" rel="noreferrer">Browse branches ↗</a></header>
         <div class="branch-list"><span>Default branch: {project.defaultBranch}</span></div>
       </section>
     </div>
