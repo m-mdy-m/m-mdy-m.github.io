@@ -6,7 +6,7 @@ status: "in-progress"
 repository: "https://github.com/papyrxis/mathesis"
 pdf: "https://github.com/papyrxis/mathesis"
 tags: ['Math', 'Mathematics']
-cover: https://github.com/m-mdy-m/algorithms-data-structures/blob/main/books/books/MATHESIS/cover.svg
+cover: https://raw.githubusercontent.com/papyrxis/mathesis/main/cover.svg
 ---
 
 # MATHESIS: The Mathematical Foundations of Computing
