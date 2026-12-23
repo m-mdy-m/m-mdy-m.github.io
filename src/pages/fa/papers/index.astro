@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+const papers = await getCollection('papers');
+---
+<BaseLayout title="مقاله‌های پژوهشی" description="فهرست مقاله‌ها و جستارهای پژوهشی.">
+  <header class="page-header">
+    <p class="page-eyebrow">پژوهش و جستارهای فنی</p>
+    <h1>مقاله‌های پژوهشی</h1>
+    <p>فهرست نوشته‌های پژوهشی و فنی. عنوان، چکیده و کلیدواژه‌ها مطابق نسخهٔ اصلی نگه داشته شده‌اند تا دقت علمی و امکان ارجاع حفظ شود.</p>
+  </header>
+  <section class="content-section">
+    <div class="simple-list">
+      {papers.map((paper) => {
+        const marker = '/papers/tree/main/papers/';
+        const markerIndex = paper.data.repository.indexOf(marker);
+        const slug = markerIndex >= 0 ? paper.data.repository.slice(markerIndex + marker.length) : paper.id;
+        return <article class="simple-row">
+          <h2><a href={'/fa/papers/' + slug}><bdi dir="auto">{paper.data.title}</bdi></a></h2>
+          <p dir="auto">{paper.data.abstract}</p>
+          <div class="row-meta"><bdi>{paper.data.status}</bdi> · {paper.data.date ? new Date(paper.data.date).toLocaleDateString('fa-IR') : 'بدون تاریخ'}</div>
+          <div class="row-meta" dir="auto">{paper.data.keywords.join(' · ')}</div>
+          <div class="row-meta"><a href={paper.data.repository} target="_blank" rel="noreferrer">متن و منابع در GitHub ↗</a>{paper.data.pdf && <> · <a href={paper.data.pdf} target="_blank" rel="noreferrer">نسخهٔ PDF ↗</a></>}</div>
+        </article>;
+      })}
+    </div>
+  </section>
+  <div class="home-links">
+    <a href="https://github.com/papyrxis/papers" target="_blank" rel="noreferrer">فضای نشر Papyrxis ↗</a>
+    <a href="https://orcid.org/0009-0003-9739-7736" target="_blank" rel="noreferrer">ORCID ↗</a>
+  </div>
+</BaseLayout>

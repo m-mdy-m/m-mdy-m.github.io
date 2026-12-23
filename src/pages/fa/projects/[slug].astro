@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@layouts/Layout.astro';
+import { getPortfolioGroups } from '../../../utils/github';
+export async function getStaticPaths() {
+  const groups = await getPortfolioGroups();
+  return groups.flatMap((group) => group.repositories.map((project) => ({ params: { slug: project.slug }, props: { project } })));
+}
+const { project } = Astro.props;
+const repositoryUrl = 'https://github.com/' + project.owner + '/' + project.repo;
+---
+<BaseLayout title={project.name} description={project.description}>
+  <a class="back-link" href="/fa/projects">← بازگشت به فهرست پروژه‌ها</a>
+  <header class="page-header">
+    <p class="page-eyebrow">مخزن GitHub · <span dir="ltr">{project.fullName}</span></p>
+    <h1>{project.name}</h1>
+    <p dir="auto">{project.description}</p>
+  </header>
+  <div class="project-meta-line">
+    {project.language && <span><bdi>{project.language}</bdi></span>}
+    <span>{project.stars.toLocaleString('fa-IR')} ستاره</span>
+    <span>{project.forks.toLocaleString('fa-IR')} انشعاب</span>
+    <span><bdi>{project.status}</bdi></span>
+    <span><bdi>{project.role}</bdi></span>
+    {project.archived && <span>بایگانی‌شده</span>}
+  </div>
+  {project.tags.length > 0 && <div class="home-links">{project.tags.map((tag) => <span><bdi>{tag}</bdi></span>)}</div>}
+  <article class="article-content">
+    <p>این صفحه اطلاعات عمومی همان مخزن را از GitHub نمایش می‌دهد. برای راهنمای نصب، نمونه‌کدها، جزئیات فنی و آخرین تغییرات، مستندات خود پروژه را ببین.</p>
+    <p><a href={repositoryUrl} target="_blank" rel="noreferrer">باز کردن مخزن و مستندات در GitHub ↗</a></p>
+  </article>
+  <div class="home-links"><a href="/fa/projects">بازگشت به همهٔ پروژه‌ها</a></div>
+</BaseLayout>

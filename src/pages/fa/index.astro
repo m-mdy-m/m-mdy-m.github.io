@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@layouts/Layout.astro';
+---
+<BaseLayout title="خانه" description="وب‌سایت شخصی مهدی مامشلی؛ برنامه‌نویس و سازندهٔ پروژه‌های متن‌باز.">
+  <section class="home-intro">
+    <div class="home-copy">
+      <p class="eyebrow">برنامه‌نویس · سازندهٔ پروژه‌های متن‌باز</p>
+      <h1>مهدی مامشلی</h1>
+      <p class="lead">از نرم‌افزارهای سیستمی و بک‌اند تا ابزارهای توسعه کار می‌کنم. معمولاً یک پروژه برایم با یک سؤال شروع می‌شود: این چیز واقعاً چطور کار می‌کند؟</p>
+      <p class="sublead">شاید من را با نام Genix بشناسی.</p>
+      <div class="home-actions">
+        <a class="small-button" href="/fa/projects">پروژه‌ها</a>
+        <a class="small-button" href="/fa/books">کتاب‌ها و نوشته‌ها</a>
+        <a class="small-button" href="mailto:bitsgenix@gmail.com">تماس با من</a>
+      </div>
+      <div class="home-links" aria-label="صفحه‌های دیگر">
+        <a href="https://github.com/m-mdy-m" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="https://www.npmjs.com/~medishns" target="_blank" rel="noreferrer">npm ↗</a>
+        <a href="https://hub.docker.com/u/bitsgenix" target="_blank" rel="noreferrer">Docker Hub ↗</a>
+        <a href="https://dev.to/m__mdy__m" target="_blank" rel="noreferrer">DEV ↗</a>
+        <a href="https://orcid.org/0009-0003-9739-7736" target="_blank" rel="noreferrer">ORCID ↗</a>
+      </div>
+    </div>
+    <figure class="home-portrait">
+      <div class="portrait-card"><div class="portrait-image">
+        <img src="/images/author-photo.jpg" alt="مهدی در کودکی" width="780" height="585" fetchpriority="high" />
+      </div></div>
+      <figcaption>
+        <span class="portrait-caption-title">قبل از اولین کامیت</span>
+        <span class="portrait-caption-meta">آرشیو شخصی · ۰۱</span>
+      </figcaption>
+    </figure>
+  </section>
+</BaseLayout>

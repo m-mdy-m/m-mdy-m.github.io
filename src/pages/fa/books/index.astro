@@ -1,0 +1,114 @@
+---
+import BaseLayout from '@layouts/Layout.astro';
+const releaseUrl = 'https://github.com/papyrxis/papers/releases/tag/latest-pre-release';
+const sourceUrl = 'https://github.com/papyrxis/papers/tree/main/booklets/01-data-and-the-physical-world-from-meaning-to-realization';
+---
+<BaseLayout title="کتاب‌ها" description="کتاب‌ها و پروژه‌های نوشتاری مهدی مامشلی؛ از داده و سخت‌افزار تا ریاضیات و تحلیل الگوریتم.">
+  <header class="page-header">
+    <p class="page-eyebrow">کتاب‌ها و پروژه‌های نوشتاری</p>
+    <h1>کتابخانه</h1>
+    <p>این‌ها فقط چند عنوان برای نمایش نیستند؛ هرکدام تلاشی‌اند برای فهمیدن یک موضوع از پایه و ساختن تصویری منسجم از آن.</p>
+  </header>
+
+  <article class="book-feature">
+    <p class="page-eyebrow">نسخهٔ در حال انتشار · دوزبانه</p>
+    <h2>داده و جهان فیزیکی</h2>
+    <p class="book-subtitle">از معنا تا تحقق فیزیکی</p>
+    <p class="book-description">این کتاب از یک پرسش بنیادی شروع می‌کند: داده چه نسبتی با جهان واقعی دارد؟ مسیر بحث از حالت‌های فیزیکی و حامل‌ها می‌گذرد، به نشانه و بازنمایی می‌رسد و بعد سراغ اطلاعات ریاضی و شرایط تحقق فیزیکی اطلاعات می‌رود. تلاش کتاب این است که مرز میان معنا، نمایش و خودِ داده روشن بماند.</p>
+    <div class="book-meta">
+      <span>بخشی از مجموعهٔ <a href="https://github.com/papyrxis/Arliz" target="_blank" rel="noreferrer">ARLIZ ↗</a></span>
+      <span>نسخهٔ پیش‌انتشار؛ باز و در حال بازبینی</span>
+      <span data-release-date>در حال بررسی آخرین نسخه…</span>
+    </div>
+    <div class="book-downloads" data-release-assets aria-live="polite">
+      <p class="empty-note">در حال دریافت پیوند نسخه‌های PDF…</p>
+    </div>
+    <div class="book-links">
+      <a href={sourceUrl} target="_blank" rel="noreferrer">متن و کد منبع LaTeX ↗</a>
+      <a href={releaseUrl} target="_blank" rel="noreferrer">صفحهٔ انتشارها ↗</a>
+    </div>
+  </article>
+
+  <section class="content-section">
+    <h2>دیگر کتاب‌ها</h2>
+    <div class="simple-list">
+      <article class="simple-row">
+        <p class="page-eyebrow">سه جلد · در حال نگارش</p>
+        <h2><a href="https://github.com/papyrxis/Arliz" target="_blank" rel="noreferrer">ARLIZ — از صفر تا آرایه ↗</a></h2>
+        <p>یک مسیر پیوسته از فیزیک نیمه‌رساناها و منطق دیجیتال تا معماری پردازنده، حافظه و ساختمان داده. نقطهٔ شروعش یک سؤال ساده دربارهٔ آرایه بود؛ اما برای پاسخ دقیق، باید لایه‌های زیرین محاسبه را هم شناخت.</p>
+        <div class="row-meta">ساختمان داده · معماری کامپیوتر · منطق دیجیتال · اصول بنیادین</div>
+      </article>
+      <article class="simple-row">
+        <p class="page-eyebrow">نسخهٔ زنده · در حال تکمیل</p>
+        <h2><a href="https://github.com/papyrxis/art-of-algorithms-analysis" target="_blank" rel="noreferrer">هنر تحلیل الگوریتم‌ها ↗</a></h2>
+        <p>به‌جای حفظ کردن چند قاعده برای محاسبهٔ پیچیدگی، این کتاب سراغ چرایی و روش اثبات می‌رود: از نمادگذاری مجانبی و روابط بازگشتی تا تحلیل سرشکن، احتمال و نظریهٔ پیچیدگی.</p>
+        <div class="row-meta">الگوریتم‌ها · ریاضیات گسسته · تحلیل و اثبات</div>
+      </article>
+      <article class="simple-row">
+        <p class="page-eyebrow">نسخهٔ زنده · در حال نگارش</p>
+        <h2><a href="https://github.com/papyrxis/mathesis" target="_blank" rel="noreferrer">MATHESIS — مبانی ریاضی محاسبات ↗</a></h2>
+        <p>تلاشی برای روایت ریاضیات از دل مسئله‌هایی که باعث شکل‌گیری ایده‌ها شدند؛ از منطق و نظریهٔ مجموعه‌ها تا جبر، نظریهٔ اعداد، ریاضیات گسسته، احتمال و زبان‌های صوری.</p>
+        <div class="row-meta">ریاضیات · مبانی علوم کامپیوتر · منطق</div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+const container = document.querySelector('[data-release-assets]');
+const dateNode = document.querySelector('[data-release-date]');
+const api = 'https://api.github.com/repos/papyrxis/papers/releases/tags/latest-pre-release';
+const releasePage = 'https://github.com/papyrxis/papers/releases/tag/latest-pre-release';
+const prefix = '01-data-and-the-physical-world-from-meaning-to-realization--';
+
+async function loadEditions() {
+  if (!container) return;
+  try {
+    const response = await fetch(api, { headers: { Accept: 'application/vnd.github+json' } });
+    if (!response.ok) throw new Error('Release unavailable');
+    const release = await response.json();
+    const assets = (release.assets || [])
+      .filter((asset) => asset.name.startsWith(prefix) && asset.name.toLowerCase().endsWith('.pdf') && (asset.name.includes('--en--') || asset.name.includes('--fa--')))
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+    if (dateNode && release.published_at) {
+      dateNode.textContent = 'آخرین به‌روزرسانی: ' + new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(release.published_at));
+    }
+    container.replaceChildren();
+    if (!assets.length) {
+      const note = document.createElement('p');
+      note.className = 'empty-note';
+      note.textContent = 'در آخرین انتشار، نسخهٔ PDF منطبقی پیدا نشد.';
+      container.append(note);
+      return;
+    }
+    for (const asset of assets) {
+      const link = document.createElement('a');
+      const name = document.createElement('span');
+      const size = document.createElement('small');
+      link.className = 'book-download';
+      link.href = asset.browser_download_url;
+      link.target = '_blank';
+      link.rel = 'noreferrer';
+      name.textContent = asset.name.includes('--fa--') ? 'دریافت نسخهٔ فارسی PDF' : 'دریافت نسخهٔ انگلیسی PDF';
+      size.textContent = (asset.size / 1048576).toFixed(1) + ' MB ↓';
+      link.append(name, size);
+      container.append(link);
+    }
+  } catch {
+    container.replaceChildren();
+    const note = document.createElement('p');
+    const link = document.createElement('a');
+    note.className = 'empty-note';
+    note.append(document.createTextNode('دریافت پیوندها ممکن نشد. نسخه‌ها را در '));
+    link.href = releasePage;
+    link.target = '_blank';
+    link.rel = 'noreferrer';
+    link.textContent = 'صفحهٔ آخرین انتشارها';
+    note.append(link, document.createTextNode(' ببین.'));
+    container.append(note);
+    if (dateNode) dateNode.textContent = 'اطلاعات انتشار در دسترس نیست';
+  }
+}
+void loadEditions();
+</script>

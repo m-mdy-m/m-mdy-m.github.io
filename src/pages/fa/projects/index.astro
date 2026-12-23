@@ -1,0 +1,71 @@
+---
+import BaseLayout from '@layouts/Layout.astro';
+import { getPortfolioGroups } from '../../../utils/github';
+const groups = await getPortfolioGroups();
+const order = ['cdin-editor', 'glandjs', 'm-mdy-m', 'papyrxis'];
+const ordered = [...groups].sort((a, b) => {
+  const x = a.kind === 'personal' ? 'm-mdy-m' : a.account.toLowerCase();
+  const y = b.kind === 'personal' ? 'm-mdy-m' : b.account.toLowerCase();
+  return order.indexOf(x) - order.indexOf(y);
+});
+const total = groups.reduce((n, group) => n + group.repositories.length, 0);
+const personal = groups.find((group) => group.kind === 'personal')?.repositories.length ?? 0;
+const organizations = groups.filter((group) => group.kind === 'organization').length;
+const fmt = (n: number) => n.toLocaleString('fa-IR');
+---
+<BaseLayout title="پروژه‌ها" description="فهرست زندهٔ مخزن‌های عمومی حساب شخصی و سازمان‌های مرتبط.">
+  <header class="page-header project-index-header">
+    <p class="page-eyebrow">ساختن، آزمودن، به‌اشتراک‌گذاشتن</p>
+    <h1>پروژه‌ها</h1>
+    <p>مخزن‌های عمومی حساب شخصی و سازمان‌های مرتبط را اینجا یک‌جا می‌بینی. فهرست، توضیحات و آمار از GitHub دریافت می‌شوند؛ بنابراین اطلاعات هر مخزن همان چیزی است که در منبع اصلی ثبت شده است.</p>
+    <div class="repo-summary" aria-label="خلاصهٔ مخزن‌ها">
+      <span><strong>{fmt(total)}</strong> مخزن عمومی</span>
+      <span><strong>{fmt(personal)}</strong> در حساب شخصی</span>
+      <span><strong>{fmt(organizations)}</strong> سازمان</span>
+    </div>
+  </header>
+  <section class="repo-browser" aria-label="مرور مخزن‌ها بر اساس حساب">
+    <p class="repo-browser-label">انتخاب حساب یا سازمان</p>
+    <div class="repo-groups">
+      {ordered.map((group) => (
+        <details class="repo-group" name="repository-account">
+          <summary class="repo-group-header">
+            <span class="repo-group-name">{group.kind === 'personal' ? 'حساب شخصی' : group.account}</span>
+            <span class="repo-group-count">{fmt(group.repositories.length)}</span>
+            <span class="repo-group-indicator" aria-hidden="true">+</span>
+          </summary>
+          <div class="repo-group-panel">
+            <div class="repo-panel-heading">
+              <div>
+                <p class="page-eyebrow">{group.kind === 'personal' ? 'مخزن‌های حساب شخصی' : 'مخزن‌های سازمانی'}</p>
+                <h2>{group.kind === 'personal' ? 'مهدی مامشلی' : group.account}</h2>
+              </div>
+              <a class="repo-group-github" href={'https://github.com/' + group.account} target="_blank" rel="noreferrer">نمایش حساب در GitHub ↗</a>
+            </div>
+            <div class="repo-list">
+              {group.repositories.map((project) => (
+                <a class="repo-row" href={'/fa/projects/' + project.slug}>
+                  <div class="repo-main">
+                    <div class="repo-name-line">
+                      <h3>{project.name}</h3>
+                      {project.archived && <span class="repo-status">بایگانی‌شده</span>}
+                    </div>
+                    <p class="repo-description" dir="auto">{project.description}</p>
+                    <span class="repo-full-name" dir="ltr">{project.fullName}</span>
+                  </div>
+                  <div class="repo-stats" aria-label="آمار مخزن">
+                    <span><strong>{fmt(project.stars)}</strong><small>ستاره</small></span>
+                    <span><strong>{fmt(project.forks)}</strong><small>انشعاب</small></span>
+                    <span class="repo-language"><bdi>{project.language ?? '—'}</bdi></span>
+                  </div>
+                  <span class="repo-open" aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+  <p class="repo-index-note">توضیحات و مشخصات فنی هر مخزن به زبان ثبت‌شده در GitHub نمایش داده می‌شود. فقط مخزن‌های عمومی و غیرفورک در این فهرست هستند.</p>
+</BaseLayout>
