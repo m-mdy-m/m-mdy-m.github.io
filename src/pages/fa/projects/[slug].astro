@@ -15,6 +15,44 @@ const statusLabels: Record<string, string> = {
   Exploration: 'در مرحلهٔ بررسی و ایده‌پردازی',
   Archived: 'بایگانی‌شده',
   'Public repository': 'مخزن عمومی',
+  'Learning project': 'پروژهٔ آموزشی',
+  'Personal configuration': 'پیکربندی شخصی',
+  Documentation: 'مستندات',
+  'Living publication': 'اثر در حال تکمیل',
+  'Personal page': 'صفحهٔ شخصی',
+};
+const tagLabels: Record<string, string> = {
+  'Event-driven': 'رویدادمحور',
+  Framework: 'چارچوب',
+  Editor: 'ویرایشگر',
+  'Cross-platform': 'چندسکویی',
+  Modular: 'ماژولار',
+  'Local-first': 'محلی‌محور',
+  Workspace: 'محیط کاری',
+  Library: 'کتابخانه',
+  Systems: 'سامانه‌ها',
+  Automation: 'خودکارسازی',
+  Build: 'ساخت',
+  'Developer tools': 'ابزارهای توسعه',
+  Tooling: 'ابزارها',
+  Networking: 'شبکه',
+  'Editor tooling': 'ابزارهای ویرایشگر',
+  Embedded: 'نهفته',
+  Simulation: 'شبیه‌سازی',
+  'Product design': 'طراحی محصول',
+  Reading: 'مطالعه',
+  Caching: 'کش',
+  Algorithms: 'الگوریتم‌ها',
+  'Data structures': 'ساختمان داده',
+  Configuration: 'پیکربندی',
+  'Time tracking': 'ثبت زمان',
+  'Technical writing': 'نگارش فنی',
+  Research: 'پژوهش',
+  Publishing: 'انتشار',
+  'Type systems': 'نظام‌های نوع',
+  'Computer science': 'علوم کامپیوتر',
+  'Profile': 'معرفی',
+  'Documentation': 'مستندات',
 };
 const roleLabels: Record<string, string> = {
   'Creator / maintainer': 'سازنده و نگه‌دارنده',
@@ -22,6 +60,7 @@ const roleLabels: Record<string, string> = {
   Contributor: 'مشارکت‌کننده',
   'Organization repository': 'مخزن سازمانی',
   'Personal repository': 'مخزن شخصی',
+  Author: 'نویسنده',
 };
 ---
 <BaseLayout title={project.name} description={project.descriptionFa}>
@@ -39,7 +78,7 @@ const roleLabels: Record<string, string> = {
     <span>{roleLabels[project.role] ?? 'مخزن عمومی'}</span>
     {project.archived && <span>بایگانی‌شده</span>}
   </div>
-  {project.tags.length > 0 && <div class="home-links">{project.tags.map((tag) => <span>{tag}</span>)}</div>}
+  {project.tags.length > 0 && <div class="home-links">{project.tags.map((tag) => <span>{tagLabels[tag] ?? <bdi>{tag}</bdi>}</span>)}</div>}
   <article class="article-content">
     <h2>دربارهٔ این پروژه</h2>
     <p>{project.descriptionFa}</p>
