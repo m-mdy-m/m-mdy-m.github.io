@@ -17,7 +17,7 @@ const nav = [
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#191b1f" />
+  <meta name="theme-color" content="#0d0f12" />
   <meta name="description" content={description} />
   <meta property="og:type" content="website" />
   <meta property="og:title" content={pageTitle} />
@@ -34,7 +34,7 @@ const nav = [
       <nav class="site-nav" aria-label="Main navigation">
         {nav.map((item) => <a href={item.href} aria-current={pathname === item.href || pathname.startsWith(item.href + '/') ? 'page' : undefined}>{item.label}</a>)}
       </nav>
-      <a class="header-link" href="https://github.com/m-mdy-m" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a class="header-link" href="https://github.com/m-mdy-m" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </header>
     <main id="main" class="site-main"><slot /></main>
     <footer class="site-footer">
