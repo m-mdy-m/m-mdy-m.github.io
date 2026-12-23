@@ -29,6 +29,9 @@ jobs:
 
       - run: pnpm build
 
+      - name: Verify generated GitHub statistics
+        run: node scripts/verify-github-stats.mjs
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
