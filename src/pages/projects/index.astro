@@ -3,16 +3,26 @@ import BaseLayout from '@layouts/Layout.astro';
 import { projects } from '../../data/projects';
 ---
 <BaseLayout title="Projects" description="Selected repositories and open-source projects by Mahdi Mamashli.">
-  <div class="page-scroll">
-    <header class="page-intro"><div><div class="kicker">~/repositories</div><h1>Projects & repositories</h1><p>A working index of selected projects. Open a repository to browse its README, metadata, source link, and project notes.</p></div><a class="retro-button" href="https://github.com/m-mdy-m?tab=repositories" target="_blank" rel="noreferrer">[ ALL GITHUB REPOS ↗ ]</a></header>
-    <div class="panel"><div class="panel-head"><span>repositories / selected</span><span>{projects.length} entries</span></div><div class="panel-body"><div class="project-grid">
-      {projects.map((p,i)=><a class="tile project-tile" href={`/projects/${p.slug}`} data-reveal><div><span class="tile-index">{String(i+1).padStart(2,'0')} / {p.owner}</span><div class="tile-title">{p.name}</div><div class="tile-desc">{p.description}</div></div><div class="tile-foot"><span>{p.language}</span><span>{p.status}</span></div></a>)}
-    </div></div></div>
-    <div class="section-label">Organization spaces</div><div class="org-grid">
-      <a class="org-tile" href="https://github.com/glandjs"><strong>glandjs</strong><span>Frameworks and packages ↗</span></a>
-      <a class="org-tile" href="https://github.com/cdin-editor"><strong>cdin-editor</strong><span>Editor ecosystem ↗</span></a>
-      <a class="org-tile" href="https://github.com/papyrxis"><strong>papyrxis</strong><span>Books and papers ↗</span></a>
-      <a class="org-tile" href="https://github.com/medishen"><strong>medishen</strong><span>Packages and tools ↗</span></a>
+  <header class="page-header">
+    <p class="page-eyebrow">Open source / selected work</p>
+    <h1>Projects</h1>
+    <p>A selection of frameworks, systems projects, libraries, and developer tools. Each project has its own page with repository details and README.</p>
+  </header>
+  <section class="content-section">
+    <div class="project-grid">
+      {projects.map((project) => <a class="project-card" href={`/projects/${project.slug}`}>
+        <div><h2>{project.name}</h2><p>{project.description}</p></div>
+        <div class="project-meta"><span>{project.language}</span><span>{project.status}</span></div>
+      </a>)}
     </div>
-  </div>
+  </section>
+  <section class="content-section">
+    <h2>Organizations</h2>
+    <div class="org-grid">
+      <a class="org-card" href="https://github.com/glandjs" target="_blank" rel="noreferrer"><strong>GlandJS</strong><span>Frameworks and packages ↗</span></a>
+      <a class="org-card" href="https://github.com/cdin-editor" target="_blank" rel="noreferrer"><strong>CDIN Editor</strong><span>Editor ecosystem ↗</span></a>
+      <a class="org-card" href="https://github.com/papyrxis" target="_blank" rel="noreferrer"><strong>Papyrxis</strong><span>Books and papers ↗</span></a>
+      <a class="org-card" href="https://github.com/medishen" target="_blank" rel="noreferrer"><strong>Medishen</strong><span>Packages and tools ↗</span></a>
+    </div>
+  </section>
 </BaseLayout>

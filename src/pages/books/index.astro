@@ -2,16 +2,47 @@
 import BaseLayout from '@layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 const books = await getCollection('books');
-const extra = [
- {title:'Data and the Physical World',subtitle:'From Meaning to Realization',description:'A bilingual work tracing data from physical states and carriers through signs, representation, mathematical information, and physical realization.',status:'Living pre-release',repository:'https://github.com/papyrxis/papers/tree/main/booklets/01-data-and-the-physical-world-from-meaning-to-realization',tags:['Data','Information theory','Representation','Bilingual EN / FA'],links:[['EN PDF','https://github.com/papyrxis/papers/releases/download/latest-pre-release/01-data-and-the-physical-world-from-meaning-to-realization--en--Mamashli-Data-and-the-Physical-World-EN-133c75fde979.pdf'],['FA PDF','https://github.com/papyrxis/papers/releases/download/latest-pre-release/01-data-and-the-physical-world-from-meaning-to-realization--fa--Mamashli-Data-and-the-Physical-World-FA-aeb8fecd2080.pdf']]}
-];
+const dataBook = {
+  title: 'Data and the Physical World',
+  subtitle: 'From Meaning to Realization',
+  description: 'A bilingual book exploring physical states, data, signs and representation, mathematical information, signals, and physical realization.',
+  status: 'Living pre-release',
+  repository: 'https://github.com/papyrxis/papers/tree/main/booklets/01-data-and-the-physical-world-from-meaning-to-realization',
+  editions: [
+    ['English PDF', 'https://github.com/papyrxis/papers/releases/download/latest-pre-release/01-data-and-the-physical-world-from-meaning-to-realization--en--Mamashli-Data-and-the-Physical-World-EN-133c75fde979.pdf'],
+    ['Persian PDF', 'https://github.com/papyrxis/papers/releases/download/latest-pre-release/01-data-and-the-physical-world-from-meaning-to-realization--fa--Mamashli-Data-and-the-Physical-World-FA-aeb8fecd2080.pdf'],
+  ],
+};
 ---
 <BaseLayout title="Books" description="Books and long-form technical works by Mahdi Mamashli.">
-  <div class="page-scroll"><header class="page-intro"><div><div class="kicker">~/library</div><h1>Books & long-form work</h1><p>Longer projects, living drafts, and technical books. Status reflects the actual state of each project, not a marketing label.</p></div></header>
-    <div class="book-grid">
-      {extra.map(book=><article class="panel book-card" data-reveal><div class="book-status">{book.status}</div><h2>{book.title}</h2><div class="amber">{book.subtitle}</div><p>{book.description}</p><div class="link-list"><a href={book.repository} target="_blank" rel="noreferrer">SOURCE ↗</a>{book.links.map(link=><a href={link[1]} target="_blank" rel="noreferrer">{link[0]} ↗</a>)}</div><div class="rule"></div><div class="link-list">{book.tags.map(tag=><span class="tag">{tag}</span>)}</div></article>)}
-      {books.map((book)=><article class="panel book-card" data-reveal><div class="book-status">{book.data.status}</div><h2>{book.data.title}</h2>{book.data.subtitle && <div class="amber">{book.data.subtitle}</div>}<p>{book.data.description}</p><div class="link-list"><a href={book.data.repository} target="_blank" rel="noreferrer">SOURCE ↗</a>{book.data.pdf && <a href={book.data.pdf} target="_blank" rel="noreferrer">PDF ↗</a>}</div><div class="rule"></div><div class="link-list">{book.data.tags.map(tag=><span class="tag">{tag}</span>)}</div></article>)}
+  <header class="page-header">
+    <p class="page-eyebrow">Writing / long form</p>
+    <h1>Books</h1>
+    <p>Technical books and long-running study projects. Drafts are labelled as drafts; published editions link to their source and PDF.</p>
+  </header>
+  <section class="content-section">
+    <div class="simple-list">
+      <article class="simple-row">
+        <h2>{dataBook.title}<span class="muted"> — {dataBook.subtitle}</span></h2>
+        <p>{dataBook.description}</p>
+        <div class="row-meta">{dataBook.status}</div>
+        <div class="row-meta"><a href={dataBook.repository} target="_blank" rel="noreferrer">Source ↗</a>{dataBook.editions.map((edition) => <> · <a href={edition[1]} target="_blank" rel="noreferrer">{edition[0]} ↗</a></>)}</div>
+      </article>
+      {books.map((book) => <article class="simple-row">
+        <h2>{book.data.title}</h2>
+        <p>{book.data.description}</p>
+        <div class="row-meta">{book.data.status}</div>
+        <div class="row-meta"><a href={book.data.repository} target="_blank" rel="noreferrer">Source ↗</a>{book.data.pdf && <> · <a href={book.data.pdf} target="_blank" rel="noreferrer">PDF ↗</a></>}</div>
+      </article>)}
     </div>
-    <div class="section-label">Mathematical series / Papyrxis</div><div class="panel"><div class="panel-body"><p>Mathesis is organized as a sequence of bilingual mathematical booklets: logic and proof theory, set theory, linear and abstract algebra, number theory, combinatorics, analysis, probability, topology, geometry, functional analysis, category theory, and metamathematics.</p><div class="link-list"><a href="https://github.com/papyrxis/mathesis" target="_blank" rel="noreferrer">MATHESIS REPOSITORY ↗</a><a href="https://github.com/papyrxis/Arliz" target="_blank" rel="noreferrer">ARLIZ ↗</a><a href="https://github.com/papyrxis/art-of-algorithms-analysis" target="_blank" rel="noreferrer">ART OF ALGORITHMIC ANALYSIS ↗</a><a href="https://github.com/papyrxis/data-is-dna" target="_blank" rel="noreferrer">DATA IS DNA ↗</a></div></div></div>
-  </div>
+  </section>
+  <section class="content-section">
+    <h2>More from Papyrxis</h2>
+    <div class="home-links">
+      <a href="https://github.com/papyrxis/Arliz" target="_blank" rel="noreferrer">ARLIZ ↗</a>
+      <a href="https://github.com/papyrxis/mathesis" target="_blank" rel="noreferrer">MATHESIS ↗</a>
+      <a href="https://github.com/papyrxis/art-of-algorithms-analysis" target="_blank" rel="noreferrer">The Art of Algorithmic Analysis ↗</a>
+      <a href="https://github.com/papyrxis/data-is-dna" target="_blank" rel="noreferrer">Data is DNA ↗</a>
+    </div>
+  </section>
 </BaseLayout>

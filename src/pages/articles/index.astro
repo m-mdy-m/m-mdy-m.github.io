@@ -2,15 +2,21 @@
 import BaseLayout from '@layouts/Layout.astro';
 import { getAllArticles } from '@services/articles.service';
 const articles = await getAllArticles();
-const categories = [...new Set(articles.map(a => a.category || 'Miscellaneous'))];
 ---
 <BaseLayout title="Articles" description="Technical articles by Mahdi Mamashli from DEV and Medium.">
-  <div class="page-scroll"><header class="page-intro"><div><div class="kicker">~/articles</div><h1>Articles & notes</h1><p>Posts pulled from the actual author feeds, grouped by topic. The original article remains on its publishing platform.</p></div><div class="link-list"><a href="https://dev.to/m__mdy__m" target="_blank" rel="noreferrer">DEV PROFILE ↗</a><a href="https://medium.com/@m-mdy-m" target="_blank" rel="noreferrer">MEDIUM ↗</a></div></header>
-    {categories.map(category=><section><div class="section-label">{category} / {articles.filter(a=>(a.category||'Miscellaneous')===category).length} posts</div><div class="article-grid">{articles.filter(a=>(a.category||'Miscellaneous')===category).map(article=><article class="panel article-card" data-reveal>
-      <div class="article-meta"><span>{article.platform.toUpperCase()}</span><span>{new Date(article.publishedAt).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}</span><span>{article.readingTime} MIN READ</span></div>
-      <h2><a href={article.url} target="_blank" rel="noreferrer">{article.title} ↗</a></h2><p>{article.description}</p>
-      <div class="link-list">{article.tags.slice(0,5).map(tag=><span class="tag">{tag}</span>)}</div>
-    </article>)}</div></section>)}
-    {articles.length===0&&<div class="panel"><div class="panel-body"><p>Could not load the author feeds during this build.</p><div class="link-list"><a href="https://dev.to/m__mdy__m">OPEN DEV PROFILE ↗</a><a href="https://medium.com/@m-mdy-m">OPEN MEDIUM ↗</a></div></div></div>}
-  </div>
+  <header class="page-header">
+    <p class="page-eyebrow">Writing / short form</p>
+    <h1>Articles</h1>
+    <p>Technical notes and articles from DEV and Medium. Titles and dates come from the author feeds; each link opens the original publication.</p>
+  </header>
+  <section class="content-section">
+    {articles.length ? <div class="article-list">
+      {articles.map((article) => <article class="article-item">
+        <div class="article-meta"><span>{article.platform === 'devto' ? 'DEV' : article.platform.toUpperCase()}</span><span>{new Date(article.publishedAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</span><span>{article.readingTime} min read</span></div>
+        <h2><a href={article.url} target="_blank" rel="noreferrer">{article.title} ↗</a></h2>
+        <p>{article.description}</p>
+      </article>)}
+    </div> : <p class="empty-note">The feeds are temporarily unavailable. Browse the original profiles: <a href="https://dev.to/m__mdy__m">DEV</a> · <a href="https://medium.com/@m-mdy-m">Medium</a>.</p>}
+  </section>
+  <div class="home-links"><a href="https://dev.to/m__mdy__m" target="_blank" rel="noreferrer">DEV profile ↗</a><a href="https://medium.com/@m-mdy-m" target="_blank" rel="noreferrer">Medium profile ↗</a></div>
 </BaseLayout>
