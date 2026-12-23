@@ -1,14 +1,23 @@
-# Genix — Personal Site
+# Mahdi Mamashli — Personal Site
 
-A dark, retro-terminal-inspired portfolio built with Astro.
+A minimal portfolio for selected open-source projects, books, research papers, and technical articles.
 
-## Interface
+## Design
 
-- Compact dashboard homepage with repository tiles and profile links.
-- Monospace typography, muted green accents, subtle borders, and restrained motion.
-- Dedicated project pages with repository metadata and the upstream README rendered at build time.
-- Books, papers, and articles are sourced from content collections and author feeds.
-- Responsive layout and reduced-motion support.
+- Deep charcoal background with a subtle white grid.
+- Monochrome palette: soft white, grey, and restrained contrast.
+- Sticky responsive navigation.
+- Small hover and page-transition animations, with reduced-motion support.
+- Dedicated repository pages that display each project's upstream README.
+
+## Pages
+
+- Home
+- Projects and repository details
+- Books
+- Papers and individual paper pages
+- Articles from DEV and Medium
+- About
 
 ## Development
 
@@ -23,14 +32,11 @@ pnpm preview
 
 ## Content
 
-- `src/data/projects.ts` — curated repository index.
-- `src/pages/projects/[slug].astro` — repository detail page and README rendering.
-- `src/content/books` — book records and long-form descriptions.
-- `src/content/papers` — research papers.
-- `src/services/articles.service.ts` — DEV and Medium article feed.
-- `src/styles/global.css` — terminal theme and responsive layout.
-
-The homepage is intentionally compact. Longer lists and repository documentation live on their own pages and use a restrained scroll area.
+- `src/data/projects.ts` — selected repositories.
+- `src/content/books` — book records and descriptions.
+- `src/content/papers` — research paper records.
+- `src/services/articles.service.ts` — DEV and Medium article feeds.
+- `src/styles/global.css` — theme, grid background, and responsive layouts.
 
 ## Deployment
 
