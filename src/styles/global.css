@@ -960,3 +960,9 @@ html[lang="fa"] .article-item[dir="ltr"] .article-meta {
   text-align: left;
 }
 html[lang="fa"] .article-item[dir="ltr"] .article-meta { justify-content: flex-start; }
+
+html[lang="fa"] .page-header :is(h1[dir="ltr"], p[dir="ltr"]) {
+  direction: ltr;
+  text-align: left;
+}
+html[lang="fa"] .translation-note[dir="rtl"] { direction: rtl; text-align: right; }
