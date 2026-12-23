@@ -9,7 +9,7 @@ const read = (path) => {
 };
 
 const index = read('dist/projects/index.html');
-const links = [...index.matchAll(/href="\\/projects\\/([^"]+)"/g)].map((match) => match[1]);
+const links = [...index.matchAll(/href="\/projects\/([^"]+)"/g)].map((match) => match[1]);
 const uniqueSlugs = [...new Set(links)];
 const personal = read('dist/projects/glandjs/index.html');
 const cdin = read('dist/projects/cdin/index.html');
@@ -26,19 +26,19 @@ const checks = [
     !/XORON5|ZINX|bootOS/i.test(index)],
   ['Gland page shows Stars accurately or marks unavailable stats',
     usingFallback
-      ? /<strong>Unavailable<\\/strong><small>Stars<\\/small>/.test(personal)
-      : /<strong>\\d+<\\/strong><small>Stars<\\/small>/.test(personal)],
+      ? /<strong>Unavailable<\/strong><small>Stars<\/small>/.test(personal)
+      : /<strong>\d+<\/strong><small>Stars<\/small>/.test(personal)],
   ['Gland page shows Forks accurately or marks unavailable stats',
     usingFallback
-      ? /<strong>Unavailable<\\/strong><small>Forks<\\/small>/.test(personal)
-      : /<strong>\\d+<\\/strong><small>Forks<\\/small>/.test(personal)],
+      ? /<strong>Unavailable<\/strong><small>Forks<\/small>/.test(personal)
+      : /<strong>\d+<\/strong><small>Forks<\/small>/.test(personal)],
   ['Gland page shows its primary language or marks it unavailable',
     usingFallback
-      ? /<strong>Unavailable<\\/strong><small>Primary language<\\/small>/.test(personal)
-      : /TypeScript<\\/strong><small>Primary language<\\/small>/.test(personal)],
+      ? /<strong>Unavailable<\/strong><small>Primary language<\/small>/.test(personal)
+      : /TypeScript<\/strong><small>Primary language<\/small>/.test(personal)],
   ['organization repository detail pages are generated', Boolean(cdin)],
   ['repository index has no loading placeholders',
-    !/Loading…/.test(index) && (usingFallback || !/<strong>—<\\/strong>/.test(index))],
+    !/Loading…/.test(index) && (usingFallback || !/<strong>—<\/strong>/.test(index))],
 ];
 
 let failed = false;
