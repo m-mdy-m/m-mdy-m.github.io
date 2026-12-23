@@ -56,8 +56,8 @@ const fmtStat = (n: number | null) => n === null ? '—' : fmt(n);
                     <span class="repo-full-name" dir="ltr">{project.fullName}</span>
                   </div>
                   <div class="repo-stats" dir="ltr" aria-label="آمار ریپازیتوری">
-                    <span><strong>{fmtStat(project.stars)}</strong><small dir="ltr">Stars</small></span>
-                    <span><strong>{fmtStat(project.forks)}</strong><small dir="ltr">Forks</small></span>
+                    <span><strong>{fmtStat(project.stars)}</strong><small dir="ltr">stars</small></span>
+                    <span><strong>{fmtStat(project.forks)}</strong><small dir="ltr">fork</small></span>
                     <span class="repo-language"><bdi>{project.language ?? '—'}</bdi></span>
                   </div>
                   <span class="repo-open" aria-hidden="true">↗</span>
