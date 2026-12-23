@@ -1,0 +1,13 @@
+---
+import BaseLayout from '@layouts/Layout.astro';
+import { getPortfolioGroups } from '../../../utils/github';
+const groups=await getPortfolioGroups();
+const order=['cdin-editor','glandjs','m-mdy-m','papyrxis'];
+const ordered=[...groups].sort((a,b)=>{const x=a.kind==='personal'?'m-mdy-m':a.account.toLowerCase(),y=b.kind==='personal'?'m-mdy-m':b.account.toLowerCase();return order.indexOf(x)-order.indexOf(y);});
+const total=groups.reduce((n,g)=>n+g.repositories.length,0),personal=groups.find(g=>g.kind==='personal')?.repositories.length??0,orgs=groups.filter(g=>g.kind==='organization').length;
+const fmt=(n:number)=>n.toLocaleString('fa-IR');
+---
+<BaseLayout title="پروژه‌ها" description="فهرست زنده مخازن عمومی مهدی مامشلی و سازمان‌های مرتبط.">
+<header class="page-header project-index-header"><p class="page-eyebrow">متن‌باز / فهرست مخازن</p><h1>پروژه‌ها</h1><p>پروژه‌های عمومی در حساب شخصی و سازمان‌ها؛ اطلاعات در زمان ساخت از GitHub دریافت می‌شود.</p><div class="repo-summary"><span><strong>{fmt(total)}</strong> مخزن عمومی</span><span><strong>{fmt(personal)}</strong> شخصی</span><span><strong>{fmt(orgs)}</strong> سازمان</span></div></header>
+<section class="repo-browser"><p class="repo-browser-label">یک حساب را انتخاب کنید</p><div class="repo-groups">{ordered.map(g=><details class="repo-group" name="repository-account"><summary class="repo-group-header"><span class="repo-group-name">{g.kind==='personal'?'شخصی':g.account}</span><span class="repo-group-count">{fmt(g.repositories.length)}</span><span class="repo-group-indicator">+</span></summary><div class="repo-group-panel"><div class="repo-panel-heading"><div><p class="page-eyebrow">{g.kind==='personal'?'حساب شخصی':'سازمان'}</p><h2>{g.name}</h2></div><a class="repo-group-github" href={'https://github.com/'+g.account} target="_blank" rel="noreferrer">GitHub ↗</a></div><div class="repo-list">{g.repositories.map(p=><a class="repo-row" href={'/fa/projects/'+p.slug}><div class="repo-main"><div class="repo-name-line"><h3>{p.name}</h3>{p.archived&&<span class="repo-status">بایگانی‌شده</span>}</div><p class="repo-description">{p.description}</p><span class="repo-full-name">{p.fullName}</span></div><div class="repo-stats"><span><strong>{fmt(p.stars)}</strong><small>ستاره</small></span><span><strong>{fmt(p.forks)}</strong><small>انشعاب</small></span><span class="repo-language">{p.language??'بدون زبان اصلی'}</span></div><span class="repo-open">↗</span></a>)}</div></div></details>)}</div></section>
+<p class="repo-index-note">فقط مخازن عمومی نمایش داده می‌شوند؛ مخازن fork و خصوصی حذف شده‌اند. مخازن بایگانی‌شده با برچسب مشخص هستند.</p></BaseLayout>
