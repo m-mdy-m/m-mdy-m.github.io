@@ -4,17 +4,28 @@ import { projects } from '../../data/projects';
 import { marked } from 'marked';
 export async function getStaticPaths() {
   return Promise.all(projects.map(async (project) => {
+    let defaultBranch = 'main';
     let readme = `# ${project.name}\n\n${project.description}\n\nREADME is not available yet. Open the source repository to see the latest documentation.`;
     try {
       const metadata = await fetch(`https://api.github.com/repos/${project.owner}/${project.repo}`);
       if (metadata.ok) {
         const repository = await metadata.json();
-        const response = await fetch(`https://raw.githubusercontent.com/${project.owner}/${project.repo}/${repository.default_branch}/README.md`);
+        defaultBranch = repository.default_branch || 'main';
+        const response = await fetch(`https://raw.githubusercontent.com/${project.owner}/${project.repo}/${defaultBranch}/README.md`);
         if (response.ok) readme = await response.text();
       }
     } catch {}
     const renderer = new marked.Renderer();
+    const safeHref = (href = '') => {
+      if (href.startsWith('#')) return href;
+      try {
+        const resolved = new URL(href, `https://github.com/${project.owner}/${project.repo}/blob/${defaultBranch}/`);
+        return ['https:', 'http:', 'mailto:'].includes(resolved.protocol) ? resolved.href : '#';
+      } catch { return '#'; }
+    };
     renderer.html = ({text}) => text.replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    renderer.link = ({href, title, text}) => `<a href="${safeHref(href)}"${title ? ` title="${title.replace(/"/g, '&quot;')}"` : ''} target="_blank" rel="noopener noreferrer">${text}</a>`;
+    renderer.image = ({href, title, text}) => `<img src="${safeHref(href)}" alt="${text}"${title ? ` title="${title.replace(/"/g, '&quot;')}"` : ''} loading="lazy">`;
     const html = marked.parse(readme, {renderer, gfm:true, breaks:false});
     return {params:{slug:project.slug},props:{project,readmeHtml:html}};
   }));
