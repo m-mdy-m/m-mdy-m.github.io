@@ -5,9 +5,11 @@ import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
   const papers = await getCollection('papers');
   return papers.map((paper) => {
-    const match = paper.data.repository.match(/\\/papers\\/tree\\/main\\/papers\\/(.+)$/);
+    const marker = '/papers/tree/main/papers/';
+    const markerIndex = paper.data.repository.indexOf(marker);
+    const slug = markerIndex >= 0 ? paper.data.repository.slice(markerIndex + marker.length) : paper.id;
     return {
-      params: { slug: match ? match[1] : paper.id },
+      params: { slug },
       props: { paper },
     };
   });
