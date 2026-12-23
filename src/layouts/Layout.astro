@@ -1,54 +1,41 @@
 ---
 import '@styles/global.css';
 export interface Props { title: string; description?: string; }
-const { title, description = 'Mahdi Mamashli — software developer working across systems software, backend architecture, and developer tooling.' } = Astro.props;
-const navigation = [
-  { label: 'Work', href: '/projects' },
-  { label: 'Writing', href: '/articles' },
-  { label: 'Books', href: '/books' },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
-];
+const { title, description = 'Mahdi Mamashli — software developer, systems thinker, and open-source builder.' } = Astro.props;
 const pathname = Astro.url.pathname;
-const pageTitle = title === 'Home' ? 'Mahdi Mamashli' : `${title} — Mahdi Mamashli`;
+const pageTitle = title === 'Home' ? 'Genix — Mahdi Mamashli' : `${title} — Genix`;
+const nav = [{label:'Home',href:'/'},{label:'Projects',href:'/projects'},{label:'Books',href:'/books'},{label:'Papers',href:'/papers'},{label:'Articles',href:'/articles'},{label:'About',href:'/about'}];
 ---
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f5f0" />
-    <meta name="description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={Astro.url.href} />
-    <title>{pageTitle}</title>
-    <link rel="canonical" href={Astro.url.href} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <div class="site-shell">
-      <header class="site-header">
-        <a class="brand" href="/" aria-label="Mahdi Mamashli, home">
-          <span class="brand-mark" aria-hidden="true">m.</span>
-          <span class="brand-copy"><strong>Mahdi Mamashli</strong><small>Software developer</small></span>
-        </a>
-        <nav class="site-nav" aria-label="Primary navigation">
-          {navigation.map((item) => (
-            <a href={item.href} aria-current={pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href + '/')) ? 'page' : undefined}>
-              {item.label}
-            </a>
-          ))}
-          <a class="nav-github" href="https://github.com/m-mdy-m" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        </nav>
-      </header>
-      <main id="main" class="site-main"><slot /></main>
-      <footer class="site-footer">
-        <span>© {new Date().getFullYear()} Mahdi Mamashli</span>
-        <span>Built with Astro · <a href="mailto:bitsgenix@gmail.com">Say hello</a></span>
-      </footer>
-    </div>
-  </body>
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090b0e" /><meta name="description" content={description} />
+  <meta property="og:type" content="website" /><meta property="og:title" content={pageTitle} /><meta property="og:description" content={description} /><meta property="og:url" content={Astro.url.href} />
+  <title>{pageTitle}</title><link rel="canonical" href={Astro.url.href} /><link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+  <div class="crt-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Genix home"><span class="brand-mark">G<span>.</span></span><span class="brand-name">GENIX<span class="brand-sub">PERSONAL SYSTEM / 01</span></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        {nav.map(item=><a href={item.href} class:list={{active: pathname===item.href || (item.href!=='/' && pathname.startsWith(item.href+'/'))}}>{item.label}</a>)}
+      </nav>
+      <a class="topbar-github" href="https://github.com/m-mdy-m" target="_blank" rel="noreferrer">GITHUB ↗</a>
+    </header>
+    <main id="main" class="main-frame"><slot /></main>
+    <footer class="statusbar"><span><i class="status-led"></i> SYSTEM ONLINE</span><span>© {new Date().getFullYear()} MAHDI MAMASHLI</span><span>BUILT WITH ASTRO <b>·</b> <a href="mailto:bitsgenix@gmail.com">CONTACT</a></span></footer>
+  </div>
+  <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+    } else document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
+  </script>
+</body>
 </html>
