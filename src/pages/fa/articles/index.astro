@@ -3,205 +3,31 @@ import BaseLayout from '@layouts/Layout.astro';
 import { getAllArticles } from '../../../services/articles.service';
 const articles = await getAllArticles();
 const formatDate = (value: string) => new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium' }).format(new Date(value));
-
-const articleTranslations: Record<string, { title: string; description: string }> = {
-  'I Built My Own Text Editor': {
-    title: 'یک ویرایشگر متن برای خودم ساختم',
-    description: 'روایتی از تصمیم برای ساخت یک ویرایشگر متن، مسئله‌هایی که در طراحی و پیاده‌سازی آن پیش می‌آیند و چیزهایی که ساختن چنین ابزاری دربارهٔ نرم‌افزار به آدم یاد می‌دهد.',
-  },
-  'What Is an Array, Really?': {
-    title: 'آرایه واقعاً چیست؟',
-    description: 'از استفادهٔ روزمره از آرایه‌ها شروع می‌شود و قدم‌به‌قدم به حافظه، چیدمان داده و سخت‌افزاری می‌رسد که امکان نمایش و پردازش اطلاعات را فراهم می‌کند؛ جرقهٔ اولیهٔ پروژهٔ ARLIZ.',
-  },
-  'What is Algorithm': {
-    title: 'الگوریتم چیست؟',
-    description: 'تلاشی برای روشن کردن معنای الگوریتم، پیش از آن‌که سراغ تحلیل پیچیدگی و مقایسهٔ روش‌های حل مسئله برویم.',
-  },
-  'Introduction to Analysis of Algorithms': {
-    title: 'درآمدی بر تحلیل الگوریتم‌ها',
-    description: 'شروعی برای فهمیدن این‌که تحلیل الگوریتم دقیقاً چه کاری انجام می‌دهد، درستی و کارایی را چطور می‌سنجیم و چرا حدس زدن دربارهٔ سرعت برنامه کافی نیست.',
-  },
-  'What are Syntax and Semantics': {
-    title: 'نحو و معناشناسی چیست؟',
-    description: 'تفاوت میان شکل درست نوشتن یک برنامه و معنایی که آن برنامه دارد؛ دو مفهومی که برای فهم زبان‌های برنامه‌نویسی باید از هم جدا شوند.',
-  },
-  'Understanding the OSI Model': {
-    title: 'مدل OSI را بشناسیم',
-    description: 'مروری بر هفت لایهٔ مدل OSI، مسئولیت هر لایه و نسبت این مدل مفهومی با پشتهٔ عملی TCP/IP.',
-  },
-  'Circuit Switching Explained': {
-    title: 'مدارگردانی در شبکه یعنی چه؟',
-    description: 'چگونگی ایجاد و نگه‌داری یک مسیر ارتباطی اختصاصی، همراه با مراحل کار، مزایا و محدودیت‌ها و مقایسه با انتقال بسته‌ای.',
-  },
-  'Understanding Number Systems': {
-    title: 'آشنایی با دستگاه‌های عددنویسی',
-    description: 'مروری بر مبناهای دودویی، ده‌دهی، شانزده‌شانزدهی و هشت‌هشتی، تبدیل میان آن‌ها و دلیل اهمیتشان در محاسبات.',
-  },
-  'Mastering Two-Dimensional Arrays': {
-    title: 'آرایه‌های دوبعدی را بهتر بشناسیم',
-    description: 'کار با داده‌های جدولی و شبکه‌ای، نحوهٔ دسترسی به خانه‌ها و چند نکتهٔ کاربردی برای استفادهٔ درست از آرایه‌های دوبعدی.',
-  },
-  'Cohesion and Coupling': {
-    title: 'انسجام و وابستگی در طراحی نرم‌افزار',
-    description: 'دو مفهوم مهم در طراحی ماژولار: هر بخش چقدر روی یک مسئولیت متمرکز است و تا چه اندازه به بخش‌های دیگر گره خورده است.',
-  },
-  'Understanding Cookies and Sessions': {
-    title: 'کوکی و نشست در وب چه‌طور کار می‌کنند؟',
-    description: 'از بی‌حالت بودن HTTP شروع می‌کند و توضیح می‌دهد مرورگر و سرور چطور با کمک کوکی و شناسهٔ نشست، وضعیت یک کاربر را در درخواست‌های متوالی دنبال می‌کنند.',
-  },
-  'Understanding Many-to-One and Many-to-Many': {
-    title: 'رابطه‌های یک‌به‌چند و چندبه‌چند در Node.js',
-    description: 'با مثال‌های ساده نشان می‌دهد رابطهٔ رکوردها در پایگاه دادهٔ رابطه‌ای چگونه مدل می‌شود و چطور می‌توان آن را در برنامه‌های Node.js و Sequelize پیاده کرد.',
-  },
-  'Buffers in Node.js': {
-    title: 'Buffer در Node.js چیست و چه کاربردی دارد؟',
-    description: 'نگاهی به نمایش دادهٔ باینری در Node.js و زمانی که بافرها برای کار با فایل، شبکه و جریان داده لازم می‌شوند.',
-  },
-  'The best way to handle errors in asynchronous javascript': {
-    title: 'مدیریت خطا در JavaScript ناهمگام',
-    description: 'مروری بر خطاهایی که در اجرای ناهمگام رخ می‌دهند و روش‌هایی برای مدیریت آن‌ها در callbackها، Promiseها و کدهای مبتنی بر async/await.',
-  },
-  'JavaScript Templating Engines': {
-    title: 'موتورهای قالب‌سازی در JavaScript',
-    description: 'آشنایی با Pug، Handlebars و EJS و تفاوت رویکرد آن‌ها برای تولید پویای HTML.',
-  },
-
-  'I Wrote a Book: Data and the Physical World': {
-    title: 'کتابی نوشتم: داده و جهان فیزیکی',
-    description: 'معرفی کتابی دوزبانه که مسیر بحث را از حالت‌های فیزیکی و حامل‌های داده آغاز می‌کند و به نشانه، بازنمایی، اطلاعات ریاضی و تحقق فیزیکی می‌رساند؛ همراه با توضیح نسخهٔ پیش‌انتشار و راه دسترسی به متن و PDFها.',
-  },
-  'My personal website': {
-    title: 'وب‌سایت شخصی من',
-    description: 'معرفی فضای شخصی‌ام برای کنار هم آوردن پروژه‌ها، نوشته‌ها و مسیر یادگیری؛ جایی که کارهای پراکنده‌ام را قابل مرور و دسترس‌پذیر می‌کنم.',
-  },
-  'I Rebuilt the Foundation of My Text Editor': {
-    title: 'پایه‌های ویرایشگر متنم را از نو ساختم',
-    description: 'دربارهٔ بازطراحی هستهٔ ویرایشگر و جایگزین کردن ارتباطات داخلیِ درهم‌تنیده با APIهای ماژولار؛ تجربه‌ای دربارهٔ این‌که جدا کردن مسئولیت‌ها چطور نگه‌داری و توسعهٔ یک ابزار را ساده‌تر می‌کند.',
-  },
-  'The Nature of Data': {
-    title: 'ماهیت داده',
-    description: 'نگاهی به داده فراتر از «اطلاعات خام»: از ریشهٔ واژه و تعریف صوری داده به‌صورت تابعی از شاخص‌ها به مقادیر، تا تفاوت داده با بازنمایی و نقش تفسیر در معنادار شدن آن.',
-  },
-  'FTX: Asynchronous File Tree Explorer for Vim and Neovim': {
-    title: 'FTX؛ مرورگر ناهمگام درخت فایل برای Vim و Neovim',
-    description: 'معرفی ابزاری برای دیدن و پیمایش ساختار فایل‌ها از داخل Vim و Neovim؛ با تمرکز بر عملیات ناهمگام و هماهنگی با گردش‌کار ویرایشگر.',
-  },
-  'Make Vim Useful Again with VEX': {
-    title: 'VEX؛ Vim را به یک محیط توسعهٔ کامل‌تر تبدیل کنیم',
-    description: 'معرفی پیکربندی ماژولار Vim با امکاناتی مثل LSP، تکمیل کد، جست‌وجوی سریع فایل، یکپارچگی Git و ابزارهای مدیریتی؛ تلاشی برای داشتن محیطی آماده بدون سنگین کردن ویرایشگر.',
-  },
-  'PSX: The Project Structure Checker': {
-    title: 'PSX؛ بررسی‌کنندهٔ ساختار پروژه',
-    description: 'معرفی ابزار خط فرمانی برای بررسی چیدمان و قواعد ساختاری پروژه‌ها؛ ابزاری کوچک برای پیدا کردن بی‌نظمی‌ها پیش از آن‌که در روند توسعه دردسرساز شوند.',
-  },
-  'Protocol Agnostic Framework': {
-    title: 'چارچوب مستقل از پروتکل',
-    description: 'شرح ایدهٔ طراحی چارچوبی که منطق برنامه را به یک شیوهٔ انتقال یا پروتکل خاص گره نمی‌زند؛ اجزا با پیام و رویداد با هم ارتباط می‌گیرند و لایهٔ انتقال می‌تواند جداگانه تغییر کند.',
-  },
-  'What is an algorithm really?': {
-    title: 'الگوریتم واقعاً چیست؟',
-    description: 'فراتر از تعریف‌های حفظی، این نوشته سراغ ایدهٔ الگوریتم به‌عنوان روشی دقیق و قابل‌اجرا برای حل مسئله می‌رود و کمک می‌کند فرق مسئله، روش حل و پیاده‌سازی روشن‌تر شود.',
-  },
-  'new web framework': {
-    title: 'یک چارچوب وب تازه',
-    description: 'یادداشتی دربارهٔ ایده و انگیزهٔ ساخت یک چارچوب وب؛ از مسئله‌هایی که در ابزارهای موجود دیده می‌شوند تا راهی برای ساده‌تر کردن توسعهٔ برنامه‌های وب.',
-  },
-  'The OSI Model: A Comprehensive Overview': {
-    title: 'مدل OSI؛ مروری بر هفت لایهٔ شبکه',
-    description: 'مروری لایه‌به‌لایه بر مدل OSI، وظیفهٔ هر لایه و این‌که این مدل چگونه به فهم ارتباطات شبکه کمک می‌کند؛ همراه با تمایز آن از پشتهٔ عملی TCP/IP.',
-  },
-  'What is Associative Arrays in Computer Science': {
-    title: 'آرایهٔ انجمنی در علوم کامپیوتر چیست؟',
-    description: 'معرفی ساختاری که به‌جای اندیس عددی، مقدارها را با کلید پیدا می‌کند؛ از مفهوم نگاشت کلید به مقدار تا کاربردها و تفاوت آن با آرایهٔ معمولی.',
-  },
-  'Basic Sorting Algorithms': {
-    title: 'الگوریتم‌های پایهٔ مرتب‌سازی',
-    description: 'آشنایی با روش‌های شناخته‌شدهٔ مرتب‌سازی و منطق کار آن‌ها؛ نقطهٔ شروعی برای مقایسهٔ تعداد عملیات، حافظهٔ مصرفی و رفتار الگوریتم‌ها روی ورودی‌های مختلف.',
-  },
-  'Data Structures: A Comprehensive Introduction': {
-    title: 'ساختمان داده‌ها؛ یک معرفی جامع',
-    description: 'مروری بر این‌که ساختمان داده چیست، چرا شکل ذخیره‌سازی اطلاعات اهمیت دارد و ساختارهایی مثل آرایه، فهرست پیوندی، پشته، صف، درخت و جدول درهم‌سازی چه مسئله‌هایی را حل می‌کنند.',
-  },
-  'Basic Algorithms': {
-    title: 'الگوریتم‌های پایه',
-    description: 'مجموعه‌ای مقدماتی از ایده‌ها و روش‌های الگوریتمی برای حل مسئله؛ با هدف ساختن شهود اولیه پیش از ورود به تحلیل رسمی و پیچیدگی محاسباتی.',
-  },
-  'What is dependency injection': {
-    title: 'تزریق وابستگی چیست؟',
-    description: 'توضیح این‌که چرا بهتر است یک ماژول وابستگی‌هایش را از بیرون دریافت کند و این کار چگونه آزمون‌پذیری، انعطاف‌پذیری و جداسازی مسئولیت‌ها را در طراحی نرم‌افزار بهبود می‌دهد.',
-  },
-  'Cohesion and Coupling in Javascript': {
-    title: 'انسجام و وابستگی در JavaScript',
-    description: 'بررسی دو معیار مهم کیفیت طراحی ماژول‌ها: هر بخش تا چه حد بر یک وظیفه متمرکز است و چقدر به بخش‌های دیگر وابسته می‌ماند؛ با نگاه به نمونه‌های JavaScript.',
-  },
-  'Understanding Abstraction in OOP': {
-    title: 'انتزاع در برنامه‌نویسی شیءگرا',
-    description: 'شرح این‌که انتزاع چگونه جزئیات غیرضروری را پنهان می‌کند و یک رابط مفهومی روشن در اختیار استفاده‌کننده می‌گذارد؛ همراه با جایگاه آن در طراحی شیءگرا.',
-  },
-  'Polymorphism in Javascript': {
-    title: 'چندریختی در JavaScript',
-    description: 'بررسی این ایده که چند شیء یا پیاده‌سازی متفاوت می‌توانند از یک رابط مشترک استفاده کنند و هرکدام رفتار مناسب خود را ارائه دهند؛ با مثال‌هایی از JavaScript.',
-  },
-  'Exploring Inheritance in Object-Oriented Programming': {
-    title: 'وراثت در برنامه‌نویسی شیءگرا',
-    description: 'مروری بر سازوکار وراثت، رابطهٔ نوع پایه و فرزند و مزایا و هزینه‌های این شیوه برای استفادهٔ مجدد از کد؛ با تأکید بر زمان مناسب استفاده از آن.',
-  },
-  'Middleware in Express.js': {
-    title: 'میان‌افزار در Express.js',
-    description: 'توضیح نقش middleware در زنجیرهٔ پردازش درخواست‌های Express؛ این‌که چطور می‌توان منطق‌هایی مثل احراز هویت، ثبت گزارش، اعتبارسنجی و مدیریت خطا را به مراحل مستقل تقسیم کرد.',
-  },
-  'HTTP Status Codes: A Guide for Developers': {
-    title: 'کدهای وضعیت HTTP؛ راهنمای توسعه‌دهندگان',
-    description: 'مروری بر خانواده‌های کد وضعیت HTTP و پیام هرکدام؛ از پاسخ‌های موفق و تغییر مسیر تا خطاهای سمت کاربر و سرور، برای طراحی APIهایی با رفتار روشن‌تر.',
-  },
-  'From Zero to Arrays: A Historical & Conceptual Journey to Mastering Arrays': {
-    title: 'از صفر تا آرایه؛ سفری تاریخی و مفهومی',
-    description: 'روایتی از مسیر رسیدن به مفهوم آرایه؛ از نیازهای اولیه برای شمارش و نگه‌داری داده تا نمایش ساخت‌یافتهٔ آن در برنامه‌ها و حافظهٔ رایانه.',
-  },
-  'My experiences while writing the first part of ARLIZ': {
-    title: 'تجربه‌های من از نوشتن جلد اول ARLIZ',
-    description: 'یادداشتی شخصی دربارهٔ دشواری نوشتن یک اثر فنی، تجربهٔ یادگیری و آموزش، کمک متقابل، رابطه با ریاضیات و فراز و فرودهای ذهنیِ پژوهش و نوشتن.',
-  },
-};
-
-function localizeArticle(article: (typeof articles)[number]) {
-  const match = Object.entries(articleTranslations).find(([needle]) =>
-    article.title.toLowerCase().includes(needle.toLowerCase())
-  );
-  return match ? { ...match[1], translated: true } : {
-    title: article.title,
-    description: article.description,
-    translated: false,
-  };
-}
 ---
-<BaseLayout title="نوشته‌ها" description="یادداشت‌ها و مقاله‌های مهدی مامشلی دربارهٔ برنامه‌نویسی، نرم‌افزار و علوم کامپیوتر.">
+<BaseLayout title="نوشته‌ها" description="نوشته‌های منتشرشده در DEV و Medium.">
   <header class="page-header">
-    <p class="page-eyebrow">یادداشت‌ها و مقاله‌ها</p>
+    <p class="page-eyebrow">نوشته‌ها در وب</p>
     <h1>نوشته‌ها</h1>
-    <p>اینجا نوشته‌هایی را می‌بینی که در وبلاگ‌ها و نشریه‌های مختلف منتشر کرده‌ام؛ از نکته‌های فنی و تجربه‌های برنامه‌نویسی تا بحث‌های مربوط به معماری نرم‌افزار و مبانی محاسبات.</p>
-    <p>برای خواندن راحت‌تر، عنوان و معرفی فارسیِ نوشته‌های شناخته‌شده را آورده‌ام. عنوان اصلی هم کنار آن می‌ماند تا پیدا کردن متن در وب‌سایت ناشر ساده باشد.</p>
+    <p>فهرست نوشته‌هایی که در DEV و Medium منتشر کرده‌ام. عنوان و توضیح هر نوشته همان متن ثبت‌شده در وب‌سایت ناشر است تا ارجاع به نسخهٔ اصلی دقیق بماند.</p>
   </header>
   <section class="content-section">
     {articles.length ? <div class="article-list">
-      {articles.map((article) => {
-        const localized = localizeArticle(article);
-        return <article class="article-item">
+      {articles.map((article) => (
+        <article class="article-item">
           <div class="article-meta">
             <span>{article.platform === 'devto' ? 'DEV' : article.platform === 'medium' ? 'Medium' : 'وب‌سایت'}</span>
             <span>{formatDate(article.publishedAt)}</span>
             <span>{article.readingTime.toLocaleString('fa-IR')} دقیقه مطالعه</span>
           </div>
-          <h2><a href={article.url} target="_blank" rel="noreferrer">{localized.title} ↗</a></h2>
-          {localized.description && <p>{localized.description}</p>}
-          {localized.translated && <div class="row-meta">عنوان اصلی: <bdi dir="ltr">{article.title}</bdi></div>}
-          {article.tags.length > 0 && <div class="row-meta">{article.tags.join(' · ')}</div>}
-        </article>;
-      })}
-    </div> : <p class="empty-note">در حال حاضر دریافت فهرست نوشته‌ها ممکن نیست. می‌توانی نوشته‌ها را در <a href="https://dev.to/m__mdy__m">DEV</a> و <a href="https://medium.com/@m-mdy-m">Medium</a> ببینی.</p>}
+          <h2><a href={article.url} target="_blank" rel="noreferrer"><bdi dir="auto">{article.title}</bdi> ↗</a></h2>
+          {article.description && <p dir="auto">{article.description}</p>}
+          {article.tags.length > 0 && <div class="row-meta" dir="auto">{article.tags.join(' · ')}</div>}
+        </article>
+      ))}
+    </div> : <p class="empty-note">در حال حاضر دریافت فهرست نوشته‌ها ممکن نیست. می‌توانی مستقیم به <a href="https://dev.to/m__mdy__m">DEV</a> یا <a href="https://medium.com/@m-mdy-m">Medium</a> سر بزنی.</p>}
   </section>
   <div class="home-links">
-    <a href="https://dev.to/m__mdy__m" target="_blank" rel="noreferrer">نوشته‌ها در DEV ↗</a>
-    <a href="https://medium.com/@m-mdy-m" target="_blank" rel="noreferrer">نوشته‌ها در Medium ↗</a>
+    <a href="https://dev.to/m__mdy__m" target="_blank" rel="noreferrer">صفحهٔ من در DEV ↗</a>
+    <a href="https://medium.com/@m-mdy-m" target="_blank" rel="noreferrer">صفحهٔ من در Medium ↗</a>
   </div>
 </BaseLayout>
