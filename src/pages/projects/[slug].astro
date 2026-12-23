@@ -6,8 +6,12 @@ export async function getStaticPaths() {
   return Promise.all(projects.map(async (project) => {
     let readme = `# ${project.name}\n\n${project.description}\n\nREADME is not available yet. Open the source repository to see the latest documentation.`;
     try {
-      const response = await fetch(`https://raw.githubusercontent.com/${project.owner}/${project.repo}/HEAD/README.md`);
-      if (response.ok) readme = await response.text();
+      const metadata = await fetch(`https://api.github.com/repos/${project.owner}/${project.repo}`);
+      if (metadata.ok) {
+        const repository = await metadata.json();
+        const response = await fetch(`https://raw.githubusercontent.com/${project.owner}/${project.repo}/${repository.default_branch}/README.md`);
+        if (response.ok) readme = await response.text();
+      }
     } catch {}
     const renderer = new marked.Renderer();
     renderer.html = ({text}) => text.replace(/</g,'&lt;').replace(/>/g,'&gt;');
