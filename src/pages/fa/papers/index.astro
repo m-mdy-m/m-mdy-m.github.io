@@ -1,0 +1,9 @@
+---
+import BaseLayout from '@layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+const papers=await getCollection('papers');
+---
+<BaseLayout title="مقاله‌های پژوهشی" description="مقاله‌های پژوهشی و جستارهای فنی مهدی مامشلی.">
+<header class="page-header"><p class="page-eyebrow">پژوهش / جستار</p><h1>مقاله‌های پژوهشی</h1><p>پژوهش و نوشتار فنی درباره داده، بازنمایی، اطلاعات و سامانه‌های نرم‌افزاری.</p></header>
+<section class="content-section"><div class="simple-list">{papers.map(p=><article class="simple-row"><h2>{p.data.title}</h2><p>{p.data.abstract}</p><div class="row-meta">{p.data.status==='published'?'منتشرشده':'پیش‌نویس'} · {p.data.date??'بدون تاریخ'}</div><div class="row-meta"><a href={p.data.repository} target="_blank" rel="noreferrer">منبع ↗</a>{p.data.pdf&&<> · <a href={p.data.pdf} target="_blank" rel="noreferrer">PDF ↗</a></>}</div></article>)}</div></section>
+<div class="home-links"><a href="https://github.com/papyrxis/papers">فضای نشر Papyrxis ↗</a><a href="https://orcid.org/0009-0003-9739-7736">ORCID ↗</a></div></BaseLayout>
