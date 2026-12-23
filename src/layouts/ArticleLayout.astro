@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@layouts/Layout.astro';
-import ArticleStyles from '@components/ArticleStyles.astro';
 export interface Props {
   title: string;
   description?: string;
@@ -11,7 +10,6 @@ export interface Props {
 const { title, description, showBackButton = true, backLink = '/', backText = 'Back' } = Astro.props;
 ---
 <BaseLayout title={title} description={description}>
-  <ArticleStyles />
   {showBackButton && <a class="back-link" href={backLink}><span aria-hidden="true">←</span> {backText}</a>}
   <slot />
 </BaseLayout>
