@@ -12,33 +12,18 @@ const total = groups.reduce((n, group) => n + group.repositories.length, 0);
 const personal = groups.find((group) => group.kind === 'personal')?.repositories.length ?? 0;
 const organizations = groups.filter((group) => group.kind === 'organization').length;
 const fmt = (n: number) => n.toLocaleString('fa-IR');
-const statusLabels: Record<string, string> = {
-  'Active development': 'در حال توسعه',
-  'In development': 'در دست ساخت',
-  Maintained: 'در حال نگه‌داری',
-  Experimental: 'آزمایشی',
-  Exploration: 'در مرحلهٔ بررسی',
-  Archived: 'بایگانی‌شده',
-  'Public repository': 'مخزن عمومی',
-  'Learning project': 'پروژهٔ آموزشی',
-  'Personal configuration': 'پیکربندی شخصی',
-  Documentation: 'مستندات',
-  'Living publication': 'اثر در حال تکمیل',
-  'Personal page': 'صفحهٔ شخصی',
-};
 ---
-<BaseLayout title="پروژه‌ها" description="فهرست پروژه‌های عمومی مهدی مامشلی و سازمان‌هایی که در آن‌ها مشارکت دارد.">
+<BaseLayout title="پروژه‌ها" description="فهرست زندهٔ مخزن‌های عمومی حساب شخصی و سازمان‌های مرتبط.">
   <header class="page-header project-index-header">
     <p class="page-eyebrow">ساختن، آزمودن، به‌اشتراک‌گذاشتن</p>
     <h1>پروژه‌ها</h1>
-    <p>مخزن‌های عمومی حساب شخصی و سازمان‌های مرتبط را اینجا یک‌جا می‌بینی. فهرست و آمار از GitHub دریافت می‌شوند؛ بنابراین با تغییر مخزن‌ها، این صفحه هم در ساخت بعدی به‌روز می‌شود.</p>
+    <p>مخزن‌های عمومی حساب شخصی و سازمان‌های مرتبط را اینجا یک‌جا می‌بینی. فهرست، توضیحات و آمار از GitHub دریافت می‌شوند؛ بنابراین اطلاعات هر مخزن همان چیزی است که در منبع اصلی ثبت شده است.</p>
     <div class="repo-summary" aria-label="خلاصهٔ مخزن‌ها">
       <span><strong>{fmt(total)}</strong> مخزن عمومی</span>
       <span><strong>{fmt(personal)}</strong> در حساب شخصی</span>
       <span><strong>{fmt(organizations)}</strong> سازمان</span>
     </div>
   </header>
-
   <section class="repo-browser" aria-label="مرور مخزن‌ها بر اساس حساب">
     <p class="repo-browser-label">انتخاب حساب یا سازمان</p>
     <div class="repo-groups">
@@ -52,7 +37,7 @@ const statusLabels: Record<string, string> = {
           <div class="repo-group-panel">
             <div class="repo-panel-heading">
               <div>
-                <p class="page-eyebrow">{group.kind === 'personal' ? 'پروژه‌های شخصی' : 'پروژه‌های سازمانی'}</p>
+                <p class="page-eyebrow">{group.kind === 'personal' ? 'مخزن‌های حساب شخصی' : 'مخزن‌های سازمانی'}</p>
                 <h2>{group.kind === 'personal' ? 'مهدی مامشلی' : group.account}</h2>
               </div>
               <a class="repo-group-github" href={'https://github.com/' + group.account} target="_blank" rel="noreferrer">نمایش حساب در GitHub ↗</a>
@@ -65,14 +50,13 @@ const statusLabels: Record<string, string> = {
                       <h3>{project.name}</h3>
                       {project.archived && <span class="repo-status">بایگانی‌شده</span>}
                     </div>
-                    <p class="repo-description">{project.descriptionFa}</p>
+                    <p class="repo-description" dir="auto">{project.description}</p>
                     <span class="repo-full-name" dir="ltr">{project.fullName}</span>
-                    <span class="row-meta">{statusLabels[project.status] ?? 'مخزن عمومی'}</span>
                   </div>
                   <div class="repo-stats" aria-label="آمار مخزن">
                     <span><strong>{fmt(project.stars)}</strong><small>ستاره</small></span>
                     <span><strong>{fmt(project.forks)}</strong><small>انشعاب</small></span>
-                    <span class="repo-language"><bdi>{project.language ?? 'زبان اصلی مشخص نشده'}</bdi></span>
+                    <span class="repo-language"><bdi>{project.language ?? '—'}</bdi></span>
                   </div>
                   <span class="repo-open" aria-hidden="true">↗</span>
                 </a>
@@ -83,5 +67,5 @@ const statusLabels: Record<string, string> = {
       ))}
     </div>
   </section>
-  <p class="repo-index-note">فقط مخزن‌های عمومی و غیرفورک نمایش داده می‌شوند. مخزن‌های بایگانی‌شده حذف نشده‌اند و با برچسب مشخص شده‌اند.</p>
+  <p class="repo-index-note">توضیحات و مشخصات فنی هر مخزن به زبان ثبت‌شده در GitHub نمایش داده می‌شود. فقط مخزن‌های عمومی و غیرفورک در این فهرست هستند.</p>
 </BaseLayout>
