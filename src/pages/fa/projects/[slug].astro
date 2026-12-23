@@ -7,22 +7,44 @@ export async function getStaticPaths() {
 }
 const { project } = Astro.props;
 const repositoryUrl = 'https://github.com/' + project.owner + '/' + project.repo;
+const statusLabels: Record<string, string> = {
+  'Active development': 'در حال توسعه',
+  'In development': 'در دست ساخت',
+  Maintained: 'در حال نگه‌داری',
+  Experimental: 'آزمایشی',
+  Exploration: 'در مرحلهٔ بررسی و ایده‌پردازی',
+  Archived: 'بایگانی‌شده',
+  'Public repository': 'مخزن عمومی',
+};
+const roleLabels: Record<string, string> = {
+  'Creator / maintainer': 'سازنده و نگه‌دارنده',
+  Creator: 'سازنده',
+  Contributor: 'مشارکت‌کننده',
+  'Organization repository': 'مخزن سازمانی',
+  'Personal repository': 'مخزن شخصی',
+};
 ---
-<BaseLayout title={project.name} description={project.description}>
+<BaseLayout title={project.name} description={project.descriptionFa}>
+  <a class="back-link" href="/fa/projects">← بازگشت به فهرست پروژه‌ها</a>
   <header class="page-header">
-    <p class="page-eyebrow">پروژه متن‌باز / {project.fullName}</p>
+    <p class="page-eyebrow">پروژهٔ متن‌باز · <span dir="ltr">{project.fullName}</span></p>
     <h1>{project.name}</h1>
-    <p>{project.description}</p>
+    <p>{project.descriptionFa}</p>
   </header>
   <div class="project-meta-line">
-    <span>{project.language ?? 'زبان اصلی مشخص نشده'}</span>
+    {project.language && <span>زبان اصلی: <bdi>{project.language}</bdi></span>}
     <span>{project.stars.toLocaleString('fa-IR')} ستاره</span>
     <span>{project.forks.toLocaleString('fa-IR')} انشعاب</span>
+    <span>{statusLabels[project.status] ?? 'مخزن عمومی'}</span>
+    <span>{roleLabels[project.role] ?? 'مخزن عمومی'}</span>
     {project.archived && <span>بایگانی‌شده</span>}
   </div>
+  {project.tags.length > 0 && <div class="home-links">{project.tags.map((tag) => <span>{tag}</span>)}</div>}
   <article class="article-content">
-    <p>این صفحه نمای کلی پروژه را به فارسی ارائه می‌کند. مستندات فنی و README مخزن ممکن است به زبان اصلی نگهداری شوند تا اصطلاحات، نمونه‌کدها و دستورالعمل‌های پروژه دقیق باقی بمانند.</p>
-    <p><a href={repositoryUrl} target="_blank" rel="noreferrer">مشاهده مخزن و مستندات در GitHub ↗</a></p>
+    <h2>دربارهٔ این پروژه</h2>
+    <p>{project.descriptionFa}</p>
+    <p>این معرفی، خلاصه‌ای فارسی از هدف و جایگاه پروژه است. برای جزئیات پیاده‌سازی، راهنمای نصب، نمونه‌کدها و آخرین تغییرات، مستندات خود مخزن مرجع دقیق‌تری هستند و ممکن است به زبان انگلیسی نگهداری شوند.</p>
+    <p><a href={repositoryUrl} target="_blank" rel="noreferrer">مشاهدهٔ مخزن و مستندات در GitHub ↗</a></p>
   </article>
-  <div class="home-links"><a href="/fa/projects">بازگشت به فهرست پروژه‌ها</a></div>
+  <div class="home-links"><a href="/fa/projects">بازگشت به همهٔ پروژه‌ها</a></div>
 </BaseLayout>
