@@ -3,7 +3,7 @@ title: "The Art of Algorithmic Analysis"
 subtitle: "From Foundations to Practice"
 description: "A rigorous exploration of algorithm analysis techniques—asymptotic notation, recurrence relations, amortized analysis, and complexity theory. Built for those who seek deep understanding."
 status: "completed"
-repository: "https://github.com/m-mdy-m/algorithms-data-structures/tree/main/books/books/The%20Art%20of%20Algorithmic%20Analysis"
+repository: "https://github.com/papyrxis/art-of-algorithms-analysis"
 tags: ['Algorithms', 'Analysis', 'Complexity', 'Mathematics']
 ---
 

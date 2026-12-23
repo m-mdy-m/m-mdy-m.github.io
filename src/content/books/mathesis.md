@@ -3,10 +3,10 @@ title: "MATHESIS"
 subtitle: "The Mathematical Foundations of Computing"
 description: "A comprehensive journey through the mathematical concepts underlying computer science—from ancient number systems through modern discrete mathematics, set theory, logic, and beyond."
 status: "in-progress"
-repository: "https://github.com/m-mdy-m/algorithms-data-structures/tree/main/books/books/MATHESIS"
-pdf: "https://github.com/m-mdy-m/algorithms-data-structures/blob/main/books/books/MATHESIS/main.pdf"
+repository: "https://github.com/papyrxis/mathesis"
+pdf: "https://github.com/papyrxis/mathesis"
 tags: ['Math', 'Mathematics']
-cover: https://github.com/m-mdy-m/algorithms-data-structures/blob/main/books/books/MATHESIS/cover.svg
+cover: https://raw.githubusercontent.com/papyrxis/mathesis/main/cover.svg
 ---
 
 # MATHESIS: The Mathematical Foundations of Computing

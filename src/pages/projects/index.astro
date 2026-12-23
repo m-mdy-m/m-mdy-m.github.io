@@ -1,58 +1,18 @@
 ---
 import BaseLayout from '@layouts/Layout.astro';
-const projects = [
-  { name: 'GlandJS', owner: 'glandjs', href: 'https://github.com/glandjs/gland', description: 'A progressive, event-driven Node.js framework for modular server-side applications. Its message-oriented architecture keeps feature modules independent from the transport and implementation behind them.', tags: ['TypeScript', 'Node.js', 'Event-driven'], group: 'Frameworks & applications' },
-  { name: 'CDIN', owner: 'cdin-editor', href: 'https://github.com/cdin-editor/cdin', description: 'A modular, cross-platform editor ecosystem. I have contributed across the editor and its component architecture, including terminal and file-navigation work.', tags: ['C', 'Lua', 'Cross-platform'], group: 'Frameworks & applications' },
-  { name: 'IDIOS', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/idios', description: 'A local-first workspace for learning, planning, repositories, notes, reading, and development, with CLI and installable web interfaces.', tags: ['Go', 'TypeScript', 'SQLite', 'Local-first'], group: 'Frameworks & applications' },
-  { name: 'Pipeline', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/pipeline', description: 'A small task runner and reusable CI workflow toolkit. The same task graph can run locally or through GitHub Actions and GitLab CI.', tags: ['Python', 'CI/CD', 'Automation'], group: 'Developer infrastructure' },
-  { name: 'log.c', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/log.c', description: 'A C11 logging library with explicit logger instances, structured records, configurable output sinks, and a versioned C ABI.', tags: ['C11', 'C ABI', 'Systems'], group: 'Developer infrastructure' },
-  { name: 'GIX', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/gix', description: 'A small, cross-platform command-line tool that makes one Git branching flow repeatable, inspectable, and safer by default.', tags: ['Go', 'Git', 'CLI'], group: 'Developer infrastructure' },
-  { name: 'PSX', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/psx', description: 'A command-line tool for inspecting project structure and working with project layouts.', tags: ['Go', 'CLI', 'Tooling'], group: 'Developer infrastructure' },
-  { name: 'Agas', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/agas', description: 'An HTTP client designed for making and inspecting requests directly from the terminal.', tags: ['TypeScript', 'HTTP', 'CLI'], group: 'Developer infrastructure' },
-  { name: 'FTX.vim', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/ftx.vim', description: 'A lightweight file-tree explorer for Vim and Neovim workflows.', tags: ['Vimscript', 'Editor tooling'], group: 'Developer infrastructure' },
-  { name: 'ZINX', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/zinx', description: 'An early native systems-language design exploring explicit types, pointers, data layout, and predictable control over generated code.', tags: ['Language design', 'C', 'Systems'], group: 'Experiments & learning', status: 'Design in progress' },
-  { name: 'Talken', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/Talken', description: 'A learning project around the design of a minimal phone, starting with software and simulation before hardware.', tags: ['Embedded systems', 'Product design'], group: 'Experiments & learning' },
-  { name: 'Shelf', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/shelf', description: 'A local-first reading environment for PDF documents and study notes.', tags: ['Local-first', 'PDF', 'Reading'], group: 'Experiments & learning' },
-  { name: 'QIKS', owner: 'medishen', href: 'https://github.com/medishen/qiks', description: 'A small cache library in the TypeScript and JavaScript package ecosystem.', tags: ['TypeScript', 'Caching', 'npm'], group: 'Developer infrastructure' },
-];
-const groups = [...new Set(projects.map((project) => project.group))];
+import { projects } from '../../data/projects';
 ---
-<BaseLayout title="Selected work" description="Selected open-source projects and software tools by Mahdi Mamashli.">
-  <header class="page-heading">
-    <p class="eyebrow">Selected work</p>
-    <h1>Things I build and contribute to.</h1>
-    <p>A curated selection of frameworks, libraries, developer tools, and experiments. This is not a mirror of every repository on GitHub; forks and learning archives are intentionally kept out of the spotlight.</p>
-  </header>
-  {groups.map((group) => (
-    <section class="section-block" aria-label={group}>
-      <div class="section-heading">
-        <h2>{group}</h2>
-        <p>{projects.filter((project) => project.group === group).length} projects</p>
-      </div>
-      <div class="project-grid">
-        {projects.filter((project) => project.group === group).map((project, index) => (
-          <a class="project-card" href={project.href} target="_blank" rel="noreferrer">
-            <span class="card-arrow" aria-hidden="true">↗</span>
-            <span class="project-number">{String(index + 1).padStart(2, '0')}</span>
-            <h3>{project.name}</h3>
-            <p>{project.description}</p>
-            <div class="card-meta">
-              {project.tags.map((tag) => <span class="tag">{tag}</span>)}
-              {project.status && <span class="tag">{project.status}</span>}
-            </div>
-            <span class="tile-label" style="margin: 1rem 0 0">{project.owner}/{project.name.toLowerCase()}</span>
-          </a>
-        ))}
-      </div>
-    </section>
-  ))}
-  <section class="section-block">
-    <div class="section-heading"><h2>Project spaces</h2></div>
-    <div class="org-grid">
-      <a class="org-card" href="https://github.com/glandjs" target="_blank" rel="noreferrer"><span><strong>GlandJS</strong><span>Framework and Node.js packages</span></span><span class="external-mark">↗</span></a>
-      <a class="org-card" href="https://github.com/cdin-editor" target="_blank" rel="noreferrer"><span><strong>CDIN Editor</strong><span>Editor, runtime, kernel, and registry</span></span><span class="external-mark">↗</span></a>
-      <a class="org-card" href="https://github.com/papyrxis" target="_blank" rel="noreferrer"><span><strong>Papyrxis</strong><span>Books, papers, and learning projects</span></span><span class="external-mark">↗</span></a>
-      <a class="org-card" href="https://github.com/medishen" target="_blank" rel="noreferrer"><span><strong>Medishen</strong><span>Packages and supporting projects</span></span><span class="external-mark">↗</span></a>
+<BaseLayout title="Projects" description="Selected repositories and open-source projects by Mahdi Mamashli.">
+  <div class="page-scroll">
+    <header class="page-intro"><div><div class="kicker">~/repositories</div><h1>Projects & repositories</h1><p>A working index of selected projects. Open a repository to browse its README, metadata, source link, and project notes.</p></div><a class="retro-button" href="https://github.com/m-mdy-m?tab=repositories" target="_blank" rel="noreferrer">[ ALL GITHUB REPOS ↗ ]</a></header>
+    <div class="panel"><div class="panel-head"><span>repositories / selected</span><span>{projects.length} entries</span></div><div class="panel-body"><div class="project-grid">
+      {projects.map((p,i)=><a class="tile project-tile" href={`/projects/${p.slug}`} data-reveal><div><span class="tile-index">{String(i+1).padStart(2,'0')} / {p.owner}</span><div class="tile-title">{p.name}</div><div class="tile-desc">{p.description}</div></div><div class="tile-foot"><span>{p.language}</span><span>{p.status}</span></div></a>)}
+    </div></div></div>
+    <div class="section-label">Organization spaces</div><div class="org-grid">
+      <a class="org-tile" href="https://github.com/glandjs"><strong>glandjs</strong><span>Frameworks and packages ↗</span></a>
+      <a class="org-tile" href="https://github.com/cdin-editor"><strong>cdin-editor</strong><span>Editor ecosystem ↗</span></a>
+      <a class="org-tile" href="https://github.com/papyrxis"><strong>papyrxis</strong><span>Books and papers ↗</span></a>
+      <a class="org-tile" href="https://github.com/medishen"><strong>medishen</strong><span>Packages and tools ↗</span></a>
     </div>
-  </section>
+  </div>
 </BaseLayout>

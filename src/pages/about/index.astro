@@ -1,27 +1,15 @@
 ---
-import ArticleLayout from '@layouts/ArticleLayout.astro';
+import BaseLayout from '@layouts/Layout.astro';
 ---
-<ArticleLayout title="About" description="About Mahdi Mamashli — software developer focused on systems, backend architecture, and developer tooling." showBackButton={false}>
-  <article class="article-content">
-    <p class="eyebrow">About</p>
-    <h1>Mahdi Mamashli</h1>
-    <p>I am a software developer and computer engineering student interested in the layers beneath everyday software: system interfaces, backend architecture, developer tools, and the way information is represented and moved through a system.</p>
-    <p>My work ranges from C libraries and cross-platform tools to TypeScript and Node.js frameworks and local-first applications. I enjoy taking a project through its full lifecycle: shaping the architecture and APIs, implementing the core, writing tests and documentation, and making releases reproducible.</p>
-    <h2>What I work on</h2>
-    <ul>
-      <li><strong>Systems and native software:</strong> C11, C ABI design, platform interfaces, and cross-platform development.</li>
-      <li><strong>Backend architecture:</strong> Node.js, TypeScript, event-driven systems, dependency injection, HTTP APIs, and adapters.</li>
-      <li><strong>Developer infrastructure:</strong> command-line tools, CI/CD, Docker and OCI, build systems, and release automation.</li>
-      <li><strong>Local-first applications:</strong> software that keeps workflows and data useful without depending on a permanently connected service.</li>
-    </ul>
-    <h2>How I approach engineering</h2>
-    <p>I value explicit contracts, small components, understandable boundaries, and behavior that can be verified. I use automation and AI-assisted development where they help with bounded tasks, but review changes and rely on tests and direct inspection before accepting them.</p>
-    <h2>Writing and learning</h2>
-    <p>I also write about computer science and software engineering. My bilingual book <em>Data and the Physical World</em> explores data, meaning, representation, information theory, signals, and physical realization. Other ongoing work includes books and notes on algorithms, mathematical foundations, and computer systems.</p>
-    <p><a href="https://github.com/papyrxis/papers" target="_blank" rel="noreferrer">Papers and book source</a> · <a href="https://dev.to/m__mdy__m" target="_blank" rel="noreferrer">Technical articles</a></p>
-    <h2>Tools and languages</h2>
-    <p>C, TypeScript, JavaScript, Go, Lua, Python, Bash, Node.js, MySQL, MongoDB, Redis, SQLite, Git, Docker, GitHub Actions, GitLab CI, Make, CMake, LaTeX, and Pandoc.</p>
-    <h2>Elsewhere</h2>
-    <p><a href="https://github.com/m-mdy-m" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.npmjs.com/~medishns" target="_blank" rel="noreferrer">npm</a> · <a href="https://hub.docker.com/u/bitsgenix" target="_blank" rel="noreferrer">Docker Hub</a> · <a href="https://orcid.org/0009-0003-9739-7736" target="_blank" rel="noreferrer">ORCID</a></p>
-  </article>
-</ArticleLayout>
+<BaseLayout title="About" description="About Mahdi Mamashli, software developer and open-source builder.">
+  <div class="page-scroll"><header class="page-intro"><div><div class="kicker">~/profile</div><h1>About / Mahdi Mamashli</h1><p>They call me Genix.</p></div></header>
+    <article class="panel article-content"><div class="panel-head"><span>whoami.txt</span><span>PROFILE</span></div><div class="panel-body">
+      <p>Backend engineer, open-source tinkerer, and a person who has had a computer as a constant companion since age four — first as a toy, then slowly as a window into how things work.</p>
+      <p>I trace much of what I do back to one habit: asking “what is this, actually?” about things everyone treats as obvious. That habit turned a question about arrays into ARLIZ, a three-volume journey from transistor physics to data structures and computation.</p>
+      <h2>Areas of work</h2><ul><li>Systems programming, native software, and operating-system experiments.</li><li>Backend architecture, Node.js, TypeScript, event-driven systems, and APIs.</li><li>Developer infrastructure, command-line tools, CI/CD, and build systems.</li><li>Technical writing on data, algorithms, mathematics, and computing foundations.</li></ul>
+      <h2>Project spaces</h2><div class="link-list"><a href="https://github.com/glandjs">GLANDJS ↗</a><a href="https://github.com/cdin-editor">CDIN EDITOR ↗</a><a href="https://github.com/medishen">MEDISHEN ↗</a><a href="https://github.com/papyrxis">PAPYRXIS ↗</a></div>
+      <h2>Resume</h2><p><a href="https://github.com/papyrxis/papers/tree/main/resumes/en" target="_blank" rel="noreferrer">ENGLISH CV SOURCE ↗</a></p><h2>Elsewhere</h2><div class="link-list"><a href="https://github.com/m-mdy-m">GITHUB ↗</a><a href="https://www.npmjs.com/~medishns">NPM ↗</a><a href="https://hub.docker.com/u/bitsgenix">DOCKER HUB ↗</a><a href="https://dev.to/m__mdy__m">DEV ↗</a><a href="https://orcid.org/0009-0003-9739-7736">ORCID ↗</a></div>
+      <p><a href="mailto:bitsgenix@gmail.com">bitsgenix@gmail.com</a></p>
+    </div></article>
+  </div>
+</BaseLayout>
