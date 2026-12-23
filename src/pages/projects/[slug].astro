@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@layouts/Layout.astro';
-import { projects } from '@data/projects';
+import { projects } from '../../data/projects';
 import { marked } from 'marked';
 export async function getStaticPaths() {
   return Promise.all(projects.map(async (project) => {
