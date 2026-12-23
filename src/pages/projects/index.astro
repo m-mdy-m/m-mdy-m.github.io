@@ -3,6 +3,12 @@ import BaseLayout from '@layouts/Layout.astro';
 import { getPortfolioGroups } from '../../utils/github';
 
 const groups = await getPortfolioGroups();
+const preferredOrder = ['cdin-editor', 'glandjs', 'm-mdy-m', 'papyrxis'];
+const orderedGroups = [...groups].sort((a, b) => {
+  const aKey = a.kind === 'personal' ? 'm-mdy-m' : a.account.toLowerCase();
+  const bKey = b.kind === 'personal' ? 'm-mdy-m' : b.account.toLowerCase();
+  return preferredOrder.indexOf(aKey) - preferredOrder.indexOf(bKey);
+});
 const totalRepositories = groups.reduce((total, group) => total + group.repositories.length, 0);
 const personalCount = groups.find((group) => group.kind === 'personal')?.repositories.length ?? 0;
 const organizationCount = groups.filter((group) => group.kind === 'organization').length;
@@ -20,45 +26,48 @@ const formatNumber = (value) => value.toLocaleString('en');
     </div>
   </header>
 
-  <div class="repo-groups">
-    {groups.map((group, index) => (
-      <details class="repo-group">
-        <summary class="repo-group-header">
-          <div class="repo-group-title">
-            <p class="page-eyebrow">{group.kind === 'personal' ? 'Personal account' : 'Organization'} / {String(index + 1).padStart(2, '0')}</p>
-            <h2>{group.name}<span class="repo-group-external" aria-hidden="true"> ↗</span></h2>
-            <span class="repo-group-account">{group.account}</span>
-          </div>
-          <div class="repo-group-summary">
-            <span class="repo-group-count"><strong>{formatNumber(group.repositories.length)}</strong> repositories</span>
-            <span class="repo-group-chevron" aria-hidden="true"></span>
-          </div>
-        </summary>
-
-        <div class="repo-list">
-          {group.repositories.map((project) => (
-            <a class="repo-row" href={'/projects/' + project.slug}>
-              <div class="repo-main">
-                <div class="repo-name-line">
-                  <h3>{project.name}</h3>
-                  {project.archived && <span class="repo-status">Archived</span>}
-                </div>
-                <p class="repo-description">{project.description}</p>
-                <span class="repo-full-name">{project.fullName}</span>
+  <section class="repo-browser" aria-label="Browse repositories by account">
+    <p class="repo-browser-label">Choose an account</p>
+    <div class="repo-groups">
+      {orderedGroups.map((group) => (
+        <details class="repo-group" name="repository-account">
+          <summary class="repo-group-header">
+            <span class="repo-group-name">{group.kind === 'personal' ? 'personal' : group.account}</span>
+            <span class="repo-group-count">{formatNumber(group.repositories.length)}</span>
+            <span class="repo-group-indicator" aria-hidden="true">+</span>
+          </summary>
+          <div class="repo-group-panel">
+            <div class="repo-panel-heading">
+              <div>
+                <p class="page-eyebrow">{group.kind === 'personal' ? 'Personal account' : 'Organization'}</p>
+                <h2>{group.name}</h2>
               </div>
-              <div class="repo-stats" aria-label="Repository statistics">
-                <span><strong>{formatNumber(project.stars)}</strong><small>stars</small></span>
-                <span><strong>{formatNumber(project.forks)}</strong><small>forks</small></span>
-                <span class="repo-language">{project.language ?? 'No primary language'}</span>
-              </div>
-              <span class="repo-open" aria-hidden="true">↗</span>
-            </a>
-          ))}
-        </div>
-        <a class="repo-group-github" href={'https://github.com/' + group.account} target="_blank" rel="noreferrer">View on GitHub ↗</a>
-      </details>
-    ))}
-  </div>
-
+              <a class="repo-group-github" href={'https://github.com/' + group.account} target="_blank" rel="noreferrer">GitHub ↗</a>
+            </div>
+            <div class="repo-list">
+              {group.repositories.map((project) => (
+                <a class="repo-row" href={'/projects/' + project.slug}>
+                  <div class="repo-main">
+                    <div class="repo-name-line">
+                      <h3>{project.name}</h3>
+                      {project.archived && <span class="repo-status">Archived</span>}
+                    </div>
+                    <p class="repo-description">{project.description}</p>
+                    <span class="repo-full-name">{project.fullName}</span>
+                  </div>
+                  <div class="repo-stats" aria-label="Repository statistics">
+                    <span><strong>{formatNumber(project.stars)}</strong><small>stars</small></span>
+                    <span><strong>{formatNumber(project.forks)}</strong><small>forks</small></span>
+                    <span class="repo-language">{project.language ?? 'No primary language'}</span>
+                  </div>
+                  <span class="repo-open" aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
   <p class="repo-index-note">Only public repositories are listed. Forks and private repositories are excluded. Archived repositories remain visible and are labelled.</p>
 </BaseLayout>
