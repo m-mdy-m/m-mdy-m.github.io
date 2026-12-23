@@ -12,8 +12,8 @@ export interface GitHubRepository {
   archived: boolean;
   visibility: 'public' | 'private' | string;
   default_branch: string;
-  stargazers_count: number;
-  forks_count: number;
+  stargazers_count: number | null;
+  forks_count: number | null;
   language: string | null;
   updated_at: string;
 }
@@ -32,6 +32,7 @@ export interface GitHubBranch {
 export type GitHubLanguages = Record<string, number>;
 
 const responseCache = new Map<string, Promise<unknown>>();
+let portfolioGroupsPromise: Promise<PortfolioGroup[]> | undefined;
 
 export function githubJson<T>(url: string): Promise<T | null> {
   const cached = responseCache.get(url);
@@ -41,6 +42,7 @@ export function githubJson<T>(url: string): Promise<T | null> {
     try {
       const headers: Record<string, string> = {
         Accept: 'application/vnd.github+json',
+        'User-Agent': 'm-mdy-m.github.io build',
         'X-GitHub-Api-Version': '2022-11-28',
       };
       const token = process.env.GITHUB_TOKEN;
@@ -52,10 +54,14 @@ export function githubJson<T>(url: string): Promise<T | null> {
       });
 
       if (!response.ok) {
-        const rateLimit = response.headers.get('x-ratelimit-remaining');
+        const remaining = response.headers.get('x-ratelimit-remaining') ?? 'unknown';
+        const limit = response.headers.get('x-ratelimit-limit') ?? 'unknown';
+        const reset = response.headers.get('x-ratelimit-reset') ?? 'unknown';
         console.warn(
-          'GitHub API request failed (' + response.status + ', remaining: ' +
-          (rateLimit ?? 'unknown') + '): ' + url
+          'GitHub API request failed (' + response.status +
+          ', remaining: ' + remaining + '/' + limit +
+          ', token: ' + Boolean(token) +
+          ', reset: ' + reset + '): ' + url
         );
         return null;
       }
@@ -71,7 +77,6 @@ export function githubJson<T>(url: string): Promise<T | null> {
   return request;
 }
 
-
 export interface PortfolioProject {
   slug: string;
   name: string;
@@ -81,14 +86,15 @@ export interface PortfolioProject {
   description: string;
   htmlUrl: string;
   language: string | null;
-  stars: number;
-  forks: number;
+  stars: number | null;
+  forks: number | null;
   tags: string[];
   status: string;
   role: string;
   archived: boolean;
   updatedAt: string;
   defaultBranch: string;
+  apiAvailable: boolean;
   repository: GitHubRepository;
 }
 
@@ -98,6 +104,7 @@ export interface PortfolioGroup {
   account: string;
   kind: 'personal' | 'organization';
   url: string;
+  apiAvailable: boolean;
   repositories: PortfolioProject[];
 }
 
@@ -119,7 +126,8 @@ const byRecentlyUpdated = (a: GitHubRepository, b: GitHubRepository) =>
 function toProject(
   repository: GitHubRepository,
   kind: PortfolioGroup['kind'],
-  usedSlugs: Set<string>
+  usedSlugs: Set<string>,
+  apiAvailable: boolean
 ): PortfolioProject {
   const metadata = projectMetadata[repository.full_name];
   const baseSlug =
@@ -164,6 +172,7 @@ function toProject(
     archived: repository.archived,
     updatedAt: repository.updated_at,
     defaultBranch: repository.default_branch,
+    apiAvailable,
     repository,
   };
 }
@@ -171,7 +180,7 @@ function toProject(
 async function fetchAccountRepositories(
   account: string,
   kind: PortfolioGroup['kind']
-): Promise<GitHubRepository[]> {
+): Promise<GitHubRepository[] | null> {
   const url =
     kind === 'personal'
       ? 'https://api.github.com/users/' +
@@ -182,19 +191,42 @@ async function fetchAccountRepositories(
         '/repos?type=public&per_page=100&sort=updated';
 
   const repositories = await githubJson<GitHubRepository[]>(url);
-  if (!repositories) {
-    throw new Error(
-      'Could not load public repositories for ' +
-        account +
-        '. Check the GitHub API token and rate limit.'
-    );
-  }
+  if (!repositories) return null;
 
   return repositories.filter(isPublicNonFork).sort(byRecentlyUpdated);
 }
 
-/** Load all public, non-fork repositories before Astro generates static pages. */
-export async function getPortfolioGroups(): Promise<PortfolioGroup[]> {
+/**
+ * Use the curated repository list only when GitHub is unavailable. The
+ * fallback intentionally has no fabricated stars, forks, languages or dates.
+ */
+function getFallbackRepositories(account: string): GitHubRepository[] {
+  return Object.entries(projectMetadata)
+    .filter(([fullName]) => fullName.startsWith(account + '/'))
+    .map(([fullName, metadata]) => {
+      const [, name] = fullName.split('/');
+      return {
+        id: 0,
+        name,
+        full_name: fullName,
+        owner: { login: account },
+        html_url: 'https://github.com/' + fullName,
+        description: metadata.description,
+        private: false,
+        fork: false,
+        archived: metadata.status === 'Archived',
+        visibility: 'public',
+        default_branch: 'main',
+        stargazers_count: null,
+        forks_count: null,
+        language: null,
+        updated_at: '',
+      };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+async function loadPortfolioGroups(): Promise<PortfolioGroup[]> {
   const sources: Array<{
     account: string;
     kind: PortfolioGroup['kind'];
@@ -208,19 +240,24 @@ export async function getPortfolioGroups(): Promise<PortfolioGroup[]> {
     })),
   ];
 
-  const [personalRepositories, ...organizationRepositories] =
-    await Promise.all(
-      sources.map((source) =>
-        fetchAccountRepositories(source.account, source.kind)
-      )
-    );
+  const liveRepositories = await Promise.all(
+    sources.map((source) =>
+      fetchAccountRepositories(source.account, source.kind)
+    )
+  );
 
   const usedSlugs = new Set<string>();
   const groups = sources.map((source, index) => {
+    const apiAvailable = liveRepositories[index] !== null;
     const repositories =
-      index === 0
-        ? personalRepositories
-        : organizationRepositories[index - 1];
+      liveRepositories[index] ?? getFallbackRepositories(source.account);
+
+    if (!apiAvailable) {
+      console.warn(
+        'Using curated GitHub repository fallback for ' + source.account +
+        '; live repository data is temporarily unavailable.'
+      );
+    }
 
     return {
       id: source.account,
@@ -228,11 +265,22 @@ export async function getPortfolioGroups(): Promise<PortfolioGroup[]> {
       account: source.account,
       kind: source.kind,
       url: 'https://github.com/' + source.account,
+      apiAvailable,
       repositories: repositories.map((repository) =>
-        toProject(repository, source.kind, usedSlugs)
+        toProject(repository, source.kind, usedSlugs, apiAvailable)
       ),
     };
   });
 
   return groups.filter((group) => group.repositories.length > 0);
 }
+
+/**
+ * Fetch repository indexes once per static build. Detail pages reuse this
+ * promise rather than issuing another account-level request.
+ */
+export function getPortfolioGroups(): Promise<PortfolioGroup[]> {
+  portfolioGroupsPromise ??= loadPortfolioGroups();
+  return portfolioGroupsPromise;
+}
+

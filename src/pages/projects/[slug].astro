@@ -2,44 +2,35 @@
 import BaseLayout from '@layouts/Layout.astro';
 import { getPortfolioGroups } from '../../utils/github';
 import { marked } from 'marked';
-import {
-  githubJson,
-  type GitHubIssue,
-  type GitHubBranch,
-  type GitHubLanguages,
-} from '../../utils/github';
 
 export async function getStaticPaths() {
   const groups = await getPortfolioGroups();
   const projects = groups.flatMap((group) => group.repositories);
 
   const buildPath = async (project) => {
-    const repository = project.repository;
-    const apiBase = 'https://api.github.com/repos/' + project.owner + '/' + project.repo;
-    const defaultBranch = repository.default_branch || 'main';
+    const defaultBranch = project.defaultBranch || 'main';
+    const repositoryRoot =
+      'https://github.com/' + project.owner + '/' + project.repo + '/blob/' + defaultBranch + '/';
 
-    let readme = `# ${project.name}\n\n${project.description}\n\nREADME is not available yet. Open the source repository to see the latest documentation.`;
-    try {
-      const response = await fetch(`https://raw.githubusercontent.com/${project.owner}/${project.repo}/${defaultBranch}/README.md`);
-      if (response.ok) readme = await response.text();
-    } catch {}
+    let readme =
+      '# ' + project.name + '\n\n' +
+      project.description + '\n\n' +
+      'README is not available in this build. Open the source repository to see the latest documentation.';
 
-    const [activity, branches, languages] = repository
-      ? await Promise.all([
-          githubJson<GitHubIssue[]>(`${apiBase}/issues?state=open&per_page=100`),
-          githubJson<GitHubBranch[]>(`${apiBase}/branches?per_page=100`),
-          githubJson<GitHubLanguages>(`${apiBase}/languages`),
-        ])
-      : [null, null, null];
-
-    const issuesAndPulls = activity ?? [];
-    const issues = issuesAndPulls.filter((item) => !item.pull_request);
-    const pulls = issuesAndPulls.filter((item) => Boolean(item.pull_request));
-    const repositoryLanguages = Object.entries(languages ?? {})
-      .sort((a, b) => b[1] - a[1])
-      .map(([name]) => name);
-
-    const repositoryRoot = `https://github.com/${project.owner}/${project.repo}/blob/${defaultBranch}/`;
+    // README files are fetched from raw.githubusercontent.com, not the
+    // GitHub REST API, and only when live repository metadata is available.
+    if (project.apiAvailable) {
+      try {
+        const response = await fetch(
+          'https://raw.githubusercontent.com/' + project.owner + '/' +
+            project.repo + '/' + defaultBranch + '/README.md',
+          { signal: AbortSignal.timeout(15_000) }
+        );
+        if (response.ok) readme = await response.text();
+      } catch {
+        // Keep the repository description as a useful fallback.
+      }
+    }
 
     const safeHref = (href = '', isImage = false) => {
       if (href.startsWith('#')) return href;
@@ -49,7 +40,10 @@ export async function getStaticPaths() {
 
         if (isImage && resolved.hostname === 'github.com') {
           const match = resolved.pathname.match(/^\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/);
-          if (match) return `https://raw.githubusercontent.com/${match[1]}/${match[2]}/${match[3]}/${match[4]}`;
+          if (match) {
+            return 'https://raw.githubusercontent.com/' +
+              match[1] + '/' + match[2] + '/' + match[3] + '/' + match[4];
+          }
         }
         return resolved.href;
       } catch {
@@ -73,12 +67,12 @@ export async function getStaticPaths() {
       .replace(/\s+(href|src)\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/gi, (_match, attribute, _quoted, doubleValue, singleValue, bareValue) => {
         const value = doubleValue ?? singleValue ?? bareValue ?? '';
         const url = safeHref(value, attribute.toLowerCase() === 'src');
-        return ` ${attribute.toLowerCase()}="${escapeAttribute(url)}"`;
+        return ' ' + attribute.toLowerCase() + '="' + escapeAttribute(url) + '"';
       })
       .replace(/<a\b([^>]*)>/gi, (_match, attributes) => {
         const withoutTarget = attributes.replace(/\s+target\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
         const withoutRel = withoutTarget.replace(/\s+rel\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
-        return `<a${withoutRel} target="_blank" rel="noopener noreferrer">`;
+        return '<a' + withoutRel + ' target="_blank" rel="noopener noreferrer">';
       });
 
     const renderer = new marked.Renderer();
@@ -88,36 +82,22 @@ export async function getStaticPaths() {
     };
     renderer.link = (token) => {
       const href = escapeAttribute(safeHref(token.href ?? ''));
-      const title = token.title ? ` title="${escapeAttribute(token.title)}"` : '';
-      return `<a href="${href}"${title} target="_blank" rel="noopener noreferrer">${token.text ?? ''}</a>`;
+      const title = token.title ? ' title="' + escapeAttribute(token.title) + '"' : '';
+      return '<a href="' + href + '"' + title + ' target="_blank" rel="noopener noreferrer">' +
+        (token.text ?? '') + '</a>';
     };
     renderer.image = (token) => {
       const src = escapeAttribute(safeHref(token.href ?? '', true));
       const alt = escapeAttribute(token.text ?? '');
-      const title = token.title ? ` title="${escapeAttribute(token.title)}"` : '';
-      return `<img src="${src}" alt="${alt}"${title} loading="lazy">`;
+      const title = token.title ? ' title="' + escapeAttribute(token.title) + '"' : '';
+      return '<img src="' + src + '" alt="' + alt + '"' + title + ' loading="lazy">';
     };
 
     const html = marked.parse(readme, { renderer, gfm: true, breaks: false });
 
     return {
       params: { slug: project.slug },
-      props: {
-        project,
-        readmeHtml: html,
-        github: {
-          repository,
-          issues: issues.slice(0, 5),
-          pulls: pulls.slice(0, 5),
-          branches: (branches ?? []).slice(0, 8),
-          branchCount: branches?.length ?? null,
-          languages: repositoryLanguages.slice(0, 5),
-          available: true,
-          issuesAvailable: activity !== null,
-          branchesAvailable: branches !== null,
-          languagesAvailable: languages !== null,
-        },
-      },
+      props: { project, readmeHtml: html },
     };
   };
 
@@ -128,10 +108,10 @@ export async function getStaticPaths() {
   return paths;
 }
 
-const { project, readmeHtml, github } = Astro.props;
-const repoUrl = project.htmlUrl;
+const { project, readmeHtml } = Astro.props;
 const formatNumber = (value) =>
   typeof value === 'number' ? value.toLocaleString('en') : 'Unavailable';
+const repoUrl = project.htmlUrl;
 ---
 <BaseLayout title={project.name} description={project.description}>
   <a class="back-link" href="/projects">← All projects</a>
@@ -146,44 +126,26 @@ const formatNumber = (value) =>
     <span>{project.status}</span>
   </div>
 
-  <section class="github-overview">
+  <section class="github-overview" data-repository-source={project.apiAvailable ? 'github' : 'fallback'}>
     <div class="github-stats">
-      <span><strong>{formatNumber(github.repository?.stargazers_count)}</strong><small>Stars</small></span>
-      <span><strong>{formatNumber(github.repository?.forks_count)}</strong><small>Forks</small></span>
-      <span><strong>{github.repository?.language ?? (github.available ? 'No primary language' : 'Unavailable')}</strong><small>Primary language</small></span>
-      <span class="github-language-breakdown">{github.languages.length ? github.languages.join(' · ') : github.languagesAvailable ? 'No language data' : 'Language data unavailable'}</span>
+      <span><strong>{formatNumber(project.stars)}</strong><small>Stars</small></span>
+      <span><strong>{formatNumber(project.forks)}</strong><small>Forks</small></span>
+      <span><strong>{project.language ?? 'Unavailable'}</strong><small>Primary language</small></span>
+      <span class="github-language-breakdown">{project.apiAvailable ? 'Repository metadata from GitHub' : 'Live GitHub metrics are temporarily unavailable'}</span>
     </div>
 
     <div class="github-activity-grid">
       <section class="github-panel">
-        <header><h2>Open issues</h2><a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">All issues ↗</a></header>
-        <ul class="github-feed">
-          {github.issues.map((issue) => (
-            <li><a href={issue.html_url} target="_blank" rel="noreferrer">{issue.title}</a><span class="feed-number">#{issue.number}</span></li>
-          ))}
-          {!github.issues.length && <li>{github.issuesAvailable ? 'No open issues.' : 'Issue data unavailable.'}</li>}
-        </ul>
+        <header><h2>Issues</h2><a href={repoUrl + '/issues'} target="_blank" rel="noreferrer">Open issues ↗</a></header>
+        <p>Browse current issues and discussions in the source repository.</p>
       </section>
-
       <section class="github-panel">
-        <header><h2>Open pull requests</h2><a href={`${repoUrl}/pulls`} target="_blank" rel="noreferrer">All PRs ↗</a></header>
-        <ul class="github-feed">
-          {github.pulls.map((pull) => (
-            <li><a href={pull.html_url} target="_blank" rel="noreferrer">{pull.title}</a><span class="feed-number">#{pull.number}</span></li>
-          ))}
-          {!github.pulls.length && <li>{github.issuesAvailable ? 'No open pull requests.' : 'Pull request data unavailable.'}</li>}
-        </ul>
+        <header><h2>Pull requests</h2><a href={repoUrl + '/pulls'} target="_blank" rel="noreferrer">Open pull requests ↗</a></header>
+        <p>See proposed changes and ongoing contributions on GitHub.</p>
       </section>
-
       <section class="github-panel github-branches">
-        <header><h2>Branches</h2><a href={`${repoUrl}/branches`} target="_blank" rel="noreferrer">All branches ↗</a></header>
-        <div class="branch-list">
-          {github.branches.map((item) => (
-            <a href={`${repoUrl}/tree/${item.name.split('/').map(encodeURIComponent).join('/')}`} target="_blank" rel="noreferrer">{item.name}</a>
-          ))}
-          {!github.branches.length && <span>{github.branchesAvailable ? 'No branches available.' : 'Branch data unavailable.'}</span>}
-          {github.branchCount !== null && <span class="branch-count">{github.branchCount === 100 ? '100+' : github.branchCount} branches</span>}
-        </div>
+        <header><h2>Branches</h2><a href={repoUrl + '/branches'} target="_blank" rel="noreferrer">Browse branches ↗</a></header>
+        <div class="branch-list"><span>Default branch: {project.defaultBranch}</span></div>
       </section>
     </div>
   </section>
