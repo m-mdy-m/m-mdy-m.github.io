@@ -5,13 +5,6 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 8
-    groups:
-      astro-and-build:
-        patterns:
-          - "astro"
-          - "@astrojs/*"
-          - "tailwindcss"
-          - "typescript"
   - package-ecosystem: github-actions
     directory: /
     schedule:
