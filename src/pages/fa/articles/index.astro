@@ -1,0 +1,9 @@
+---
+import BaseLayout from '@layouts/Layout.astro';
+import { getAllArticles } from '../../../services/articles.service';
+const articles=await getAllArticles();
+const formatDate=(v:string)=>new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium'}).format(new Date(v));
+---
+<BaseLayout title="نوشته‌ها" description="مقاله‌ها و نوشته‌های فنی مهدی مامشلی در DEV و Medium.">
+<header class="page-header"><p class="page-eyebrow">نوشتار / یادداشت‌ها</p><h1>نوشته‌ها</h1><p>مجموعه‌ای از مقاله‌ها و نوشته‌های منتشرشده در DEV و Medium. عنوان و توضیح اصلی نوشته‌ها به زبان انتشار باقی می‌ماند.</p></header>
+<section class="content-section"><div class="simple-list">{articles.map(a=><article class="simple-row"><h2><a href={a.url} target="_blank" rel="noreferrer">{a.title} ↗</a></h2><p>{a.description}</p><div class="row-meta">{a.platform==='devto'?'DEV':a.platform==='medium'?'Medium':'وب‌سایت'} · {formatDate(a.publishedAt)} · {a.readingTime} دقیقه مطالعه</div>{a.tags.length>0&&<div class="row-meta">{a.tags.join(' · ')}</div>}</article>)}</div></section></BaseLayout>
