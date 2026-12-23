@@ -3,8 +3,17 @@ import '@styles/global.css';
 export interface Props { title: string; description?: string; }
 const { title, description = 'Mahdi Mamashli — software developer working across systems software, backend architecture, and developer tools.' } = Astro.props;
 const pathname = Astro.url.pathname;
-const pageTitle = title === 'Home' ? 'Mahdi Mamashli' : `${title} — Mahdi Mamashli`;
-const nav = [
+const isFa = pathname === '/fa' || pathname.startsWith('/fa/');
+const englishPath = isFa ? (pathname.replace(/^\/fa(?=\/|$)/, '') || '/') : pathname;
+const persianPath = isFa ? pathname : (pathname === '/' ? '/fa/' : '/fa' + pathname);
+const pageTitle = title === 'Home' || title === 'خانه' ? 'Mahdi Mamashli' : `${title} — Mahdi Mamashli`;
+const nav = isFa ? [
+  { label: 'پروژه‌ها', href: '/fa/projects' },
+  { label: 'کتاب‌ها', href: '/fa/books' },
+  { label: 'مقاله‌های پژوهشی', href: '/fa/papers' },
+  { label: 'نوشته‌ها', href: '/fa/articles' },
+  { label: 'درباره', href: '/fa/about' },
+] : [
   { label: 'Projects', href: '/projects' },
   { label: 'Books', href: '/books' },
   { label: 'Papers', href: '/papers' },
@@ -13,7 +22,7 @@ const nav = [
 ];
 ---
 <!doctype html>
-<html lang="en">
+<html lang={isFa ? 'fa' : 'en'} dir={isFa ? 'rtl' : 'ltr'}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,26 +34,35 @@ const nav = [
   <meta property="og:url" content={Astro.url.href} />
   <title>{pageTitle}</title>
   <link rel="canonical" href={Astro.url.href} />
+  <link rel="alternate" hreflang="en" href={new URL(englishPath, Astro.site)} />
+  <link rel="alternate" hreflang="fa" href={new URL(persianPath, Astro.site)} />
+  <link rel="alternate" hreflang="x-default" href={new URL(englishPath, Astro.site)} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  {isFa && <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
 <body>
   <div class="site-shell">
     <header class="site-header">
-      <a class="wordmark" href="/" aria-label="Mahdi Mamashli home">
+      <a class="wordmark" href={isFa ? '/fa/' : '/'} aria-label="Mahdi Mamashli home">
         <svg viewBox="0 0 36 36" role="img" aria-label="MM monogram">
           <path d="M5 29V7l13 14L31 7v22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" />
           <path d="M5 29h7M24 29h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" />
         </svg>
       </a>
-      <nav class="site-nav" aria-label="Main navigation">
+      <nav class="site-nav" aria-label={isFa ? 'پیمایش اصلی' : 'Main navigation'}>
         {nav.map((item) => <a href={item.href} aria-current={pathname === item.href || pathname.startsWith(item.href + '/') ? 'page' : undefined}>{item.label}</a>)}
       </nav>
-      <a class="header-link" href="https://github.com/m-mdy-m" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <div class="header-tools">
+        <a class="language-switch" href={isFa ? englishPath : persianPath} lang={isFa ? 'en' : 'fa'}>{isFa ? 'EN' : 'FA'}</a>
+        <a class="header-link" href="https://github.com/m-mdy-m" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
     </header>
     <main id="main" class="site-main"><slot /></main>
     <footer class="site-footer">
       <span>© {new Date().getFullYear()} Mahdi Mamashli</span>
-      <a href="mailto:bitsgenix@gmail.com">bitsgenix@gmail.com</a>
+      <a href="mailto:bitsgenix@gmail.com" dir="ltr">bitsgenix@gmail.com</a>
     </footer>
   </div>
 </body>
