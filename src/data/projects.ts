@@ -321,4 +321,23 @@ export const projectMetadata: Record<string, ProjectMetadata> = {
     status: 'Active development',
     role: 'Creator / maintainer',
   },
+
+  'papyrxis/data-is-dna': {
+    slug: 'data-is-dna',
+    name: 'Data Is DNA',
+    description: 'A book exploring data and data types as the foundations of computation.',
+    descriptionFa: 'کتابی دربارهٔ داده و نوع‌های داده به‌عنوان پایه‌های محاسبات؛ از معنای اطلاعات و بازنمایی آن تا مدل‌های ریاضی، ساختارهای برنامه‌نویسی، الگوریتم‌ها و شیوهٔ قرار گرفتن داده در حافظه. کتاب عمداً میان نگاه نظری، فلسفی و جزئیات فنی رفت‌وآمد می‌کند.',
+    tags: ['Data', 'Type systems', 'Computer science', 'Technical writing'],
+    status: 'Living publication',
+    role: 'Author',
+  },
+  'm-mdy-m/m-mdy-m.github.io': {
+    slug: 'personal-website',
+    name: 'Personal Website',
+    description: 'Personal website and portfolio.',
+    descriptionFa: 'همین وب‌سایت شخصی؛ جایی برای معرفی پروژه‌ها، کتاب‌ها، نوشته‌ها و مسیر کاری و پژوهشی من. کد سایت هم به‌صورت عمومی نگهداری می‌شود.',
+    tags: ['Astro', 'Website', 'Portfolio'],
+    status: 'Active development',
+    role: 'Creator',
+  },
 };
