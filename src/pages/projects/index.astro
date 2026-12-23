@@ -1,192 +1,58 @@
 ---
 import BaseLayout from '@layouts/Layout.astro';
-import TerminalWindow from '@components/TerminalWindow.astro';
-import { getAllProjects } from '@services/projects.service';
-
-const allProjects = await getAllProjects();
-
-const active = allProjects.filter(p => p.status === 'active');
-const maintenance = allProjects.filter(p => p.status === 'maintenance');
-const archived = allProjects.filter(p => p.status === 'archived');
+const projects = [
+  { name: 'GlandJS', owner: 'glandjs', href: 'https://github.com/glandjs/gland', description: 'A progressive, event-driven Node.js framework for modular server-side applications. Its message-oriented architecture keeps feature modules independent from the transport and implementation behind them.', tags: ['TypeScript', 'Node.js', 'Event-driven'], group: 'Frameworks & applications' },
+  { name: 'CDIN', owner: 'cdin-editor', href: 'https://github.com/cdin-editor/cdin', description: 'A modular, cross-platform editor ecosystem. I have contributed across the editor and its component architecture, including terminal and file-navigation work.', tags: ['C', 'Lua', 'Cross-platform'], group: 'Frameworks & applications' },
+  { name: 'IDIOS', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/idios', description: 'A local-first workspace for learning, planning, repositories, notes, reading, and development, with CLI and installable web interfaces.', tags: ['Go', 'TypeScript', 'SQLite', 'Local-first'], group: 'Frameworks & applications' },
+  { name: 'Pipeline', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/pipeline', description: 'A small task runner and reusable CI workflow toolkit. The same task graph can run locally or through GitHub Actions and GitLab CI.', tags: ['Python', 'CI/CD', 'Automation'], group: 'Developer infrastructure' },
+  { name: 'log.c', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/log.c', description: 'A C11 logging library with explicit logger instances, structured records, configurable output sinks, and a versioned C ABI.', tags: ['C11', 'C ABI', 'Systems'], group: 'Developer infrastructure' },
+  { name: 'GIX', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/gix', description: 'A small, cross-platform command-line tool that makes one Git branching flow repeatable, inspectable, and safer by default.', tags: ['Go', 'Git', 'CLI'], group: 'Developer infrastructure' },
+  { name: 'PSX', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/psx', description: 'A command-line tool for inspecting project structure and working with project layouts.', tags: ['Go', 'CLI', 'Tooling'], group: 'Developer infrastructure' },
+  { name: 'Agas', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/agas', description: 'An HTTP client designed for making and inspecting requests directly from the terminal.', tags: ['TypeScript', 'HTTP', 'CLI'], group: 'Developer infrastructure' },
+  { name: 'FTX.vim', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/ftx.vim', description: 'A lightweight file-tree explorer for Vim and Neovim workflows.', tags: ['Vimscript', 'Editor tooling'], group: 'Developer infrastructure' },
+  { name: 'ZINX', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/zinx', description: 'An early native systems-language design exploring explicit types, pointers, data layout, and predictable control over generated code.', tags: ['Language design', 'C', 'Systems'], group: 'Experiments & learning', status: 'Design in progress' },
+  { name: 'Talken', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/Talken', description: 'A learning project around the design of a minimal phone, starting with software and simulation before hardware.', tags: ['Embedded systems', 'Product design'], group: 'Experiments & learning' },
+  { name: 'Shelf', owner: 'm-mdy-m', href: 'https://github.com/m-mdy-m/shelf', description: 'A local-first reading environment for PDF documents and study notes.', tags: ['Local-first', 'PDF', 'Reading'], group: 'Experiments & learning' },
+  { name: 'QIKS', owner: 'medishen', href: 'https://github.com/medishen/qiks', description: 'A small cache library in the TypeScript and JavaScript package ecosystem.', tags: ['TypeScript', 'Caching', 'npm'], group: 'Developer infrastructure' },
+];
+const groups = [...new Set(projects.map((project) => project.group))];
 ---
-
-<BaseLayout title="Projects | Genix">
-  <TerminalWindow command="ls projects">
-    <div class="space-y-8">
-      <!-- Header -->
-      <div class="space-y-2 pb-6 border-b border-gray-800">
-        <h1 class="text-2xl text-white font-bold">Projects</h1>
-        <p class="text-gray-300 leading-relaxed">
-          Open source tools, libraries, and experiments. Automatically synced from GitHub.
-        </p>
+<BaseLayout title="Selected work" description="Selected open-source projects and software tools by Mahdi Mamashli.">
+  <header class="page-heading">
+    <p class="eyebrow">Selected work</p>
+    <h1>Things I build and contribute to.</h1>
+    <p>A curated selection of frameworks, libraries, developer tools, and experiments. This is not a mirror of every repository on GitHub; forks and learning archives are intentionally kept out of the spotlight.</p>
+  </header>
+  {groups.map((group) => (
+    <section class="section-block" aria-label={group}>
+      <div class="section-heading">
+        <h2>{group}</h2>
+        <p>{projects.filter((project) => project.group === group).length} projects</p>
       </div>
-
-      <!-- Active Projects -->
-      {active.length > 0 && (
-        <section class="space-y-4">
-          <h2 class="text-lg text-gray-300 font-semibold flex items-center gap-2">
-            <span class="text-green-500">●</span>
-            Active Development
-            <span class="text-sm text-gray-600">({active.length})</span>
-          </h2>
-          
-          <div class="grid gap-4">
-            {active.map(project => (
-              <article class="group p-4 rounded border border-gray-900 hover:border-gray-800 transition-colors bg-black/40">
-                <div class="space-y-3">
-                  {/* Header */}
-                  <div class="flex items-start justify-between gap-4">
-                    <a href={`/projects/${project.slug}`} class="flex-1">
-                      <h3 class="text-base text-gray-200 group-hover:text-white transition-colors font-medium">
-                        {project.title}
-                      </h3>
-                    </a>
-                    {project.language && (
-                      <div class="flex items-center gap-1.5 text-xs">
-                        <span 
-                          class="w-2.5 h-2.5 rounded-full" 
-                          style={`background-color: ${project.languageColor}`}
-                        />
-                        <span class="text-gray-400">{project.language}</span>
-                      </div>
-                    )}
-                  </div>
-                  
-                  {/* Description */}
-                  <p class="text-sm text-gray-400 leading-relaxed">
-                    {project.description}
-                  </p>
-                  
-                  {/* Stats */}
-                  <div class="flex flex-wrap items-center gap-3 text-xs text-gray-500">
-                    <span class="flex items-center gap-1">
-                      <span>⭐</span>
-                      <span>{project.stars}</span>
-                    </span>
-                    <span class="flex items-center gap-1">
-                      <span>🍴</span>
-                      <span>{project.forks}</span>
-                    </span>
-                    {project.releases.length > 0 && (
-                      <>
-                        <span>·</span>
-                        <a 
-                          href={project.releases[0].url}
-                          target="_blank"
-                          rel="noopener"
-                          class="hover:text-gray-400">
-                          {project.releases[0].tag}
-                        </a>
-                      </>
-                    )}
-                    <span>·</span>
-                    <span>Updated {new Date(project.pushed).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</span>
-                  </div>
-                  
-                  {/* Tags */}
-                  {project.tags.length > 0 && (
-                    <div class="flex flex-wrap gap-1.5">
-                      {project.tags.slice(0, 5).map(tag => (
-                        <span class="text-xs text-gray-500 bg-gray-950 px-2 py-0.5 rounded">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                  
-                  {/* Links */}
-                  <div class="flex gap-3 text-xs">
-                    <a 
-                      href={`/projects/${project.slug}`}
-                      class="text-gray-500 hover:text-gray-300">
-                      [view details]
-                    </a>
-                    <a 
-                      href={project.repository}
-                      target="_blank"
-                      rel="noopener"
-                      class="text-gray-500 hover:text-gray-300">
-                      [github]
-                    </a>
-                    {project.homepage && (
-                      <a 
-                        href={project.homepage}
-                        target="_blank"
-                        rel="noopener"
-                        class="text-gray-500 hover:text-gray-300">
-                        [homepage]
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <!-- Maintenance Projects -->
-      {maintenance.length > 0 && (
-        <section class="space-y-4">
-          <h2 class="text-lg text-gray-400 font-semibold flex items-center gap-2">
-            <span class="text-yellow-500">◐</span>
-            Maintenance Mode
-            <span class="text-sm text-gray-700">({maintenance.length})</span>
-          </h2>
-          
-          <div class="space-y-3">
-            {maintenance.map(project => (
-              <article class="group flex items-start gap-3 p-3 rounded border border-gray-950 hover:border-gray-900 transition-colors bg-black/20">
-                <span class="text-yellow-500 text-sm mt-0.5">◐</span>
-                <div class="flex-1 space-y-2">
-                  <div class="flex items-start justify-between gap-4">
-                    <a href={`/projects/${project.slug}`}>
-                      <h3 class="text-sm text-gray-300 group-hover:text-gray-200 transition-colors">
-                        {project.title}
-                      </h3>
-                    </a>
-                    {project.language && (
-                      <span class="text-xs text-gray-600">{project.language}</span>
-                    )}
-                  </div>
-                  <p class="text-xs text-gray-500 leading-relaxed">
-                    {project.description}
-                  </p>
-                  <div class="flex items-center gap-3 text-xs text-gray-600">
-                    <span>⭐ {project.stars}</span>
-                    <span>🍴 {project.forks}</span>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <!-- Archived Projects -->
-      {archived.length > 0 && (
-        <section class="space-y-3 pt-4 border-t border-gray-950">
-          <h2 class="text-base text-gray-600 font-semibold flex items-center gap-2">
-            <span class="text-gray-700">○</span>
-            Archived
-            <span class="text-xs text-gray-800">({archived.length})</span>
-          </h2>
-          
-          <div class="space-y-2">
-            {archived.map(project => (
-              <article class="group flex items-center gap-2 text-sm">
-                <span class="text-gray-800">○</span>
-                <a href={`/projects/${project.slug}`} class="text-gray-600 hover:text-gray-500 transition-colors">
-                  {project.title}
-                </a>
-                {project.language && (
-                  <span class="text-xs text-gray-700">({project.language})</span>
-                )}
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
+      <div class="project-grid">
+        {projects.filter((project) => project.group === group).map((project, index) => (
+          <a class="project-card" href={project.href} target="_blank" rel="noreferrer">
+            <span class="card-arrow" aria-hidden="true">↗</span>
+            <span class="project-number">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{project.name}</h3>
+            <p>{project.description}</p>
+            <div class="card-meta">
+              {project.tags.map((tag) => <span class="tag">{tag}</span>)}
+              {project.status && <span class="tag">{project.status}</span>}
+            </div>
+            <span class="tile-label" style="margin: 1rem 0 0">{project.owner}/{project.name.toLowerCase()}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+  <section class="section-block">
+    <div class="section-heading"><h2>Project spaces</h2></div>
+    <div class="org-grid">
+      <a class="org-card" href="https://github.com/glandjs" target="_blank" rel="noreferrer"><span><strong>GlandJS</strong><span>Framework and Node.js packages</span></span><span class="external-mark">↗</span></a>
+      <a class="org-card" href="https://github.com/cdin-editor" target="_blank" rel="noreferrer"><span><strong>CDIN Editor</strong><span>Editor, runtime, kernel, and registry</span></span><span class="external-mark">↗</span></a>
+      <a class="org-card" href="https://github.com/papyrxis" target="_blank" rel="noreferrer"><span><strong>Papyrxis</strong><span>Books, papers, and learning projects</span></span><span class="external-mark">↗</span></a>
+      <a class="org-card" href="https://github.com/medishen" target="_blank" rel="noreferrer"><span><strong>Medishen</strong><span>Packages and supporting projects</span></span><span class="external-mark">↗</span></a>
     </div>
-  </TerminalWindow>
+  </section>
 </BaseLayout>

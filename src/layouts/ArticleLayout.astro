@@ -1,7 +1,5 @@
 ---
-import '@styles/global.css';
-import ArticleStyles from '@components/ArticleStyles.astro';
-
+import BaseLayout from '@layouts/Layout.astro';
 export interface Props {
   title: string;
   description?: string;
@@ -9,73 +7,9 @@ export interface Props {
   backLink?: string;
   backText?: string;
 }
-
-const { 
-  title, 
-  description = 'A terminal-style personal website',
-  showBackButton = true,
-  backLink = '/',
-  backText = 'back to terminal'
-} = Astro.props;
+const { title, description, showBackButton = true, backLink = '/', backText = 'Back' } = Astro.props;
 ---
-
-<!DOCTYPE html>
-<html lang="en" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <ArticleStyles />
-    
-    <div class="min-h-screen">
-      <!-- Header -->
-      {showBackButton && (
-        <header class="border-b border-gray-900 sticky top-0 bg-black/95 backdrop-blur-sm z-10">
-          <div class="max-w-4xl mx-auto px-6 py-4">
-            <a href={backLink} 
-               class="text-gray-400 hover:text-gray-200 transition text-sm inline-flex items-center gap-2">
-              <span>←</span>
-              <span>{backText}</span>
-            </a>
-          </div>
-        </header>
-      )}
-      
-      <!-- Article content -->
-      <main class="max-w-4xl mx-auto px-6 py-12">
-        <slot />
-      </main>
-
-      <!-- Footer -->
-      <footer class="border-t border-gray-900 mt-16">
-        <div class="max-w-4xl mx-auto px-6 py-8">
-          <div class="flex justify-between items-center text-xs text-gray-600">
-            <span>© 2025 Genix</span>
-            <div class="flex gap-4">
-              <a href="https://github.com/m-mdy-m" target="_blank" class="hover:text-gray-400 transition">GitHub</a>
-              <a href="mailto:bitsgenix@gmail.com" class="hover:text-gray-400 transition">Email</a>
-            </div>
-          </div>
-        </div>
-      </footer>
-    </div>
-  </body>
-</html>
-
-<style>
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    background: #000000;
-    color: #f5f5f5;
-  }
-</style>
+<BaseLayout title={title} description={description}>
+  {showBackButton && <a class="back-link" href={backLink}><span aria-hidden="true">←</span> {backText}</a>}
+  <slot />
+</BaseLayout>
