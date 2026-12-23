@@ -2,21 +2,40 @@
 import BaseLayout from '@layouts/Layout.astro';
 import { projects } from '../../data/projects';
 import { marked } from 'marked';
+import {
+  githubJson,
+  type GitHubRepository,
+  type GitHubIssue,
+  type GitHubBranch,
+  type GitHubLanguages,
+} from '../../utils/github';
 
 export async function getStaticPaths() {
   return Promise.all(projects.map(async (project) => {
-    let defaultBranch = 'main';
-    let readme = `# ${project.name}\n\n${project.description}\n\nREADME is not available yet. Open the source repository to see the latest documentation.`;
+    const apiBase = `https://api.github.com/repos/${project.owner}/${project.repo}`;
+    const repository = await githubJson<GitHubRepository>(apiBase);
+    const defaultBranch = repository?.default_branch || 'main';
 
+    let readme = `# ${project.name}\n\n${project.description}\n\nREADME is not available yet. Open the source repository to see the latest documentation.`;
     try {
-      const metadata = await fetch(`https://api.github.com/repos/${project.owner}/${project.repo}`);
-      if (metadata.ok) {
-        const repository = await metadata.json();
-        defaultBranch = repository.default_branch || 'main';
-        const response = await fetch(`https://raw.githubusercontent.com/${project.owner}/${project.repo}/${defaultBranch}/README.md`);
-        if (response.ok) readme = await response.text();
-      }
+      const response = await fetch(`https://raw.githubusercontent.com/${project.owner}/${project.repo}/${defaultBranch}/README.md`);
+      if (response.ok) readme = await response.text();
     } catch {}
+
+    const [activity, branches, languages] = repository
+      ? await Promise.all([
+          githubJson<GitHubIssue[]>(`${apiBase}/issues?state=open&per_page=100`),
+          githubJson<GitHubBranch[]>(`${apiBase}/branches?per_page=100`),
+          githubJson<GitHubLanguages>(`${apiBase}/languages`),
+        ])
+      : [null, null, null];
+
+    const issuesAndPulls = activity ?? [];
+    const issues = issuesAndPulls.filter((item) => !item.pull_request);
+    const pulls = issuesAndPulls.filter((item) => Boolean(item.pull_request));
+    const repositoryLanguages = Object.entries(languages ?? {})
+      .sort((a, b) => b[1] - a[1])
+      .map(([name]) => name);
 
     const repositoryRoot = `https://github.com/${project.owner}/${project.repo}/blob/${defaultBranch}/`;
 
@@ -45,8 +64,8 @@ export async function getStaticPaths() {
     const sanitizeReadmeHtml = (raw) => raw
       .replace(/<!--([\s\S]*?)-->/g, '')
       .replace(/<(script|style|iframe|object|embed|form|input|button|textarea|video|audio|source|svg|meta|link|base)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
-      .replace(/\s+(srcset|formaction|action|poster|background|xlink:href)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
       .replace(/<(script|style|iframe|object|embed|form|input|button|textarea|video|audio|source|svg|meta|link|base)\b[^>]*\/?\s*>/gi, '')
+      .replace(/\s+(srcset|formaction|action|poster|background|xlink:href)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
       .replace(/\s+on[a-z0-9_-]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
       .replace(/\s+style\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
       .replace(/\s+(href|src)\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/gi, (_match, attribute, _quoted, doubleValue, singleValue, bareValue) => {
@@ -78,12 +97,33 @@ export async function getStaticPaths() {
     };
 
     const html = marked.parse(readme, { renderer, gfm: true, breaks: false });
-    return { params: { slug: project.slug }, props: { project, readmeHtml: html } };
+
+    return {
+      params: { slug: project.slug },
+      props: {
+        project,
+        readmeHtml: html,
+        github: {
+          repository,
+          issues: issues.slice(0, 5),
+          pulls: pulls.slice(0, 5),
+          branches: (branches ?? []).slice(0, 8),
+          branchCount: branches?.length ?? null,
+          languages: repositoryLanguages.slice(0, 5),
+          available: Boolean(repository),
+          issuesAvailable: activity !== null,
+          branchesAvailable: branches !== null,
+          languagesAvailable: languages !== null,
+        },
+      },
+    };
   }));
 }
 
-const { project, readmeHtml } = Astro.props;
+const { project, readmeHtml, github } = Astro.props;
 const repoUrl = `https://github.com/${project.owner}/${project.repo}`;
+const formatNumber = (value) =>
+  typeof value === 'number' ? value.toLocaleString('en') : 'Unavailable';
 ---
 <BaseLayout title={project.name} description={project.description}>
   <a class="back-link" href="/projects">← All projects</a>
@@ -98,144 +138,47 @@ const repoUrl = `https://github.com/${project.owner}/${project.repo}`;
     <span>{project.status}</span>
   </div>
 
-  <section class="github-overview" data-github-project data-owner={project.owner} data-repo={project.repo}>
+  <section class="github-overview">
     <div class="github-stats">
-      <span><strong data-stat="stars">—</strong><small>Stars</small></span>
-      <span><strong data-stat="forks">—</strong><small>Forks</small></span>
-      <span><strong data-stat="language">—</strong><small>Primary language</small></span>
-      <span class="github-language-breakdown" data-stat="languages">Loading languages…</span>
+      <span><strong>{formatNumber(github.repository?.stargazers_count)}</strong><small>Stars</small></span>
+      <span><strong>{formatNumber(github.repository?.forks_count)}</strong><small>Forks</small></span>
+      <span><strong>{github.repository?.language ?? (github.available ? 'No primary language' : 'Unavailable')}</strong><small>Primary language</small></span>
+      <span class="github-language-breakdown">{github.languages.length ? github.languages.join(' · ') : github.languagesAvailable ? 'No language data' : 'Language data unavailable'}</span>
     </div>
 
     <div class="github-activity-grid">
       <section class="github-panel">
         <header><h2>Open issues</h2><a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">All issues ↗</a></header>
-        <ul class="github-feed" data-feed="issues"><li>Loading…</li></ul>
+        <ul class="github-feed">
+          {github.issues.map((issue) => (
+            <li><a href={issue.html_url} target="_blank" rel="noreferrer">{issue.title}</a><span class="feed-number">#{issue.number}</span></li>
+          ))}
+          {!github.issues.length && <li>{github.issuesAvailable ? 'No open issues.' : 'Issue data unavailable.'}</li>}
+        </ul>
       </section>
+
       <section class="github-panel">
         <header><h2>Open pull requests</h2><a href={`${repoUrl}/pulls`} target="_blank" rel="noreferrer">All PRs ↗</a></header>
-        <ul class="github-feed" data-feed="pulls"><li>Loading…</li></ul>
+        <ul class="github-feed">
+          {github.pulls.map((pull) => (
+            <li><a href={pull.html_url} target="_blank" rel="noreferrer">{pull.title}</a><span class="feed-number">#{pull.number}</span></li>
+          ))}
+          {!github.pulls.length && <li>{github.issuesAvailable ? 'No open pull requests.' : 'Pull request data unavailable.'}</li>}
+        </ul>
       </section>
+
       <section class="github-panel github-branches">
         <header><h2>Branches</h2><a href={`${repoUrl}/branches`} target="_blank" rel="noreferrer">All branches ↗</a></header>
-        <div class="branch-list" data-feed="branches"><span>Loading…</span></div>
+        <div class="branch-list">
+          {github.branches.map((item) => (
+            <a href={`${repoUrl}/tree/${item.name.split('/').map(encodeURIComponent).join('/')}`} target="_blank" rel="noreferrer">{item.name}</a>
+          ))}
+          {!github.branches.length && <span>{github.branchesAvailable ? 'No branches available.' : 'Branch data unavailable.'}</span>}
+          {github.branchCount !== null && <span class="branch-count">{github.branchCount === 100 ? '100+' : github.branchCount} branches</span>}
+        </div>
       </section>
     </div>
   </section>
 
   <article class="readme-content" set:html={readmeHtml}></article>
 </BaseLayout>
-
-<script>
-  const overview = document.querySelector('[data-github-project]');
-
-  if (overview) {
-    const owner = overview.getAttribute('data-owner');
-    const repo = overview.getAttribute('data-repo');
-    const base = `https://api.github.com/repos/${owner}/${repo}`;
-    const headers = { Accept: 'application/vnd.github+json' };
-
-    const request = async (path) => {
-      const response = await fetch(`${base}${path}`, { headers });
-      if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
-      return response.json();
-    };
-
-    const formatNumber = (value) => new Intl.NumberFormat().format(value ?? 0);
-
-    const renderFeed = (selector, items, emptyMessage) => {
-      const list = overview.querySelector(selector);
-      if (!list) return;
-      list.replaceChildren();
-
-      if (!items?.length) {
-        const empty = document.createElement('li');
-        empty.textContent = emptyMessage;
-        list.append(empty);
-        return;
-      }
-
-      for (const item of items.slice(0, 5)) {
-        const line = document.createElement('li');
-        const link = document.createElement('a');
-        const number = document.createElement('span');
-        link.href = item.html_url;
-        link.target = '_blank';
-        link.rel = 'noreferrer';
-        link.textContent = item.title;
-        number.className = 'feed-number';
-        number.textContent = `#${item.number}`;
-        line.append(link, number);
-        list.append(line);
-      }
-    };
-
-    const renderBranches = (branches) => {
-      const list = overview.querySelector('[data-feed="branches"]');
-      if (!list) return;
-      list.replaceChildren();
-
-      if (!branches?.length) {
-        const empty = document.createElement('span');
-        empty.textContent = 'No branches available.';
-        list.append(empty);
-        return;
-      }
-
-      for (const branch of branches.slice(0, 8)) {
-        const link = document.createElement('a');
-        link.href = `https://github.com/${owner}/${repo}/tree/${encodeURI(branch.name)}`;
-        link.target = '_blank';
-        link.rel = 'noreferrer';
-        link.textContent = branch.name;
-        list.append(link);
-      }
-
-      const count = document.createElement('span');
-      count.className = 'branch-count';
-      count.textContent = `${branches.length}${branches.length === 100 ? '+' : ''} branches`;
-      list.append(count);
-    };
-
-    const loadActivity = async () => {
-      const [repository, issues, pulls, branches, languages] = await Promise.all([
-        request(''),
-        request('/issues?state=open&per_page=100'),
-        request('/pulls?state=open&per_page=100'),
-        request('/branches?per_page=100'),
-        request('/languages')
-      ]);
-
-      const stars = overview.querySelector('[data-stat="stars"]');
-      const forks = overview.querySelector('[data-stat="forks"]');
-      const language = overview.querySelector('[data-stat="language"]');
-      const languageBreakdown = overview.querySelector('[data-stat="languages"]');
-
-      if (stars) stars.textContent = formatNumber(repository.stargazers_count);
-      if (forks) forks.textContent = formatNumber(repository.forks_count);
-      if (language) language.textContent = repository.language || '—';
-
-      if (languageBreakdown) {
-        const names = Object.entries(languages || {})
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 5)
-          .map(([name]) => name);
-        languageBreakdown.textContent = names.length ? names.join(' · ') : 'No language data';
-      }
-
-      renderFeed('[data-feed="issues"]', (issues || []).filter((item) => !item.pull_request), 'No open issues.');
-      renderFeed('[data-feed="pulls"]', pulls || [], 'No open pull requests.');
-      renderBranches(branches || []);
-    };
-
-    loadActivity().catch(() => {
-      for (const selector of ['[data-feed="issues"]', '[data-feed="pulls"]']) {
-        const list = overview.querySelector(selector);
-        if (list) list.textContent = 'GitHub activity is temporarily unavailable.';
-      }
-      const branches = overview.querySelector('[data-feed="branches"]');
-      if (branches) branches.textContent = 'GitHub activity is temporarily unavailable.';
-      const languageBreakdown = overview.querySelector('[data-stat="languages"]');
-      if (languageBreakdown) languageBreakdown.textContent = 'GitHub data unavailable';
-    });
-  }
-</script>
