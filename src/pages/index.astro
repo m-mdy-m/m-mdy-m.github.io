@@ -22,12 +22,15 @@ import BaseLayout from '@layouts/Layout.astro';
       </div>
     </div>
     <figure class="home-portrait">
-      <div class="portrait-frame">
-        <img src="/images/author-photo.jpg" alt="Mahdi as a young child" width="780" height="585" fetchpriority="high" />
-        <span class="portrait-corner portrait-corner-tl" aria-hidden="true"></span>
-        <span class="portrait-corner portrait-corner-br" aria-hidden="true"></span>
+      <div class="portrait-card">
+        <div class="portrait-image">
+          <img src="/images/author-photo.jpg" alt="Mahdi as a young child" width="780" height="585" fetchpriority="high" />
+        </div>
+        <figcaption>
+          <span class="portrait-caption-title">A little throwback</span>
+          <span class="portrait-caption-meta">PERSONAL ARCHIVE · 01</span>
+        </figcaption>
       </div>
-      <figcaption><span>ARCHIVE / 01</span><span>THE EARLY YEARS</span></figcaption>
     </figure>
   </section>
 </BaseLayout>
