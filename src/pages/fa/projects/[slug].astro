@@ -7,83 +7,26 @@ export async function getStaticPaths() {
 }
 const { project } = Astro.props;
 const repositoryUrl = 'https://github.com/' + project.owner + '/' + project.repo;
-const statusLabels: Record<string, string> = {
-  'Active development': 'در حال توسعه',
-  'In development': 'در دست ساخت',
-  Maintained: 'در حال نگه‌داری',
-  Experimental: 'آزمایشی',
-  Exploration: 'در مرحلهٔ بررسی و ایده‌پردازی',
-  Archived: 'بایگانی‌شده',
-  'Public repository': 'مخزن عمومی',
-  'Learning project': 'پروژهٔ آموزشی',
-  'Personal configuration': 'پیکربندی شخصی',
-  Documentation: 'مستندات',
-  'Living publication': 'اثر در حال تکمیل',
-  'Personal page': 'صفحهٔ شخصی',
-};
-const tagLabels: Record<string, string> = {
-  'Event-driven': 'رویدادمحور',
-  Framework: 'چارچوب',
-  Editor: 'ویرایشگر',
-  'Cross-platform': 'چندسکویی',
-  Modular: 'ماژولار',
-  'Local-first': 'محلی‌محور',
-  Workspace: 'محیط کاری',
-  Library: 'کتابخانه',
-  Systems: 'سامانه‌ها',
-  Automation: 'خودکارسازی',
-  Build: 'ساخت',
-  'Developer tools': 'ابزارهای توسعه',
-  Tooling: 'ابزارها',
-  Networking: 'شبکه',
-  'Editor tooling': 'ابزارهای ویرایشگر',
-  Embedded: 'نهفته',
-  Simulation: 'شبیه‌سازی',
-  'Product design': 'طراحی محصول',
-  Reading: 'مطالعه',
-  Caching: 'کش',
-  Algorithms: 'الگوریتم‌ها',
-  'Data structures': 'ساختمان داده',
-  Configuration: 'پیکربندی',
-  'Time tracking': 'ثبت زمان',
-  'Technical writing': 'نگارش فنی',
-  Research: 'پژوهش',
-  Publishing: 'انتشار',
-  'Type systems': 'نظام‌های نوع',
-  'Computer science': 'علوم کامپیوتر',
-  'Profile': 'معرفی',
-  'Documentation': 'مستندات',
-};
-const roleLabels: Record<string, string> = {
-  'Creator / maintainer': 'سازنده و نگه‌دارنده',
-  Creator: 'سازنده',
-  Contributor: 'مشارکت‌کننده',
-  'Organization repository': 'مخزن سازمانی',
-  'Personal repository': 'مخزن شخصی',
-  Author: 'نویسنده',
-};
 ---
-<BaseLayout title={project.name} description={project.descriptionFa}>
+<BaseLayout title={project.name} description={project.description}>
   <a class="back-link" href="/fa/projects">← بازگشت به فهرست پروژه‌ها</a>
   <header class="page-header">
-    <p class="page-eyebrow">پروژهٔ متن‌باز · <span dir="ltr">{project.fullName}</span></p>
+    <p class="page-eyebrow">مخزن GitHub · <span dir="ltr">{project.fullName}</span></p>
     <h1>{project.name}</h1>
-    <p>{project.descriptionFa}</p>
+    <p dir="auto">{project.description}</p>
   </header>
   <div class="project-meta-line">
-    {project.language && <span>زبان اصلی: <bdi>{project.language}</bdi></span>}
+    {project.language && <span><bdi>{project.language}</bdi></span>}
     <span>{project.stars.toLocaleString('fa-IR')} ستاره</span>
     <span>{project.forks.toLocaleString('fa-IR')} انشعاب</span>
-    <span>{statusLabels[project.status] ?? 'مخزن عمومی'}</span>
-    <span>{roleLabels[project.role] ?? 'مخزن عمومی'}</span>
+    <span><bdi>{project.status}</bdi></span>
+    <span><bdi>{project.role}</bdi></span>
     {project.archived && <span>بایگانی‌شده</span>}
   </div>
-  {project.tags.length > 0 && <div class="home-links">{project.tags.map((tag) => <span>{tagLabels[tag] ?? <bdi>{tag}</bdi>}</span>)}</div>}
+  {project.tags.length > 0 && <div class="home-links">{project.tags.map((tag) => <span><bdi>{tag}</bdi></span>)}</div>}
   <article class="article-content">
-    <h2>دربارهٔ این پروژه</h2>
-    <p>{project.descriptionFa}</p>
-    <p>این معرفی، خلاصه‌ای فارسی از هدف و جایگاه پروژه است. برای جزئیات پیاده‌سازی، راهنمای نصب، نمونه‌کدها و آخرین تغییرات، مستندات خود مخزن مرجع دقیق‌تری هستند و ممکن است به زبان انگلیسی نگهداری شوند.</p>
-    <p><a href={repositoryUrl} target="_blank" rel="noreferrer">مشاهدهٔ مخزن و مستندات در GitHub ↗</a></p>
+    <p>این صفحه اطلاعات عمومی همان مخزن را از GitHub نمایش می‌دهد. برای راهنمای نصب، نمونه‌کدها، جزئیات فنی و آخرین تغییرات، مستندات خود پروژه را ببین.</p>
+    <p><a href={repositoryUrl} target="_blank" rel="noreferrer">باز کردن مخزن و مستندات در GitHub ↗</a></p>
   </article>
   <div class="home-links"><a href="/fa/projects">بازگشت به همهٔ پروژه‌ها</a></div>
 </BaseLayout>
