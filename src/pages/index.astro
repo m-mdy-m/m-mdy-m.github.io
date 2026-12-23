@@ -1,39 +1,37 @@
 ---
 import BaseLayout from '@layouts/Layout.astro';
 const projects = [
-  {n:'GlandJS',d:'Event-driven Node.js framework',lang:'TypeScript',href:'/projects/glandjs',type:'framework'},
-  {n:'CDIN',d:'Modular cross-platform editor',lang:'C · Lua',href:'/projects/cdin',type:'editor'},
-  {n:'IDIOS',d:'Local-first personal workspace',lang:'Go · TypeScript',href:'/projects/idios',type:'application'},
-  {n:'XORON5',d:'From-scratch operating system',lang:'C · Assembly',href:'/projects/xoron5',type:'systems'},
-  {n:'ZINX',d:'Tiny native language design',lang:'C · Systems',href:'/projects/zinx',type:'language'},
-  {n:'log.c',d:'C11 logging library',lang:'C11',href:'/projects/log-c',type:'library'},
-  {n:'Pipeline',d:'Small task runner and CI toolkit',lang:'Python',href:'/projects/pipeline',type:'tool'},
-  {n:'GIX',d:'Git workflow CLI',lang:'Go',href:'/projects/gix',type:'cli'},
+  { name: 'GlandJS', description: 'An event-driven Node.js framework.', meta: 'TypeScript · Framework', href: '/projects/glandjs' },
+  { name: 'CDIN', description: 'A modular, cross-platform editor.', meta: 'C · Lua · Editor', href: '/projects/cdin' },
+  { name: 'IDIOS', description: 'A local-first personal workspace.', meta: 'Go · TypeScript', href: '/projects/idios' },
+  { name: 'XORON5', description: 'An experimental operating system.', meta: 'C · Assembly', href: '/projects/xoron5' },
+  { name: 'ZINX', description: 'A small native systems-language design.', meta: 'Language design', href: '/projects/zinx' },
+  { name: 'log.c', description: 'A C11 logging library.', meta: 'C11 · Library', href: '/projects/log-c' },
 ];
-const profiles=[['GitHub','github.com/m-mdy-m','https://github.com/m-mdy-m'],['npm','npmjs.com/~medishns','https://www.npmjs.com/~medishns'],['Docker Hub','hub.docker.com/u/bitsgenix','https://hub.docker.com/u/bitsgenix'],['DEV','dev.to/m__mdy__m','https://dev.to/m__mdy__m'],['ORCID','0009-0003-9739-7736','https://orcid.org/0009-0003-9739-7736']];
 ---
-<BaseLayout title="Home" description="Genix — software developer, open-source builder, and technical writer.">
-  <div class="page-scroll home-dashboard">
-    <section class="hero-terminal" data-reveal>
-      <div class="panel hero-main">
-        <div><div class="prompt">guest@genix:~$ whoami</div><h1>Hi, I'm <span>Mahdi</span>.<br/>I build things beneath the surface.</h1><p>Software developer · Systems & backend · Open-source builder · Technical writing</p></div>
-        <div class="hero-links"><a class="retro-button" href="/projects">[ EXPLORE PROJECTS ]</a><a class="retro-button" href="/books">[ BOOKS & PAPERS ]</a><a class="retro-button" href="mailto:bitsgenix@gmail.com">[ CONTACT ]</a></div>
-      </div>
-      <aside class="panel profile-panel">
-        <div class="profile-id"><div class="avatar-box">G_</div><div><div class="profile-name">GENIX / M. MAMASHLI</div><div class="profile-meta">Independent developer</div></div></div>
-        <div class="profile-lines"><div class="profile-line"><span>FOCUS</span><span>Systems / Backend</span></div><div class="profile-line"><span>STATUS</span><span>Building & learning</span></div><div class="profile-line"><span>MODE</span><span>Independent</span></div><div class="profile-line"><span>MAIL</span><span>bitsgenix@gmail.com</span></div></div>
-      </aside>
-    </section>
-    <section class="panel home-section" data-reveal>
-      <div class="panel-head"><span>01 / selected repositories</span><a href="/projects">[ VIEW ALL → ]</a></div>
-      <div class="panel-body"><div class="tile-grid home-tiles">
-        {projects.map((p,i)=><a class="tile" href={p.href}><div><span class="tile-index">/{String(i+1).padStart(2,'0')} · {p.type}</span><div class="tile-title">{p.n}</div><div class="tile-desc">{p.d}</div></div><div class="tile-foot"><span>{p.lang}</span><span>OPEN ↗</span></div></a>)}
-      </div></div>
-    </section>
-    <div class="home-bottom">
-      <section class="panel" data-reveal><div class="panel-head"><span>02 / writing desk</span><a href="/articles">[ ARTICLES → ]</a></div><div class="panel-body"><div class="link-list"><a href="/books">BOOKS</a><a href="/papers">PAPERS</a><a href="/articles">ARTICLES</a><a href="/about">ABOUT ME</a></div><p class="tile-desc">ARLIZ · MATHESIS · The Art of Algorithmic Analysis · Data and the Physical World</p></div></section>
-      <section class="panel" data-reveal><div class="panel-head"><span>03 / external nodes</span><span>LINKS</span></div><div class="panel-body"><div class="link-list">{profiles.map(p=><a href={p[2]} target="_blank" rel="noreferrer">{p[0]} ↗</a>)}</div><p class="tile-desc">Project spaces: <a class="green" href="https://github.com/glandjs">GlandJS</a> · <a class="green" href="https://github.com/cdin-editor">CDIN</a> · <a class="green" href="https://github.com/papyrxis">Papyrxis</a> · <a class="green" href="https://github.com/medishen">Medishen</a></p></div></section>
+<BaseLayout title="Home">
+  <section class="home-intro">
+    <p class="eyebrow">Software developer · Open-source builder</p>
+    <h1>Mahdi Mamashli</h1>
+    <p class="lead">I work on systems software, backend architecture, and developer tools. Most of my projects start with a simple question: how does this actually work?</p>
+    <p class="sublead">Also known as Genix.</p>
+    <div class="home-actions">
+      <a class="small-button" href="/projects">Projects</a>
+      <a class="small-button" href="/books">Books & writing</a>
+      <a class="small-button" href="mailto:bitsgenix@gmail.com">Email</a>
     </div>
-    <div class="tile-foot" style="padding:10px 2px"><span>guest@genix:~$ <span class="green">ready</span><span class="cursor"></span></span><span>SCROLL FOR MORE · NAVIGATION ABOVE</span></div>
-  </div>
+    <div class="home-links">
+      <a href="https://github.com/m-mdy-m" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a href="https://www.npmjs.com/~medishns" target="_blank" rel="noreferrer">npm ↗</a>
+      <a href="https://hub.docker.com/u/bitsgenix" target="_blank" rel="noreferrer">Docker Hub ↗</a>
+      <a href="https://dev.to/m__mdy__m" target="_blank" rel="noreferrer">DEV ↗</a>
+      <a href="https://orcid.org/0009-0003-9739-7736" target="_blank" rel="noreferrer">ORCID ↗</a>
+    </div>
+  </section>
+  <section class="home-projects">
+    <div class="section-heading"><h2>Selected projects</h2><a href="/projects">All projects →</a></div>
+    <div class="tile-grid">
+      {projects.map((project) => <a class="project-tile" href={project.href}><div><strong>{project.name}</strong><p>{project.description}</p></div><span>{project.meta}</span></a>)}
+    </div>
+  </section>
 </BaseLayout>
