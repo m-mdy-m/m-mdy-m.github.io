@@ -1,28 +1,25 @@
 # Genix — brand identity exploration
 
-This folder contains the isolated brand exploration handoff. The full editable package is delivered as eight base64 text parts because the GitHub file API accepts text content only.
+Eight original visual directions for **GENIX / Mahdi Mamashli**, organized as an isolated exploration.
 
-## Restore the complete package
+## Restore and view
 
-From this directory, concatenate the four parts and decode:
+Extract `genix-brand-exploration-source.tar.gz` in this directory:
 
 ```sh
-cat source-archive.part-*.b64 | base64 -d > genix-brand-exploration-source.tar.gz
 tar -xzf genix-brand-exploration-source.tar.gz
 ```
 
-On Windows PowerShell:
+Open `genix-brand-exploration/comparison/index.html` for the interactive visual comparison. The archive includes eight option folders, editable SVG symbols, monochrome and inverted versions, GENIX and full-name lockups, favicon files, 16/24/32px tests, per-option READMEs, PNG previews, and a nine-criterion scorecard.
 
-```powershell
-$parts = Get-Content source-archive.part-*.b64 -Raw
-[IO.File]::WriteAllBytes("genix-brand-exploration-source.tar.gz", [Convert]::FromBase64String(($parts -replace '\s','')))
-tar -xzf genix-brand-exploration-source.tar.gz
-```
+## Shortlist
 
-Open `genix-brand-exploration/comparison/index.html` after extraction.
+1. **08 — Switchback**: strongest all-round silhouette and most balanced long-term candidate.
+2. **07 — Signal / Period**: most unusual typographic personality, a strong alternative.
+3. **02 — The Trace**: expressive continuous-line signature; requires a dedicated favicon drawing.
 
-The archive contains option-01 through option-08, editable standalone SVG symbols, monochrome and inverted versions, GENIX and full-name lockups, favicon files, 16/24/32px previews, per-option READMEs, comparison visuals and the scored recommendation.
+## Scope
 
-No live site file has been modified: `src/layouts/Layout.astro`, `src/styles/global.css` and `public/favicon.svg` are unchanged. This branch is an exploration only; nothing is merged into `main`.
+This PR does not alter `src/layouts/Layout.astro`, `src/styles/global.css`, `public/favicon.svg`, homepage content, or any existing functionality. Nothing is merged into `main`.
 
-Recommended shortlist: **08 — Switchback**, **07 — Signal / Period**, **02 — The Trace**.
+The scorecard is a comparative design judgment, not user research. Review small-size optical corrections, font licensing, and trademark similarity before public adoption.
