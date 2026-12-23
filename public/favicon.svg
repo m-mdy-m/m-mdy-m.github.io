@@ -1,5 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="2" y="2" width="60" height="60" rx="13" fill="#14171c" stroke="#525963" stroke-width="1.5"/>
-  <path d="M13 46V17l19 20 19-20v29" fill="none" stroke="#f1f2f4" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M13 46h9M42 46h9" fill="none" stroke="#c1c6ce" stroke-width="4" stroke-linecap="square"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="foldline" x1="9" y1="8" x2="53" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3F5F7"/>
+      <stop offset=".52" stop-color="#C8CED6"/>
+      <stop offset="1" stop-color="#7F8996"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#14171C" stroke="#343B45" stroke-width="1.5"/>
+  <path
+    d="M12 17H34L48 31V48H29L15 34V24H31L40 33"
+    stroke="url(#foldline)"
+    stroke-width="5"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+  <path d="M12 17H20" stroke="#F3F5F7" stroke-width="5" stroke-linecap="square"/>
 </svg>
