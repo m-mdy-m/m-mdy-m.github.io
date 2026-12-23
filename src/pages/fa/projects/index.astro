@@ -15,18 +15,18 @@ const usingFallback = groups.some((group) => !group.apiAvailable);
 const fmt = (n: number) => n.toLocaleString('fa-IR');
 const fmtStat = (n: number | null) => n === null ? '—' : fmt(n);
 ---
-<BaseLayout title="پروژه‌ها" description="فهرست زندهٔ مخزن‌های عمومی حساب شخصی و سازمان‌های مرتبط.">
+<BaseLayout title="پروژه‌ها" description="فهرست زندهٔ ریپازیتوری‌های عمومی حساب شخصی و سازمان‌های مرتبط.">
   <header class="page-header project-index-header">
     <p class="page-eyebrow">ساختن، آزمودن، به‌اشتراک‌گذاشتن</p>
     <h1>پروژه‌ها</h1>
-    <p>مخزن‌های عمومی حساب شخصی و سازمان‌های مرتبط را اینجا یک‌جا می‌بینی. فهرست، توضیحات و آمار از GitHub دریافت می‌شوند؛ بنابراین اطلاعات هر مخزن همان چیزی است که در منبع اصلی ثبت شده است.</p>
-    <div class="repo-summary" aria-label="خلاصهٔ مخزن‌ها">
-      <span><strong>{fmt(total)}</strong> مخزن عمومی</span>
+    <p>ریپازیتوری‌های عمومی حساب شخصی و سازمان‌های مرتبط را اینجا یک‌جا می‌بینی. فهرست، توضیحات و آمار از GitHub دریافت می‌شوند؛ بنابراین اطلاعات هر ریپازیتوری همان چیزی است که در منبع اصلی ثبت شده است.</p>
+    <div class="repo-summary" aria-label="خلاصهٔ ریپازیتوری‌ها">
+      <span><strong>{fmt(total)}</strong> ریپازیتوری عمومی</span>
       <span><strong>{fmt(personal)}</strong> در حساب شخصی</span>
       <span><strong>{fmt(organizations)}</strong> سازمان</span>
     </div>
   </header>
-  <section class="repo-browser" aria-label="مرور مخزن‌ها بر اساس حساب" data-repository-source={usingFallback ? 'fallback' : 'github'}>
+  <section class="repo-browser" aria-label="مرور ریپازیتوری‌ها بر اساس حساب" data-repository-source={usingFallback ? 'fallback' : 'github'}>
     <p class="repo-browser-label">انتخاب حساب یا سازمان</p>
     <div class="repo-groups">
       {ordered.map((group) => (
@@ -39,8 +39,8 @@ const fmtStat = (n: number | null) => n === null ? '—' : fmt(n);
           <div class="repo-group-panel">
             <div class="repo-panel-heading">
               <div>
-                <p class="page-eyebrow">{group.kind === 'personal' ? 'مخزن‌های حساب شخصی' : 'مخزن‌های سازمانی'}</p>
-                <h2>{group.kind === 'personal' ? 'مهدی مامشلی' : group.account}</h2>
+                <p class="page-eyebrow">{group.kind === 'personal' ? 'ریپازیتوری‌های حساب شخصی' : 'ریپازیتوری‌های سازمانی'}</p>
+                <h2>{group.kind === 'personal' ? 'مهدی ممشلی' : group.account}</h2>
               </div>
               <a class="repo-group-github" href={'https://github.com/' + group.account} target="_blank" rel="noreferrer">نمایش حساب در GitHub ↗</a>
             </div>
@@ -55,9 +55,9 @@ const fmtStat = (n: number | null) => n === null ? '—' : fmt(n);
                     <p class="repo-description" dir="auto">{project.description}</p>
                     <span class="repo-full-name" dir="ltr">{project.fullName}</span>
                   </div>
-                  <div class="repo-stats" aria-label="آمار مخزن">
+                  <div class="repo-stats" aria-label="آمار ریپازیتوری">
                     <span><strong>{fmtStat(project.stars)}</strong><small>ستاره</small></span>
-                    <span><strong>{fmtStat(project.forks)}</strong><small>انشعاب</small></span>
+                    <span><strong>{fmtStat(project.forks)}</strong><small>فورک</small></span>
                     <span class="repo-language"><bdi>{project.language ?? '—'}</bdi></span>
                   </div>
                   <span class="repo-open" aria-hidden="true">↗</span>
@@ -72,6 +72,6 @@ const fmtStat = (n: number | null) => n === null ? '—' : fmt(n);
   <p class="repo-index-note">
     {usingFallback
       ? 'دسترسی به API گیت‌هاب موقتاً محدود شده؛ فعلاً فهرست پروژه‌های منتخب نمایش داده می‌شود و آمار زنده پس از بازگشت دسترسی به‌روز خواهد شد.'
-      : 'توضیحات و مشخصات هر مخزن از GitHub دریافت می‌شود و به زبان منبع اصلی نمایش داده می‌شود. فقط مخزن‌های عمومی و غیرفورک در این فهرست هستند.'}
+      : 'توضیحات و مشخصات هر ریپازیتوری از GitHub دریافت می‌شود و به زبان منبع اصلی نمایش داده می‌شود. فقط ریپازیتوری‌های عمومی و غیرفورک در این فهرست هستند.'}
   </p>
 </BaseLayout>
