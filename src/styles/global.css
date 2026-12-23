@@ -378,3 +378,192 @@ a:hover { color: var(--text); }
   .github-branches { grid-column: auto; }
   .github-stats { gap: 8px 17px; }
 }
+
+
+/* Compact identity and collapsible repository groups */
+.wordmark {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  transition: transform .24s ease, color .24s ease;
+}
+.wordmark svg { display: block; width: 30px; height: 30px; }
+.wordmark:hover { color: #fff; transform: translateY(-1px) scale(1.045); }
+
+.repo-groups { display: grid; gap: 9px; }
+.repo-group {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  border-radius: 5px;
+  background: rgba(20,23,28,.58);
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.repo-group[open] {
+  border-color: rgba(242,244,247,.22);
+  background: rgba(20,23,28,.78);
+}
+.repo-group-header {
+  display: flex;
+  min-height: 82px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 17px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.repo-group-header::-webkit-details-marker { display: none; }
+.repo-group-header::marker { content: ""; }
+.repo-group-header:hover { background: rgba(255,255,255,.025); }
+.repo-group-title .page-eyebrow { margin: 0 0 3px; font-size: 9px; }
+.repo-group-title h2 {
+  display: inline;
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 570;
+  letter-spacing: -.015em;
+}
+.repo-group-external { color: var(--muted); font-size: 10px; }
+.repo-group-account {
+  display: block;
+  margin-top: 2px;
+  color: #777f8a;
+  font: 9px/1.4 var(--mono);
+}
+.repo-group-summary { display: inline-flex; align-items: center; gap: 15px; flex: 0 0 auto; }
+.repo-group-count { color: var(--muted); font: 10px/1.5 var(--mono); white-space: nowrap; }
+.repo-group-count strong { margin-right: 4px; color: var(--text); font-size: 13px; font-weight: 560; }
+.repo-group-chevron {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-right: 1px solid #aeb5bf;
+  border-bottom: 1px solid #aeb5bf;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .22s ease;
+}
+.repo-group[open] .repo-group-chevron { transform: translateY(2px) rotate(225deg); }
+.repo-list {
+  border-top: 1px solid var(--line-soft);
+  animation: repo-expand .24s ease both;
+}
+@keyframes repo-expand {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.repo-group-github {
+  display: block;
+  padding: 11px 17px;
+  border-top: 1px solid var(--line-faint);
+  color: var(--muted);
+  font: 9px/1.5 var(--mono);
+}
+.repo-group-github:hover { color: var(--text); background: rgba(255,255,255,.025); }
+.repo-index-note { margin-top: 22px; }
+
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 154px;
+  align-items: center;
+  gap: clamp(28px, 6vw, 76px);
+  max-width: 860px;
+  padding-top: clamp(70px, 12vh, 118px);
+}
+.home-copy { min-width: 0; animation: home-copy-enter .65s cubic-bezier(.2,.7,.25,1) both; }
+@keyframes home-copy-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.home-portrait {
+  width: 154px;
+  margin: 0;
+  justify-self: end;
+  animation: portrait-enter .8s .12s cubic-bezier(.2,.7,.25,1) both, portrait-float 6s 1s ease-in-out infinite;
+}
+@keyframes portrait-enter {
+  from { opacity: 0; transform: translateY(12px) rotate(2deg) scale(.96); }
+  to { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+@keyframes portrait-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+.portrait-frame {
+  position: relative;
+  width: 154px;
+  height: 184px;
+  padding: 5px;
+  overflow: hidden;
+  border: 1px solid rgba(238,241,245,.25);
+  border-radius: 5px;
+  background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.015));
+  box-shadow: 0 12px 34px rgba(0,0,0,.26), 0 0 0 1px rgba(255,255,255,.025);
+  transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+.portrait-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  object-fit: cover;
+  object-position: 50% 42%;
+  filter: grayscale(.16) saturate(.78) contrast(1.04) brightness(.96);
+  transition: filter .35s ease, transform .5s cubic-bezier(.2,.7,.25,1);
+}
+.home-portrait:hover { animation-play-state: paused; }
+.home-portrait:hover .portrait-frame {
+  transform: translateY(-3px) rotate(-1deg);
+  border-color: rgba(255,255,255,.55);
+  box-shadow: 0 18px 42px rgba(0,0,0,.34), 0 0 24px rgba(255,255,255,.045);
+}
+.home-portrait:hover .portrait-frame img {
+  filter: grayscale(0) saturate(.96) contrast(1.04) brightness(1.02);
+  transform: scale(1.045);
+}
+.portrait-corner {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  pointer-events: none;
+  border-color: rgba(255,255,255,.8);
+  border-style: solid;
+}
+.portrait-corner-tl { top: 9px; left: 9px; border-width: 1px 0 0 1px; }
+.portrait-corner-br { right: 9px; bottom: 9px; border-width: 0 1px 1px 0; }
+.home-portrait figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 9px;
+  color: #7f8792;
+  font: 7px/1.4 var(--mono);
+  letter-spacing: .07em;
+}
+@media (max-width: 560px) {
+  .home-intro {
+    grid-template-columns: minmax(0, 1fr) 112px;
+    align-items: start;
+    gap: 17px;
+    padding-top: 62px;
+  }
+  .home-portrait { width: 112px; margin-top: 7px; }
+  .portrait-frame { width: 112px; height: 138px; padding: 4px; }
+  .home-portrait figcaption { flex-direction: column; gap: 2px; font-size: 6px; }
+  .repo-group-header { min-height: 74px; padding: 12px; }
+  .repo-group-summary { gap: 10px; }
+  .repo-group-count { font-size: 9px; }
+  .repo-row { grid-template-columns: minmax(0, 1fr) 14px; gap: 8px; }
+  .repo-stats { grid-column: 1; grid-row: 2; justify-content: flex-start; gap: 12px; }
+  .repo-open { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-copy, .home-portrait, .repo-list { animation: none !important; }
+  .home-portrait:hover .portrait-frame, .home-portrait:hover .portrait-frame img,
+  .wordmark, .repo-group-chevron { transition: none !important; }
+}

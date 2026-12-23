@@ -22,16 +22,18 @@ const formatNumber = (value) => value.toLocaleString('en');
 
   <div class="repo-groups">
     {groups.map((group, index) => (
-      <section class="repo-group" aria-labelledby={'repo-group-' + group.id}>
-        <header class="repo-group-header">
+      <details class="repo-group">
+        <summary class="repo-group-header">
           <div class="repo-group-title">
             <p class="page-eyebrow">{group.kind === 'personal' ? 'Personal account' : 'Organization'} / {String(index + 1).padStart(2, '0')}</p>
-            <h2 id={'repo-group-' + group.id}>
-              <a href={group.url} target="_blank" rel="noreferrer">{group.name}<span aria-hidden="true"> ↗</span></a>
-            </h2>
+            <h2>{group.name}<span class="repo-group-external" aria-hidden="true"> ↗</span></h2>
+            <span class="repo-group-account">{group.account}</span>
           </div>
-          <span class="repo-group-count"><strong>{formatNumber(group.repositories.length)}</strong> repositories</span>
-        </header>
+          <div class="repo-group-summary">
+            <span class="repo-group-count"><strong>{formatNumber(group.repositories.length)}</strong> repositories</span>
+            <span class="repo-group-chevron" aria-hidden="true"></span>
+          </div>
+        </summary>
 
         <div class="repo-list">
           {group.repositories.map((project) => (
@@ -53,7 +55,8 @@ const formatNumber = (value) => value.toLocaleString('en');
             </a>
           ))}
         </div>
-      </section>
+        <a class="repo-group-github" href={'https://github.com/' + group.account} target="_blank" rel="noreferrer">View on GitHub ↗</a>
+      </details>
     ))}
   </div>
 
