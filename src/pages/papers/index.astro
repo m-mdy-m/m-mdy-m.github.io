@@ -1,11 +1,23 @@
 ---
 import BaseLayout from '@layouts/Layout.astro';
 import { getCollection } from 'astro:content';
-const papers=await getCollection('papers');
+const papers = await getCollection('papers');
 ---
 <BaseLayout title="Papers" description="Research papers and technical essays by Mahdi Mamashli.">
-  <div class="page-scroll"><header class="page-intro"><div><div class="kicker">~/papers</div><h1>Research & technical papers</h1><p>Formal questions about data, representation, information, and software systems.</p></div></header>
-    <div class="paper-grid">{papers.map(p=><article class="panel paper-card" data-reveal><div class="book-status">{p.data.status} · {p.data.date}</div><h2>{p.data.title}</h2><p>{p.data.abstract}</p><div class="link-list"><a href={p.data.repository} target="_blank" rel="noreferrer">SOURCE ↗</a>{p.data.pdf&&<a href={p.data.pdf} target="_blank" rel="noreferrer">PDF ↗</a>}</div><div class="rule"></div><div class="link-list">{p.data.keywords.map(k=><span class="tag">{k}</span>)}</div></article>)}</div>
-    <div class="section-label">Publishing workspace</div><div class="panel"><div class="panel-body"><p>Books, papers, LaTeX workspaces, and editorial infrastructure are maintained in Papyrxis.</p><div class="link-list"><a href="https://github.com/papyrxis/papers" target="_blank" rel="noreferrer">PAPYRXIS / PAPERS ↗</a><a href="https://orcid.org/0009-0003-9739-7736" target="_blank" rel="noreferrer">ORCID ↗</a></div></div></div>
-  </div>
+  <header class="page-header">
+    <p class="page-eyebrow">Research / essays</p>
+    <h1>Papers</h1>
+    <p>Research and technical writing on data, representation, information, and software systems.</p>
+  </header>
+  <section class="content-section">
+    <div class="simple-list">
+      {papers.map((paper) => <article class="simple-row">
+        <h2>{paper.data.title}</h2>
+        <p>{paper.data.abstract}</p>
+        <div class="row-meta">{paper.data.status} · {paper.data.date ?? 'Undated'}</div>
+        <div class="row-meta"><a href={paper.data.repository} target="_blank" rel="noreferrer">Source ↗</a>{paper.data.pdf && <> · <a href={paper.data.pdf} target="_blank" rel="noreferrer">PDF ↗</a></>}</div>
+      </article>)}
+    </div>
+  </section>
+  <div class="home-links"><a href="https://github.com/papyrxis/papers" target="_blank" rel="noreferrer">Papyrxis publishing workspace ↗</a><a href="https://orcid.org/0009-0003-9739-7736" target="_blank" rel="noreferrer">ORCID ↗</a></div>
 </BaseLayout>
