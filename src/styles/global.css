@@ -935,3 +935,7 @@ html[lang="fa"] .home-portrait figcaption { direction:rtl; }
 html[lang="fa"] .portrait-caption-meta { text-align:left; }
 html[lang="fa"] .site-footer a { direction:ltr; unicode-bidi:isolate; }
 @media (max-width:760px) { .header-tools { gap:9px; } html[lang="fa"] .site-header { flex-wrap:wrap; } }
+
+html[lang="fa"] .translation-note { padding:12px 14px; border-inline-start:2px solid var(--line); color:var(--muted); font-size:.9em; }
+html[lang="fa"] .article-content :is(pre,code) { direction:ltr; text-align:left; }
+html[lang="fa"] .article-content pre { overflow-x:auto; }
