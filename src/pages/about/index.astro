@@ -1,198 +1,27 @@
 ---
 import ArticleLayout from '@layouts/ArticleLayout.astro';
 ---
-
-<ArticleLayout 
-  title="About | Genix"
-  description="A builder of systems, writer of code, and questioner of abstractions."
-  showBackButton={true}
-  backLink="/"
-  backText="back to terminal">
-  
-  <article class="article-content space-y-12">
-    <!-- Introduction -->
-    <section class="space-y-6">
-      <h1>Genix</h1>
-      <p class="text-xl text-gray-300 leading-relaxed">
-        Backend engineer, open-source developer, and lifelong computer enthusiast from Iran —
-        currently finishing a Bachelor's in Computer Engineering, though the real education started
-        much earlier and never went through a syllabus.
-      </p>
-      <p class="text-lg text-gray-400">
-        I build systems that trade simplicity for scale, and question abstractions until they fall apart.
-        Most of my work lives somewhere between distributed messaging, event-driven architectures, and the
-        philosophy of arrays.
-      </p>
-      <p class="text-lg text-gray-400">
-        Still learning. Still breaking my own designs.
-      </p>
-    </section>
-
-    <!-- Origin Story -->
-    <section class="space-y-6">
-      <h2>How I Got Here</h2>
-      <p>
-        Computers have been around since I was four — first as a source of curiosity and games, later as
-        a window into how technology actually works. Long before I wrote any software, I wrote stories;
-        at thirteen or fourteen I finished my first "book," a dinosaur story with no relation whatsoever
-        to programming. It didn't teach me anything technical, but it left behind a habit that turned out
-        to matter more: pursuing an idea simply because it was interesting, all the way to the end.
-      </p>
-      <p>
-        At nineteen, that childhood fascination with computers turned into something more deliberate.
-        University gave me a syllabus; curiosity gave me a different, mostly self-directed one. I started
-        a personal roadmap repository — <em>Algorithms &amp; Data Structures</em> — that began as study notes
-        and slowly became a learning journal and a map of computer science as I was discovering it,
-        one rabbit hole at a time.
-      </p>
-      <p>
-        That roadmap pulled me through a wider range of languages and paradigms than any course would have
-        assigned — Perl, Haskell, Ada, a bit of raw assembly, alongside the obvious C and C++. C and C++ in
-        particular pulled me toward the lower layers of computing: how abstractions actually emerge from
-        hardware, and how software ultimately talks to the machine underneath it. Most of my serious work
-        since — CLI tools, backend frameworks, validation systems, HTTP clients, file-tree explorers,
-        moderation services — has gravitated toward developer tooling and infrastructure, almost all of it
-        open source.
-      </p>
-      <p>
-        Then a deceptively simple question showed up:
-      </p>
-      <p class="text-center text-xl text-gray-300 italic py-2">
-        What is an array?
-      </p>
-      <p>
-        It looked trivial. It wasn't. Following it seriously turned a familiar programming topic into a
-        much longer inquiry — one that runs from high-level language syntax down through memory layout, CPU
-        caches, and transistor physics, then back up through SIMD, GPUs, and tensor cores, brushing against
-        the foundations of quantum computation along the way. <a href="/books">ARLIZ</a> is the written
-        record of that detour: an attempt to follow one simple question as far as it would go, and to
-        understand not just how arrays are used, but what they actually are.
-      </p>
-    </section>
-
-    <!-- What I Build -->
-    <section class="space-y-6">
-      <h2>What I Build</h2>
-      <p>
-        I write code that solves problems—sometimes elegantly, sometimes through brute force iteration.
-        My focus areas include:
-      </p>
-      <ul class="space-y-3">
-        <li><strong>Event-Driven Architecture:</strong> Building systems where components communicate through events rather than direct calls. My GLAND framework embodies this philosophy.</li>
-        <li><strong>Data Structures:</strong> Not just using them, but understanding why they exist. ARLIZ is my attempt to document that journey from a transistor to a tensor core.</li>
-        <li><strong>Distributed Systems:</strong> How do we build reliable software when everything can fail? This question drives much of my research.</li>
-        <li><strong>Developer Tooling:</strong> From Vim configs to CLI tools, I believe good tools amplify good thinking.</li>
-      </ul>
-    </section>
-
-    <!-- Philosophy -->
-    <section class="space-y-6">
-      <h2>Philosophy</h2>
-      <p>
-        I'm fascinated by the intersection of philosophy and computation.
-        How do we know what we know? What makes a proof convincing?
-        Why do abstractions work—until they don't?
-      </p>
-      <p>
-        <strong>Writing is thinking.</strong> That's why I write books, papers, articles, and documentation.
-        Not to teach—to learn. Every explanation forces clarity. Every attempt to
-        simplify reveals what I don't understand.
-      </p>
-      <p>
-        <strong>Systems over solutions.</strong> How components interact matters more than what they do
-        individually. Emergence is more interesting than implementation. Architecture
-        outlasts code.
-      </p>
-    </section>
-
-    <!-- Current Work -->
-    <section class="space-y-6">
-      <h2>Current Focus</h2>
-      <ul class="space-y-4">
-        <li>
-          <strong>Writing ARLIZ</strong> — Three volumes tracing one question, "what is an array?",
-          from semiconductor physics up through CPU architecture to arrays themselves and where they
-          actually do work.
-        </li>
-        <li>
-          <strong>Writing short papers</strong> — Formal, focused write-ups for questions precise enough
-          to need a definition and a proof rather than a blog post. See <a href="/papers">papers</a>.
-        </li>
-        <li>
-          <strong>Building GLAND</strong> — An event-driven architecture for JavaScript systems.
-          Modular, protocol-agnostic, built for scale.
-        </li>
-        <li>
-          <strong>Algorithm Analysis</strong> — Deepening understanding of complexity theory and formal methods.
-          Currently working through MATHESIS, my book on mathematical foundations.
-        </li>
-      </ul>
-    </section>
-
-    <!-- Tech Stack -->
-    <section class="space-y-6">
-      <h2>Tools & Technologies</h2>
-      <p>What I work with daily:</p>
-      
-      <div class="grid md:grid-cols-2 gap-6">
-        <div>
-          <h3 class="text-lg text-gray-300 mb-3">Languages</h3>
-          <ul class="space-y-2 text-gray-400">
-            <li>TypeScript / JavaScript</li>
-            <li>Node.js / Bun</li>
-            <li>Occasionally: Python, Go</li>
-          </ul>
-        </div>
-        
-        <div>
-          <h3 class="text-lg text-gray-300 mb-3">Infrastructure</h3>
-          <ul class="space-y-2 text-gray-400">
-            <li>PostgreSQL, MongoDB, Redis</li>
-            <li>Docker & container orchestration</li>
-            <li>Linux (Void, primarily)</li>
-          </ul>
-        </div>
-        
-        <div>
-          <h3 class="text-lg text-gray-300 mb-3">Environment</h3>
-          <ul class="space-y-2 text-gray-400">
-            <li>Vim (with custom VEX config)</li>
-            <li>i3 window manager</li>
-            <li>Terminal-first workflow</li>
-          </ul>
-        </div>
-        
-        <div>
-          <h3 class="text-lg text-gray-300 mb-3">Writing</h3>
-          <ul class="space-y-2 text-gray-400">
-            <li>LaTeX for technical books</li>
-            <li>Markdown for documentation</li>
-            <li>Astro for web content</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="space-y-6">
-      <h2>Get in Touch</h2>
-      <p>
-        I'm always interested in discussing systems design, algorithms, or the philosophy of software.
-      </p>
-      <ul class="space-y-3">
-        <li>
-          <strong>Email:</strong> <a href="mailto:bitsgenix@gmail.com">bitsgenix@gmail.com</a>
-        </li>
-        <li>
-          <strong>GitHub:</strong> <a href="https://github.com/m-mdy-m" target="_blank" rel="noopener">github.com/m-mdy-m</a>
-        </li>
-        <li>
-          <strong>Dev.to:</strong> <a href="https://dev.to/m__mdy__m" target="_blank" rel="noopener">dev.to/m__mdy__m</a>
-        </li>
-        <li>
-          <strong>Medium:</strong> <a href="https://medium.com/@m-mdy-m" target="_blank" rel="noopener">medium.com/@m-mdy-m</a>
-        </li>
-      </ul>
-    </section>
+<ArticleLayout title="About" description="About Mahdi Mamashli — software developer focused on systems, backend architecture, and developer tooling." showBackButton={false}>
+  <article class="article-content">
+    <p class="eyebrow">About</p>
+    <h1>Mahdi Mamashli</h1>
+    <p>I am a software developer and computer engineering student interested in the layers beneath everyday software: system interfaces, backend architecture, developer tools, and the way information is represented and moved through a system.</p>
+    <p>My work ranges from C libraries and cross-platform tools to TypeScript and Node.js frameworks and local-first applications. I enjoy taking a project through its full lifecycle: shaping the architecture and APIs, implementing the core, writing tests and documentation, and making releases reproducible.</p>
+    <h2>What I work on</h2>
+    <ul>
+      <li><strong>Systems and native software:</strong> C11, C ABI design, platform interfaces, and cross-platform development.</li>
+      <li><strong>Backend architecture:</strong> Node.js, TypeScript, event-driven systems, dependency injection, HTTP APIs, and adapters.</li>
+      <li><strong>Developer infrastructure:</strong> command-line tools, CI/CD, Docker and OCI, build systems, and release automation.</li>
+      <li><strong>Local-first applications:</strong> software that keeps workflows and data useful without depending on a permanently connected service.</li>
+    </ul>
+    <h2>How I approach engineering</h2>
+    <p>I value explicit contracts, small components, understandable boundaries, and behavior that can be verified. I use automation and AI-assisted development where they help with bounded tasks, but review changes and rely on tests and direct inspection before accepting them.</p>
+    <h2>Writing and learning</h2>
+    <p>I also write about computer science and software engineering. My bilingual book <em>Data and the Physical World</em> explores data, meaning, representation, information theory, signals, and physical realization. Other ongoing work includes books and notes on algorithms, mathematical foundations, and computer systems.</p>
+    <p><a href="https://github.com/papyrxis/papers" target="_blank" rel="noreferrer">Papers and book source</a> · <a href="https://dev.to/m__mdy__m" target="_blank" rel="noreferrer">Technical articles</a></p>
+    <h2>Tools and languages</h2>
+    <p>C, TypeScript, JavaScript, Go, Lua, Python, Bash, Node.js, MySQL, MongoDB, Redis, SQLite, Git, Docker, GitHub Actions, GitLab CI, Make, CMake, LaTeX, and Pandoc.</p>
+    <h2>Elsewhere</h2>
+    <p><a href="https://github.com/m-mdy-m" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.npmjs.com/~medishns" target="_blank" rel="noreferrer">npm</a> · <a href="https://hub.docker.com/u/bitsgenix" target="_blank" rel="noreferrer">Docker Hub</a> · <a href="https://orcid.org/0009-0003-9739-7736" target="_blank" rel="noreferrer">ORCID</a></p>
   </article>
 </ArticleLayout>
