@@ -1,20 +1,22 @@
 ---
 import BaseLayout from '@layouts/Layout.astro';
-import { projects } from '../../data/projects';
+import { getPortfolioGroups } from '../../utils/github';
 import { marked } from 'marked';
 import {
   githubJson,
-  type GitHubRepository,
   type GitHubIssue,
   type GitHubBranch,
   type GitHubLanguages,
 } from '../../utils/github';
 
 export async function getStaticPaths() {
-  return Promise.all(projects.map(async (project) => {
-    const apiBase = `https://api.github.com/repos/${project.owner}/${project.repo}`;
-    const repository = await githubJson<GitHubRepository>(apiBase);
-    const defaultBranch = repository?.default_branch || 'main';
+  const groups = await getPortfolioGroups();
+  const projects = groups.flatMap((group) => group.repositories);
+
+  const buildPath = async (project) => {
+    const repository = project.repository;
+    const apiBase = 'https://api.github.com/repos/' + project.owner + '/' + project.repo;
+    const defaultBranch = repository.default_branch || 'main';
 
     let readme = `# ${project.name}\n\n${project.description}\n\nREADME is not available yet. Open the source repository to see the latest documentation.`;
     try {
@@ -110,18 +112,24 @@ export async function getStaticPaths() {
           branches: (branches ?? []).slice(0, 8),
           branchCount: branches?.length ?? null,
           languages: repositoryLanguages.slice(0, 5),
-          available: Boolean(repository),
+          available: true,
           issuesAvailable: activity !== null,
           branchesAvailable: branches !== null,
           languagesAvailable: languages !== null,
         },
       },
     };
-  }));
+  };
+
+  const paths = [];
+  for (let index = 0; index < projects.length; index += 6) {
+    paths.push(...await Promise.all(projects.slice(index, index + 6).map(buildPath)));
+  }
+  return paths;
 }
 
 const { project, readmeHtml, github } = Astro.props;
-const repoUrl = `https://github.com/${project.owner}/${project.repo}`;
+const repoUrl = project.htmlUrl;
 const formatNumber = (value) =>
   typeof value === 'number' ? value.toLocaleString('en') : 'Unavailable';
 ---
@@ -133,7 +141,7 @@ const formatNumber = (value) =>
   </header>
 
   <div class="project-meta-line">
-    <span>{project.owner}/{project.repo}</span>
+    <span>{project.fullName}</span>
     <span>{project.role}</span>
     <span>{project.status}</span>
   </div>

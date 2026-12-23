@@ -1,40 +1,61 @@
 ---
 import BaseLayout from '@layouts/Layout.astro';
-import { projects } from '../../data/projects';
-import { githubJson, type GitHubRepository } from '../../utils/github';
+import { getPortfolioGroups } from '../../utils/github';
 
-const repositories = await Promise.all(
-  projects.map(async (project) => ({
-    project,
-    repository: await githubJson<GitHubRepository>(
-      `https://api.github.com/repos/${project.owner}/${project.repo}`
-    ),
-  }))
-);
-
-const formatNumber = (value: number | undefined) =>
-  typeof value === 'number' ? value.toLocaleString('en') : 'Unavailable';
+const groups = await getPortfolioGroups();
+const totalRepositories = groups.reduce((total, group) => total + group.repositories.length, 0);
+const personalCount = groups.find((group) => group.kind === 'personal')?.repositories.length ?? 0;
+const organizationCount = groups.filter((group) => group.kind === 'organization').length;
+const formatNumber = (value) => value.toLocaleString('en');
 ---
-<BaseLayout title="Projects" description="Open-source projects by Mahdi Mamashli, with repository statistics from GitHub.">
+<BaseLayout title="Projects" description="A live index of public, non-fork repositories across Mahdi Mamashli's personal GitHub account and organizations.">
   <header class="page-header project-index-header">
-    <p class="page-eyebrow">Open source</p>
+    <p class="page-eyebrow">Open source / Repository index</p>
     <h1>Projects</h1>
-    <p>Repositories and tools, connected to GitHub.</p>
+    <p>Public work across personal and organization repositories. Synced from GitHub at build time.</p>
+    <div class="repo-summary" aria-label="Repository summary">
+      <span><strong>{formatNumber(totalRepositories)}</strong> public repositories</span>
+      <span><strong>{formatNumber(personalCount)}</strong> personal</span>
+      <span><strong>{formatNumber(organizationCount)}</strong> organizations</span>
+    </div>
   </header>
 
-  <section class="project-list" aria-label="GitHub repositories">
-    {repositories.map(({ project, repository }) => (
-      <a class="project-row" href={`/projects/${project.slug}`}>
-        <div class="project-row-main">
-          <h2>{project.name}</h2>
-          <p>{project.description}</p>
+  <div class="repo-groups">
+    {groups.map((group, index) => (
+      <section class="repo-group" aria-labelledby={'repo-group-' + group.id}>
+        <header class="repo-group-header">
+          <div class="repo-group-title">
+            <p class="page-eyebrow">{group.kind === 'personal' ? 'Personal account' : 'Organization'} / {String(index + 1).padStart(2, '0')}</p>
+            <h2 id={'repo-group-' + group.id}>
+              <a href={group.url} target="_blank" rel="noreferrer">{group.name}<span aria-hidden="true"> ↗</span></a>
+            </h2>
+          </div>
+          <span class="repo-group-count"><strong>{formatNumber(group.repositories.length)}</strong> repositories</span>
+        </header>
+
+        <div class="repo-list">
+          {group.repositories.map((project) => (
+            <a class="repo-row" href={'/projects/' + project.slug}>
+              <div class="repo-main">
+                <div class="repo-name-line">
+                  <h3>{project.name}</h3>
+                  {project.archived && <span class="repo-status">Archived</span>}
+                </div>
+                <p class="repo-description">{project.description}</p>
+                <span class="repo-full-name">{project.fullName}</span>
+              </div>
+              <div class="repo-stats" aria-label="Repository statistics">
+                <span><strong>{formatNumber(project.stars)}</strong><small>stars</small></span>
+                <span><strong>{formatNumber(project.forks)}</strong><small>forks</small></span>
+                <span class="repo-language">{project.language ?? 'No primary language'}</span>
+              </div>
+              <span class="repo-open" aria-hidden="true">↗</span>
+            </a>
+          ))}
         </div>
-        <div class="project-stats" aria-label="Repository statistics">
-          <span class="project-stat"><strong>{formatNumber(repository?.stargazers_count)}</strong><small>stars</small></span>
-          <span class="project-stat"><strong>{formatNumber(repository?.forks_count)}</strong><small>forks</small></span>
-          <span class="project-stat project-language">{repository?.language ?? 'No primary language'}</span>
-        </div>
-      </a>
+      </section>
     ))}
-  </section>
+  </div>
+
+  <p class="repo-index-note">Only public repositories are listed. Forks and private repositories are excluded. Archived repositories remain visible and are labelled.</p>
 </BaseLayout>
