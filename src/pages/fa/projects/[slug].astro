@@ -13,8 +13,8 @@ const formatStat = (value: number | null) => value === null ? '—' : value.toLo
   <a class="back-link" href="/fa/projects">← بازگشت به فهرست پروژه‌ها</a>
   <header class="page-header">
     <p class="page-eyebrow">ریپازیتوری GitHub · <span dir="ltr">{project.fullName}</span></p>
-    <h1>{project.name}</h1>
-    <p dir="auto">{project.description}</p>
+    <h1 dir="ltr">{project.name}</h1>
+    <p dir="ltr">{project.description}</p>
   </header>
   <div class="project-meta-line">
     {project.language && <span><bdi>{project.language}</bdi></span>}
