@@ -18,8 +18,8 @@ const formatStat = (value: number | null) => value === null ? '—' : value.toLo
   </header>
   <div class="project-meta-line" dir="ltr">
     {project.language && <span><bdi>{project.language}</bdi></span>}
-    <span>{formatStat(project.stars)} Stars</span>
-    <span>{formatStat(project.forks)} Forks</span>
+    <span>{formatStat(project.stars)} stars</span>
+    <span>{formatStat(project.forks)} fork</span>
     <span><bdi>{project.status}</bdi></span>
     <span><bdi>{project.role}</bdi></span>
     {project.archived && <span>بایگانی‌شده</span>}
