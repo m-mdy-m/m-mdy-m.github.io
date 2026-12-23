@@ -9,27 +9,6 @@ const thoughtsCollection = defineCollection({
   }),
 });
 
-const projectsCollection = defineCollection({
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    tags: z.array(z.string()).default([]),
-    image: z.string().url().optional(),
-    repository: z.string().url(),
-    status: z.enum(['active', 'archived', 'maintenance']).default('active'),
-  }),
-});
-
-const articlesCollection = defineCollection({
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    category: z.string(),
-    tags: z.array(z.string()).default([]),
-    links: z.record(z.string().url()).optional(),
-  }),
-});
-
 const booksCollection = defineCollection({
   schema: z.object({
     title: z.string(),
@@ -58,8 +37,6 @@ const papersCollection = defineCollection({
 
 export const collections = {
   thoughts: thoughtsCollection,
-  projects: projectsCollection,
-  articles: articlesCollection,
   books: booksCollection,
   papers: papersCollection,
 };
