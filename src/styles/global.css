@@ -915,3 +915,48 @@ a:hover { color: var(--text); }
   .home-copy, .home-portrait { animation: none !important; }
   .home-portrait::before, .portrait-card, .portrait-image img, .portrait-image::after { transition: none !important; }
 }
+
+
+/* Custom Genix identity mark */
+.wordmark {
+  display: inline-flex;
+  width: auto;
+  height: 38px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  color: var(--text);
+  transition: transform .24s ease, color .24s ease;
+}
+.wordmark img {
+  display: block;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  transition: transform .28s cubic-bezier(.2,.7,.25,1), filter .28s ease;
+}
+.wordmark .wordmark-label {
+  color: #dce1e7;
+  font: 10px/1 var(--mono);
+  font-weight: 600;
+  letter-spacing: .16em;
+  transform: translateY(1px);
+  transition: color .2s ease, letter-spacing .25s ease;
+}
+.wordmark:hover { color: #fff; transform: none; }
+.wordmark:hover img {
+  transform: translateY(-1px) rotate(2deg);
+  filter: drop-shadow(0 0 7px rgba(226,232,240,.2));
+}
+.wordmark:hover .wordmark-label {
+  color: #fff;
+  letter-spacing: .19em;
+}
+@media (max-width: 560px) {
+  .wordmark { height: 34px; gap: 7px; }
+  .wordmark img { width: 30px; height: 30px; }
+  .wordmark .wordmark-label { font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wordmark, .wordmark img, .wordmark .wordmark-label { transition: none !important; }
+}
