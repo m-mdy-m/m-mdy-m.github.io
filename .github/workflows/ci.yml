@@ -23,6 +23,9 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-      - name: Verify generated GitHub statistics
+      - name: Build static site
+        run: pnpm build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Verify generated repository index
         run: node scripts/verify-github-stats.mjs
