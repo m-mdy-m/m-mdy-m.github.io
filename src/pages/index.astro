@@ -3,21 +3,31 @@ import BaseLayout from '@layouts/Layout.astro';
 ---
 <BaseLayout title="Home">
   <section class="home-intro">
-    <p class="eyebrow">Software developer · Open-source builder</p>
-    <h1>Mahdi Mamashli</h1>
-    <p class="lead">I work on systems software, backend architecture, and developer tools. Most of my projects start with a simple question: how does this actually work?</p>
-    <p class="sublead">Also known as Genix.</p>
-    <div class="home-actions">
-      <a class="small-button" href="/projects">Explore projects</a>
-      <a class="small-button" href="/books">Books & writing</a>
-      <a class="small-button" href="mailto:bitsgenix@gmail.com">Get in touch</a>
+    <div class="home-copy">
+      <p class="eyebrow">Software developer · Open-source builder</p>
+      <h1>Mahdi Mamashli</h1>
+      <p class="lead">I work on systems software, backend architecture, and developer tools. Most of my projects start with a simple question: how does this actually work?</p>
+      <p class="sublead">Also known as Genix.</p>
+      <div class="home-actions">
+        <a class="small-button" href="/projects">Explore projects</a>
+        <a class="small-button" href="/books">Books & writing</a>
+        <a class="small-button" href="mailto:bitsgenix@gmail.com">Get in touch</a>
+      </div>
+      <div class="home-links" aria-label="External profiles">
+        <a href="https://github.com/m-mdy-m" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="https://www.npmjs.com/~medishns" target="_blank" rel="noreferrer">npm ↗</a>
+        <a href="https://hub.docker.com/u/bitsgenix" target="_blank" rel="noreferrer">Docker Hub ↗</a>
+        <a href="https://dev.to/m__mdy__m" target="_blank" rel="noreferrer">DEV ↗</a>
+        <a href="https://orcid.org/0009-0003-9739-7736" target="_blank" rel="noreferrer">ORCID ↗</a>
+      </div>
     </div>
-    <div class="home-links" aria-label="External profiles">
-      <a href="https://github.com/m-mdy-m" target="_blank" rel="noreferrer">GitHub ↗</a>
-      <a href="https://www.npmjs.com/~medishns" target="_blank" rel="noreferrer">npm ↗</a>
-      <a href="https://hub.docker.com/u/bitsgenix" target="_blank" rel="noreferrer">Docker Hub ↗</a>
-      <a href="https://dev.to/m__mdy__m" target="_blank" rel="noreferrer">DEV ↗</a>
-      <a href="https://orcid.org/0009-0003-9739-7736" target="_blank" rel="noreferrer">ORCID ↗</a>
-    </div>
+    <figure class="home-portrait">
+      <div class="portrait-frame">
+        <img src="/images/author-photo.jpg" alt="Mahdi as a young child" width="780" height="585" fetchpriority="high" />
+        <span class="portrait-corner portrait-corner-tl" aria-hidden="true"></span>
+        <span class="portrait-corner portrait-corner-br" aria-hidden="true"></span>
+      </div>
+      <figcaption><span>ARCHIVE / 01</span><span>THE EARLY YEARS</span></figcaption>
+    </figure>
   </section>
 </BaseLayout>

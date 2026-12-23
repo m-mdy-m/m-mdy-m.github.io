@@ -30,7 +30,12 @@ const nav = [
 <body>
   <div class="site-shell">
     <header class="site-header">
-      <a class="wordmark" href="/" aria-label="Mahdi Mamashli home">m<span>.</span></a>
+      <a class="wordmark" href="/" aria-label="Mahdi Mamashli home">
+        <svg viewBox="0 0 36 36" role="img" aria-label="MM monogram">
+          <path d="M5 29V7l13 14L31 7v22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" />
+          <path d="M5 29h7M24 29h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" />
+        </svg>
+      </a>
       <nav class="site-nav" aria-label="Main navigation">
         {nav.map((item) => <a href={item.href} aria-current={pathname === item.href || pathname.startsWith(item.href + '/') ? 'page' : undefined}>{item.label}</a>)}
       </nav>
