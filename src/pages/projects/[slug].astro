@@ -7,6 +7,7 @@ export async function getStaticPaths() {
   return Promise.all(projects.map(async (project) => {
     let defaultBranch = 'main';
     let readme = `# ${project.name}\n\n${project.description}\n\nREADME is not available yet. Open the source repository to see the latest documentation.`;
+
     try {
       const metadata = await fetch(`https://api.github.com/repos/${project.owner}/${project.repo}`);
       if (metadata.ok) {
@@ -16,42 +17,225 @@ export async function getStaticPaths() {
         if (response.ok) readme = await response.text();
       }
     } catch {}
-    const renderer = new marked.Renderer();
-    const safeHref = (href = '') => {
+
+    const repositoryRoot = `https://github.com/${project.owner}/${project.repo}/blob/${defaultBranch}/`;
+
+    const safeHref = (href = '', isImage = false) => {
       if (href.startsWith('#')) return href;
       try {
-        const resolved = new URL(href, `https://github.com/${project.owner}/${project.repo}/blob/${defaultBranch}/`);
-        return ['https:', 'http:', 'mailto:'].includes(resolved.protocol) ? resolved.href : '#';
-      } catch { return '#'; }
+        const resolved = new URL(href, repositoryRoot);
+        if (!['https:', 'http:', 'mailto:'].includes(resolved.protocol)) return '#';
+
+        if (isImage && resolved.hostname === 'github.com') {
+          const match = resolved.pathname.match(/^\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/);
+          if (match) return `https://raw.githubusercontent.com/${match[1]}/${match[2]}/${match[3]}/${match[4]}`;
+        }
+        return resolved.href;
+      } catch {
+        return '#';
+      }
     };
+
+    const escapeAttribute = (value) => value
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+    const sanitizeReadmeHtml = (raw) => raw
+      .replace(/<!--([\s\S]*?)-->/g, '')
+      .replace(/<(script|style|iframe|object|embed|form|input|button|textarea|video|audio|source|svg|meta|link|base)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
+      .replace(/\s+(srcset|formaction|action|poster|background|xlink:href)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+      .replace(/<(script|style|iframe|object|embed|form|input|button|textarea|video|audio|source|svg|meta|link|base)\b[^>]*\/?\s*>/gi, '')
+      .replace(/\s+on[a-z0-9_-]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+      .replace(/\s+style\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+      .replace(/\s+(href|src)\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/gi, (_match, attribute, _quoted, doubleValue, singleValue, bareValue) => {
+        const value = doubleValue ?? singleValue ?? bareValue ?? '';
+        const url = safeHref(value, attribute.toLowerCase() === 'src');
+        return ` ${attribute.toLowerCase()}="${escapeAttribute(url)}"`;
+      })
+      .replace(/<a\b([^>]*)>/gi, (_match, attributes) => {
+        const withoutTarget = attributes.replace(/\s+target\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+        const withoutRel = withoutTarget.replace(/\s+rel\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+        return `<a${withoutRel} target="_blank" rel="noopener noreferrer">`;
+      });
+
+    const renderer = new marked.Renderer();
     renderer.html = (token) => {
       const raw = typeof token === 'string' ? token : (token.text ?? token.raw ?? '');
-      return raw.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return sanitizeReadmeHtml(raw);
     };
     renderer.link = (token) => {
-      const href = safeHref(token.href ?? '');
-      const title = token.title ? ` title="${token.title.replace(/"/g, '&quot;')}"` : '';
+      const href = escapeAttribute(safeHref(token.href ?? ''));
+      const title = token.title ? ` title="${escapeAttribute(token.title)}"` : '';
       return `<a href="${href}"${title} target="_blank" rel="noopener noreferrer">${token.text ?? ''}</a>`;
     };
     renderer.image = (token) => {
-      const title = token.title ? ` title="${token.title.replace(/"/g, '&quot;')}"` : '';
-      return `<img src="${safeHref(token.href ?? '')}" alt="${token.text ?? ''}"${title} loading="lazy">`;
+      const src = escapeAttribute(safeHref(token.href ?? '', true));
+      const alt = escapeAttribute(token.text ?? '');
+      const title = token.title ? ` title="${escapeAttribute(token.title)}"` : '';
+      return `<img src="${src}" alt="${alt}"${title} loading="lazy">`;
     };
+
     const html = marked.parse(readme, { renderer, gfm: true, breaks: false });
     return { params: { slug: project.slug }, props: { project, readmeHtml: html } };
   }));
 }
+
 const { project, readmeHtml } = Astro.props;
 const repoUrl = `https://github.com/${project.owner}/${project.repo}`;
 ---
 <BaseLayout title={project.name} description={project.description}>
+  <a class="back-link" href="/projects">← All projects</a>
   <header class="project-topline">
     <div><h1>{project.name}</h1><p>{project.description}</p></div>
-    <a class="small-button" href={repoUrl} target="_blank" rel="noreferrer">View on GitHub ↗</a>
+    <a class="small-button" href={repoUrl} target="_blank" rel="noreferrer">View repository ↗</a>
   </header>
+
   <div class="project-meta-line">
-    <span>{project.owner}/{project.repo}</span><span>{project.language}</span><span>{project.status}</span><span>{project.role}</span>
-    {project.tags.map((tag) => <span>{tag}</span>)}
+    <span>{project.owner}/{project.repo}</span>
+    <span>{project.role}</span>
+    <span>{project.status}</span>
   </div>
+
+  <section class="github-overview" data-github-project data-owner={project.owner} data-repo={project.repo}>
+    <div class="github-stats">
+      <span><strong data-stat="stars">—</strong><small>Stars</small></span>
+      <span><strong data-stat="forks">—</strong><small>Forks</small></span>
+      <span><strong data-stat="language">—</strong><small>Primary language</small></span>
+      <span class="github-language-breakdown" data-stat="languages">Loading languages…</span>
+    </div>
+
+    <div class="github-activity-grid">
+      <section class="github-panel">
+        <header><h2>Open issues</h2><a href={`${repoUrl}/issues`} target="_blank" rel="noreferrer">All issues ↗</a></header>
+        <ul class="github-feed" data-feed="issues"><li>Loading…</li></ul>
+      </section>
+      <section class="github-panel">
+        <header><h2>Open pull requests</h2><a href={`${repoUrl}/pulls`} target="_blank" rel="noreferrer">All PRs ↗</a></header>
+        <ul class="github-feed" data-feed="pulls"><li>Loading…</li></ul>
+      </section>
+      <section class="github-panel github-branches">
+        <header><h2>Branches</h2><a href={`${repoUrl}/branches`} target="_blank" rel="noreferrer">All branches ↗</a></header>
+        <div class="branch-list" data-feed="branches"><span>Loading…</span></div>
+      </section>
+    </div>
+  </section>
+
   <article class="readme-content" set:html={readmeHtml}></article>
 </BaseLayout>
+
+<script>
+  const overview = document.querySelector('[data-github-project]');
+
+  if (overview) {
+    const owner = overview.getAttribute('data-owner');
+    const repo = overview.getAttribute('data-repo');
+    const base = `https://api.github.com/repos/${owner}/${repo}`;
+    const headers = { Accept: 'application/vnd.github+json' };
+
+    const request = async (path) => {
+      const response = await fetch(`${base}${path}`, { headers });
+      if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+      return response.json();
+    };
+
+    const formatNumber = (value) => new Intl.NumberFormat().format(value ?? 0);
+
+    const renderFeed = (selector, items, emptyMessage) => {
+      const list = overview.querySelector(selector);
+      if (!list) return;
+      list.replaceChildren();
+
+      if (!items?.length) {
+        const empty = document.createElement('li');
+        empty.textContent = emptyMessage;
+        list.append(empty);
+        return;
+      }
+
+      for (const item of items.slice(0, 5)) {
+        const line = document.createElement('li');
+        const link = document.createElement('a');
+        const number = document.createElement('span');
+        link.href = item.html_url;
+        link.target = '_blank';
+        link.rel = 'noreferrer';
+        link.textContent = item.title;
+        number.className = 'feed-number';
+        number.textContent = `#${item.number}`;
+        line.append(link, number);
+        list.append(line);
+      }
+    };
+
+    const renderBranches = (branches) => {
+      const list = overview.querySelector('[data-feed="branches"]');
+      if (!list) return;
+      list.replaceChildren();
+
+      if (!branches?.length) {
+        const empty = document.createElement('span');
+        empty.textContent = 'No branches available.';
+        list.append(empty);
+        return;
+      }
+
+      for (const branch of branches.slice(0, 8)) {
+        const link = document.createElement('a');
+        link.href = `https://github.com/${owner}/${repo}/tree/${encodeURI(branch.name)}`;
+        link.target = '_blank';
+        link.rel = 'noreferrer';
+        link.textContent = branch.name;
+        list.append(link);
+      }
+
+      const count = document.createElement('span');
+      count.className = 'branch-count';
+      count.textContent = `${branches.length}${branches.length === 100 ? '+' : ''} branches`;
+      list.append(count);
+    };
+
+    const loadActivity = async () => {
+      const [repository, issues, pulls, branches, languages] = await Promise.all([
+        request(''),
+        request('/issues?state=open&per_page=100'),
+        request('/pulls?state=open&per_page=100'),
+        request('/branches?per_page=100'),
+        request('/languages')
+      ]);
+
+      const stars = overview.querySelector('[data-stat="stars"]');
+      const forks = overview.querySelector('[data-stat="forks"]');
+      const language = overview.querySelector('[data-stat="language"]');
+      const languageBreakdown = overview.querySelector('[data-stat="languages"]');
+
+      if (stars) stars.textContent = formatNumber(repository.stargazers_count);
+      if (forks) forks.textContent = formatNumber(repository.forks_count);
+      if (language) language.textContent = repository.language || '—';
+
+      if (languageBreakdown) {
+        const names = Object.entries(languages || {})
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 5)
+          .map(([name]) => name);
+        languageBreakdown.textContent = names.length ? names.join(' · ') : 'No language data';
+      }
+
+      renderFeed('[data-feed="issues"]', (issues || []).filter((item) => !item.pull_request), 'No open issues.');
+      renderFeed('[data-feed="pulls"]', pulls || [], 'No open pull requests.');
+      renderBranches(branches || []);
+    };
+
+    loadActivity().catch(() => {
+      for (const selector of ['[data-feed="issues"]', '[data-feed="pulls"]']) {
+        const list = overview.querySelector(selector);
+        if (list) list.textContent = 'GitHub activity is temporarily unavailable.';
+      }
+      const branches = overview.querySelector('[data-feed="branches"]');
+      if (branches) branches.textContent = 'GitHub activity is temporarily unavailable.';
+      const languageBreakdown = overview.querySelector('[data-stat="languages"]');
+      if (languageBreakdown) languageBreakdown.textContent = 'GitHub data unavailable';
+    });
+  }
+</script>

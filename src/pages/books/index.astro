@@ -1,48 +1,112 @@
 ---
 import BaseLayout from '@layouts/Layout.astro';
-import { getCollection } from 'astro:content';
-const books = await getCollection('books');
-const dataBook = {
-  title: 'Data and the Physical World',
-  subtitle: 'From Meaning to Realization',
-  description: 'A bilingual book exploring physical states, data, signs and representation, mathematical information, signals, and physical realization.',
-  status: 'Living pre-release',
-  repository: 'https://github.com/papyrxis/papers/tree/main/booklets/01-data-and-the-physical-world-from-meaning-to-realization',
-  editions: [
-    ['English PDF', 'https://github.com/papyrxis/papers/releases/download/latest-pre-release/01-data-and-the-physical-world-from-meaning-to-realization--en--Mamashli-Data-and-the-Physical-World-EN-133c75fde979.pdf'],
-    ['Persian PDF', 'https://github.com/papyrxis/papers/releases/download/latest-pre-release/01-data-and-the-physical-world-from-meaning-to-realization--fa--Mamashli-Data-and-the-Physical-World-FA-aeb8fecd2080.pdf'],
-  ],
-};
+
+const releaseUrl = 'https://github.com/papyrxis/papers/releases/tag/latest-pre-release';
+const sourceUrl = 'https://github.com/papyrxis/papers/tree/main/booklets/01-data-and-the-physical-world-from-meaning-to-realization';
+const arlizUrl = 'https://github.com/papyrxis/Arliz';
 ---
-<BaseLayout title="Books" description="Books and long-form technical works by Mahdi Mamashli.">
+<BaseLayout title="Books" description="Published book-length work by Mahdi Mamashli.">
   <header class="page-header">
-    <p class="page-eyebrow">Writing / long form</p>
+    <p class="page-eyebrow">Writing / publication</p>
     <h1>Books</h1>
-    <p>Technical books and long-running study projects. Drafts are labelled as drafts; published editions link to their source and PDF.</p>
   </header>
-  <section class="content-section">
-    <div class="simple-list">
-      <article class="simple-row">
-        <h2>{dataBook.title}<span class="muted"> — {dataBook.subtitle}</span></h2>
-        <p>{dataBook.description}</p>
-        <div class="row-meta">{dataBook.status}</div>
-        <div class="row-meta"><a href={dataBook.repository} target="_blank" rel="noreferrer">Source ↗</a>{dataBook.editions.map((edition) => <> · <a href={edition[1]} target="_blank" rel="noreferrer">{edition[0]} ↗</a></>)}</div>
-      </article>
-      {books.map((book) => <article class="simple-row">
-        <h2>{book.data.title}</h2>
-        <p>{book.data.description}</p>
-        <div class="row-meta">{book.data.status}</div>
-        <div class="row-meta"><a href={book.data.repository} target="_blank" rel="noreferrer">Source ↗</a>{book.data.pdf && <> · <a href={book.data.pdf} target="_blank" rel="noreferrer">PDF ↗</a></>}</div>
-      </article>)}
+
+  <article class="book-feature">
+    <p class="page-eyebrow">ARLIZ / living publication</p>
+    <h2>Data and the Physical World</h2>
+    <p class="book-subtitle">From Meaning to Realization</p>
+    <p class="book-description">A bilingual work tracing the relation between physical states, data, signs and representation, mathematical information, signals, and physical realization.</p>
+
+    <div class="book-meta">
+      <span>Part of <a href={arlizUrl} target="_blank" rel="noreferrer">ARLIZ ↗</a></span>
+      <span>Living pre-release</span>
+      <span data-release-date>Checking latest release…</span>
     </div>
-  </section>
-  <section class="content-section">
-    <h2>More from Papyrxis</h2>
-    <div class="home-links">
-      <a href="https://github.com/papyrxis/Arliz" target="_blank" rel="noreferrer">ARLIZ ↗</a>
-      <a href="https://github.com/papyrxis/mathesis" target="_blank" rel="noreferrer">MATHESIS ↗</a>
-      <a href="https://github.com/papyrxis/art-of-algorithms-analysis" target="_blank" rel="noreferrer">The Art of Algorithmic Analysis ↗</a>
-      <a href="https://github.com/papyrxis/data-is-dna" target="_blank" rel="noreferrer">Data is DNA ↗</a>
+
+    <div class="book-downloads" data-release-assets aria-live="polite">
+      <p class="empty-note">Loading the latest PDF editions…</p>
     </div>
-  </section>
+
+    <div class="book-links">
+      <a href={sourceUrl} target="_blank" rel="noreferrer">LaTeX source ↗</a>
+      <a href={releaseUrl} target="_blank" rel="noreferrer">Latest release ↗</a>
+    </div>
+  </article>
 </BaseLayout>
+
+<script>
+  const downloadContainer = document.querySelector('[data-release-assets]');
+  const releaseDate = document.querySelector('[data-release-date]');
+  const releaseApi = 'https://api.github.com/repos/papyrxis/papers/releases/tags/latest-pre-release';
+  const releasePage = 'https://github.com/papyrxis/papers/releases/tag/latest-pre-release';
+  const assetPrefix = '01-data-and-the-physical-world-from-meaning-to-realization--';
+
+  async function loadLatestEditions() {
+    if (!downloadContainer) return;
+
+    try {
+      const response = await fetch(releaseApi, {
+        headers: { Accept: 'application/vnd.github+json' }
+      });
+      if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+
+      const release = await response.json();
+      const assets = (release.assets || [])
+        .filter((asset) =>
+          asset.name.startsWith(assetPrefix) &&
+          asset.name.toLowerCase().endsWith('.pdf') &&
+          (asset.name.includes('--en--') || asset.name.includes('--fa--'))
+        )
+        .sort((a, b) => a.name.localeCompare(b.name));
+
+      if (releaseDate && release.published_at) {
+        const date = new Intl.DateTimeFormat('en', {
+          dateStyle: 'medium',
+          timeZone: 'UTC'
+        }).format(new Date(release.published_at));
+        releaseDate.textContent = `Latest update ${date}`;
+      }
+
+      downloadContainer.replaceChildren();
+
+      if (!assets.length) {
+        const message = document.createElement('p');
+        message.className = 'empty-note';
+        message.textContent = 'No matching PDF editions were found in the latest release.';
+        downloadContainer.append(message);
+        return;
+      }
+
+      for (const asset of assets) {
+        const label = asset.name.includes('--en--') ? 'English PDF' : 'Persian PDF';
+        const link = document.createElement('a');
+        const name = document.createElement('span');
+        const size = document.createElement('small');
+
+        link.className = 'book-download';
+        link.href = asset.browser_download_url;
+        link.target = '_blank';
+        link.rel = 'noreferrer';
+        name.textContent = label;
+        size.textContent = `${(asset.size / 1024 / 1024).toFixed(1)} MB ↓`;
+        link.append(name, size);
+        downloadContainer.append(link);
+      }
+    } catch {
+      downloadContainer.replaceChildren();
+      const message = document.createElement('p');
+      const link = document.createElement('a');
+      message.className = 'empty-note';
+      message.append(document.createTextNode('Could not load the latest PDF links. Open the '));
+      link.href = releasePage;
+      link.target = '_blank';
+      link.rel = 'noreferrer';
+      link.textContent = 'latest release ↗';
+      message.append(link, document.createTextNode('.'));
+      downloadContainer.append(message);
+      if (releaseDate) releaseDate.textContent = 'Release details unavailable';
+    }
+  }
+
+  void loadLatestEditions();
+</script>
