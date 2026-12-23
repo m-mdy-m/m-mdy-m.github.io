@@ -15,12 +15,12 @@ const papers = await getCollection('papers');
         const marker = '/papers/tree/main/papers/';
         const markerIndex = paper.data.repository.indexOf(marker);
         const slug = markerIndex >= 0 ? paper.data.repository.slice(markerIndex + marker.length) : paper.id;
-        return <article class="simple-row">
-          <h2><a href={'/fa/papers/' + slug}><bdi dir="auto">{paper.data.title}</bdi></a></h2>
-          <p dir="auto">{paper.data.abstract}</p>
-          <div class="row-meta"><bdi>{paper.data.status}</bdi> · {paper.data.date ? new Date(paper.data.date).toLocaleDateString('fa-IR') : 'بدون تاریخ'}</div>
-          <div class="row-meta" dir="auto">{paper.data.keywords.join(' · ')}</div>
-          <div class="row-meta"><a href={paper.data.repository} target="_blank" rel="noreferrer">متن و منابع در GitHub ↗</a>{paper.data.pdf && <> · <a href={paper.data.pdf} target="_blank" rel="noreferrer">نسخهٔ PDF ↗</a></>}</div>
+        return <article class="simple-row" dir="ltr">
+          <h2 dir="ltr"><a href={'/fa/papers/' + slug}><bdi dir="ltr">{paper.data.title}</bdi></a></h2>
+          <p dir="ltr">{paper.data.abstract}</p>
+          <div class="row-meta" dir="ltr"><bdi>{paper.data.status}</bdi> · {paper.data.date ? new Date(paper.data.date).toLocaleDateString('fa-IR') : 'بدون تاریخ'}</div>
+          <div class="row-meta" dir="ltr">{paper.data.keywords.join(' · ')}</div>
+          <div class="row-meta" dir="rtl"><a href={paper.data.repository} target="_blank" rel="noreferrer">متن و منابع در GitHub ↗</a>{paper.data.pdf && <> · <a href={paper.data.pdf} target="_blank" rel="noreferrer">نسخهٔ PDF ↗</a></>}</div>
         </article>;
       })}
     </div>
