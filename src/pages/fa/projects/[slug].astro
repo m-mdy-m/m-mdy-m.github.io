@@ -12,23 +12,23 @@ const formatStat = (value: number | null) => value === null ? '—' : value.toLo
 <BaseLayout title={project.name} description={project.description}>
   <a class="back-link" href="/fa/projects">← بازگشت به فهرست پروژه‌ها</a>
   <header class="page-header">
-    <p class="page-eyebrow">مخزن GitHub · <span dir="ltr">{project.fullName}</span></p>
+    <p class="page-eyebrow">ریپازیتوری GitHub · <span dir="ltr">{project.fullName}</span></p>
     <h1>{project.name}</h1>
     <p dir="auto">{project.description}</p>
   </header>
   <div class="project-meta-line">
     {project.language && <span><bdi>{project.language}</bdi></span>}
     <span>{formatStat(project.stars)} ستاره</span>
-    <span>{formatStat(project.forks)} انشعاب</span>
+    <span>{formatStat(project.forks)} فورک</span>
     <span><bdi>{project.status}</bdi></span>
     <span><bdi>{project.role}</bdi></span>
     {project.archived && <span>بایگانی‌شده</span>}
   </div>
   {project.tags.length > 0 && <div class="home-links">{project.tags.map((tag) => <span><bdi>{tag}</bdi></span>)}</div>}
   <article class="article-content">
-    <p>این صفحه مشخصات همان مخزن را از GitHub نشان می‌دهد. برای راهنمای نصب، نمونه‌کدها، جزئیات فنی و آخرین تغییرات، مستندات خود پروژه را ببین.</p>
-    { !project.apiAvailable && <p class="translation-note">اطلاعات زندهٔ GitHub موقتاً در دسترس نبود؛ تعداد ستاره‌ها و انشعاب‌ها عمداً نمایش داده نشده‌اند.</p> }
-    <p><a href={repositoryUrl} target="_blank" rel="noreferrer">باز کردن مخزن و مستندات در GitHub ↗</a></p>
+    <p>این صفحه مشخصات همان ریپازیتوری را از GitHub نشان می‌دهد. برای راهنمای نصب، نمونه‌کدها، جزئیات فنی و آخرین تغییرات، مستندات خود پروژه را ببین.</p>
+    { !project.apiAvailable && <p class="translation-note">اطلاعات زندهٔ GitHub موقتاً در دسترس نبود؛ تعداد ستاره‌ها و فورک‌ها عمداً نمایش داده نشده‌اند.</p> }
+    <p><a href={repositoryUrl} target="_blank" rel="noreferrer">باز کردن ریپازیتوری و مستندات در GitHub ↗</a></p>
   </article>
   <div class="home-links"><a href="/fa/projects">بازگشت به همهٔ پروژه‌ها</a></div>
 </BaseLayout>
