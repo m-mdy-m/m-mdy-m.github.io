@@ -8,9 +8,9 @@ export interface ProjectMetadata {
 }
 
 /**
- * Optional presentation metadata for repositories that need a curated title,
- * description, or role. Repository discovery itself is always live from
- * GitHub; this map never controls visibility or repository membership.
+ * Curated metadata for featured repositories. GitHub remains the source of
+ * truth during normal builds; this list is also the small, explicit fallback
+ * used when the GitHub API is temporarily unavailable.
  */
 export const projectMetadata: Record<string, ProjectMetadata> = {
   'glandjs/gland': {
@@ -120,5 +120,37 @@ export const projectMetadata: Record<string, ProjectMetadata> = {
     tags: ['Caching', 'npm', 'Library'],
     status: 'Maintained',
     role: 'Organization repository',
+  },
+  'papyrxis/Arliz': {
+    slug: 'arliz',
+    name: 'ARLIZ',
+    description: 'A book about arrays.',
+    tags: ['Book', 'Arrays', 'Computer science'],
+    status: 'In development',
+    role: 'Author',
+  },
+  'papyrxis/papers': {
+    slug: 'papyrxis-papers',
+    name: 'Papyrxis Papers',
+    description: 'A structured LaTeX repository for writing, building, and releasing research papers.',
+    tags: ['LaTeX', 'Research', 'Publishing'],
+    status: 'Maintained',
+    role: 'Maintainer',
+  },
+  'papyrxis/mathesis': {
+    slug: 'mathesis',
+    name: 'MATHESIS',
+    description: 'An open and ongoing exploration of mathematics.',
+    tags: ['Mathematics', 'Book', 'Research'],
+    status: 'In development',
+    role: 'Author',
+  },
+  'papyrxis/workspace': {
+    slug: 'papyrxis-workspace',
+    name: 'Papyrxis Workspace',
+    description: 'A tool for managing LaTeX document projects with the Papyrxis workspace system.',
+    tags: ['LaTeX', 'Tooling', 'Python'],
+    status: 'Maintained',
+    role: 'Maintainer',
   },
 };
