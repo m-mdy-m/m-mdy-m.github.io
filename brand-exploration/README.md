@@ -1,6 +1,6 @@
 # Genix — brand identity exploration
 
-This folder contains the isolated brand exploration handoff. The full editable package is delivered as four base64 text parts because the GitHub file API accepts text content only.
+This folder contains the isolated brand exploration handoff. The full editable package is delivered as eight base64 text parts because the GitHub file API accepts text content only.
 
 ## Restore the complete package
 
