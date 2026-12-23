@@ -1,0 +1,21 @@
+---
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const papers = await getCollection('papers');
+  return papers.map((paper) => {
+    const marker = '/papers/tree/main/papers/';
+    const markerIndex = paper.data.repository.indexOf(marker);
+    const slug = markerIndex >= 0 ? paper.data.repository.slice(markerIndex + marker.length) : paper.id;
+    return { params: { slug }, props: { paper } };
+  });
+}
+const { paper } = Astro.props;
+const { Content } = await render(paper);
+---
+<ArticleLayout title={paper.data.title} description={paper.data.abstract} backLink="/fa/papers" backText="همه مقاله‌ها">
+<header class="page-header"><p class="page-eyebrow">مقاله پژوهشی · {paper.data.date ?? 'بدون تاریخ'}</p><h1>{paper.data.title}</h1><p>{paper.data.abstract}</p></header>
+<div class="project-meta-line"><span>{paper.data.style === 'academic' ? 'آکادمیک' : 'شخصی'}</span><span>{paper.data.status === 'published' ? 'منتشرشده' : 'پیش‌نویس'}</span>{paper.data.keywords.map(k=><span>{k}</span>)}</div>
+<article class="article-content"><p class="translation-note">متن کامل این مقاله در زبان اصلی نگارش آن نمایش داده می‌شود تا دقت علمی و ارجاع‌پذیری آن حفظ شود.</p><Content /></article>
+<div class="home-links"><a href={paper.data.repository} target="_blank" rel="noreferrer">منبع در GitHub ↗</a>{paper.data.pdf&&<a href={paper.data.pdf} target="_blank" rel="noreferrer">PDF ↗</a>}</div>
+</ArticleLayout>
