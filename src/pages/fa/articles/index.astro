@@ -13,15 +13,15 @@ const formatDate = (value: string) => new Intl.DateTimeFormat('fa-IR', { dateSty
   <section class="content-section">
     {articles.length ? <div class="article-list">
       {articles.map((article) => (
-        <article class="article-item">
+        <article class="article-item" dir="ltr">
           <div class="article-meta">
-            <span>{article.platform === 'devto' ? 'DEV' : article.platform === 'medium' ? 'Medium' : 'وب‌سایت'}</span>
-            <span>{formatDate(article.publishedAt)}</span>
-            <span>{article.readingTime.toLocaleString('fa-IR')} دقیقه مطالعه</span>
+            <span dir="auto">{article.platform === 'devto' ? 'DEV' : article.platform === 'medium' ? 'Medium' : 'وب‌سایت'}</span>
+            <span dir="rtl">{formatDate(article.publishedAt)}</span>
+            <span dir="rtl">{article.readingTime.toLocaleString('fa-IR')} دقیقه مطالعه</span>
           </div>
-          <h2><a href={article.url} target="_blank" rel="noreferrer"><bdi dir="auto">{article.title}</bdi> ↗</a></h2>
-          {article.description && <p dir="auto">{article.description}</p>}
-          {article.tags.length > 0 && <div class="row-meta" dir="auto">{article.tags.join(' · ')}</div>}
+          <h2><a href={article.url} target="_blank" rel="noreferrer"><bdi dir="ltr">{article.title}</bdi> ↗</a></h2>
+          {article.description && <p dir="ltr">{article.description}</p>}
+          {article.tags.length > 0 && <div class="row-meta" dir="ltr">{article.tags.join(' · ')}</div>}
         </article>
       ))}
     </div> : <p class="empty-note">در حال حاضر دریافت فهرست نوشته‌ها ممکن نیست. می‌توانی مستقیم به <a href="https://dev.to/m__mdy__m">DEV</a> یا <a href="https://medium.com/@m-mdy-m">Medium</a> سر بزنی.</p>}
