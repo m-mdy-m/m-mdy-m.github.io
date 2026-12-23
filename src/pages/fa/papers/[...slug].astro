@@ -13,59 +13,21 @@ export async function getStaticPaths() {
 }
 const { paper } = Astro.props;
 const { Content } = await render(paper);
-const isNatureOfData = paper.id.includes('function-theoretic-definition-of-data');
-const title = isNatureOfData ? 'ماهیت داده' : paper.data.title;
-const abstract = isNatureOfData
-  ? 'این نوشته می‌پرسد چه ویژگی‌هایی باعث می‌شوند داده برای ماشین قابل آدرس‌دهی، مقایسه و پردازش باشد. بحث از معنای واژهٔ داده آغاز می‌شود، به تعریفی صوری می‌رسد و در پایان، داده را از بازنماییِ وابسته به قرارداد جدا می‌کند.'
-  : paper.data.abstract;
-const keywords = isNatureOfData
-  ? ['داده', 'بازنمایی', 'تفسیر', 'تعریف صوری', 'داده، اطلاعات و دانش', 'ایمنی نوع', 'تغییر ساختار داده', 'سریال‌سازی']
-  : paper.data.keywords;
 ---
-<ArticleLayout title={title} description={abstract} backLink="/fa/papers" backText="بازگشت به مقاله‌ها">
+<ArticleLayout title={paper.data.title} description={paper.data.abstract} backLink="/fa/papers" backText="بازگشت به مقاله‌ها">
   <header class="page-header">
     <p class="page-eyebrow">مقالهٔ پژوهشی · {paper.data.date ? new Date(paper.data.date).toLocaleDateString('fa-IR') : 'بدون تاریخ'}</p>
-    <h1>{title}</h1>
-    <p>{abstract}</p>
+    <h1><bdi dir="auto">{paper.data.title}</bdi></h1>
+    <p dir="auto">{paper.data.abstract}</p>
   </header>
-  <div class="project-meta-line">
-    <span>{paper.data.style === 'academic' ? 'پژوهشی' : 'جستار شخصی'}</span>
-    <span>{paper.data.status === 'published' ? 'منتشرشده' : 'پیش‌نویس'}</span>
-    {keywords.map((keyword) => <span>{keyword}</span>)}
+  <div class="project-meta-line" dir="auto">
+    <span>{paper.data.style}</span>
+    <span>{paper.data.status}</span>
+    {paper.data.keywords.map((keyword) => <span>{keyword}</span>)}
   </div>
   <article class="article-content">
-    {isNatureOfData ? (
-      <>
-        <p>وقتی از «داده» حرف می‌زنیم، معمولاً آن را معادل اطلاعات خام یا واقعیت‌های ثبت‌شده می‌گیریم. اما برای ساخت نرم‌افزار و سامانه‌های محاسباتی، این توضیح کافی نیست. باید بدانیم داده چه ساختاری دارد، چطور به بخش‌هایش ارجاع می‌دهیم، چه زمانی دو داده را برابر می‌دانیم و ماشین دقیقاً چه چیزی را پردازش می‌کند.</p>
-
-        <h2>سه پرسش اصلی</h2>
-        <ol>
-          <li><strong>داده یعنی چه؟</strong> واژهٔ لاتین <em>datum</em> به معنای «چیزی که داده شده» است. این ریشه به‌تنهایی تعریف فنی کاملی به دست نمی‌دهد، اما نشان می‌دهد مفهوم داده از ثبت و ارائهٔ چیزی برای بررسی می‌آید.</li>
-          <li><strong>چطور می‌توان داده را دقیق تعریف کرد؟</strong> می‌توان داده را تابعی از یک مجموعهٔ شاخص‌ها به یک مجموعهٔ مقادیر در نظر گرفت: <code>D: I → V</code>. به هر شاخص در <code>I</code> دقیقاً یک مقدار از <code>V</code> نسبت داده می‌شود. در این نگاه، توالی‌ها، تاپل‌ها و چندمجموعه‌ها نمونه‌هایی با ساختارهای خاص‌اند، نه مفاهیمی بی‌ارتباط با یکدیگر.</li>
-          <li><strong>داده چه زمانی معنا پیدا می‌کند؟</strong> داده به‌خودی‌خود لزوماً برای انسان معنادار نیست. تفسیر، زمینه و دانشی که آن را به کار می‌گیرد، تعیین می‌کنند از یک مقدار ثبت‌شده چه برداشتی می‌شود.</li>
-        </ol>
-
-        <h2>از تعریف تا مسئله‌های واقعی نرم‌افزار</h2>
-        <p>این تعریف صرفاً بازی با نمادها نیست. وقتی ساختار مورد انتظار یک داده به‌مرور تغییر می‌کند، با مسئلهٔ <em>schema drift</em> روبه‌رو می‌شویم. وقتی مقداری با نوع نادرست تفسیر می‌شود، خطای نوع رخ می‌دهد. مقایسهٔ نادرست می‌تواند دو مقدار متفاوت را برابر نشان دهد و سریال‌سازی مبهم ممکن است هنگام ذخیره یا انتقال، ساختار داده را از بین ببرد.</p>
-
-        <h2>داده با بازنمایی‌اش یکی نیست</h2>
-        <p>یک نکتهٔ مهم این است که خودِ داده را نباید با قالبی که آن را نمایش می‌دهد یکی دانست. ممکن است یک داده در قالب متن، بایت، جدول یا ساختاری دیگر بازنمایی شود. هر قالب مجموعه‌ای از قراردادها و محدودیت‌ها دارد؛ تغییر قالب لزوماً به معنای تغییر خود داده نیست، همان‌طور که انتخاب یک قالب خاص، آن را به تنها شکل ممکنِ وجود داده تبدیل نمی‌کند.</p>
-
-        <h2>ساختار مقاله</h2>
-        <ul>
-          <li>مقدمه و بررسی مفهوم داده</li>
-          <li>تعریف صوری داده و ویژگی‌های آن</li>
-          <li>رابطهٔ داده، اطلاعات و دانش</li>
-          <li>پیامدهای تعریف برای طراحی و پیاده‌سازی نرم‌افزار</li>
-        </ul>
-        <p>متن کامل، منابع و ساختار مقاله در مخزن <a href="https://github.com/papyrxis/papers/tree/main/papers/01-the-nature-of-data" target="_blank" rel="noreferrer">Papyrxis</a> نگهداری می‌شوند.</p>
-      </>
-    ) : (
-      <>
-        <p class="translation-note">برای این مقاله هنوز نسخهٔ فارسیِ کامل در سایت ثبت نشده است؛ متن اصلی در ادامه آمده تا محتوای پژوهش حذف یا ناقص نشود.</p>
-        <Content />
-      </>
-    )}
+    <p class="translation-note">متن کامل مقاله به زبان اصلی نگارش آن نمایش داده می‌شود. در این بخش فقط عنوان‌های صفحه و ابزارهای پیمایش فارسی شده‌اند.</p>
+    <Content />
   </article>
   <div class="home-links">
     <a href={paper.data.repository} target="_blank" rel="noreferrer">متن و منابع در GitHub ↗</a>
