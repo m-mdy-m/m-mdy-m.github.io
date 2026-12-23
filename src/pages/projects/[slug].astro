@@ -23,9 +23,9 @@ export async function getStaticPaths() {
         return ['https:', 'http:', 'mailto:'].includes(resolved.protocol) ? resolved.href : '#';
       } catch { return '#'; }
     };
-    renderer.html = ({text}) => text.replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    renderer.link = ({href, title, text}) => `<a href="${safeHref(href)}"${title ? ` title="${title.replace(/"/g, '&quot;')}"` : ''} target="_blank" rel="noopener noreferrer">${text}</a>`;
-    renderer.image = ({href, title, text}) => `<img src="${safeHref(href)}" alt="${text}"${title ? ` title="${title.replace(/"/g, '&quot;')}"` : ''} loading="lazy">`;
+    renderer.html = (token) => { const raw = typeof token === 'string' ? token : (token.text ?? token.raw ?? ''); return raw.replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+    renderer.link = (token) => { const href = safeHref(token.href ?? ''); const title = token.title ? ` title="${token.title.replace(/"/g, '&quot;')}"` : ''; return `<a href="${href}"${title} target="_blank" rel="noopener noreferrer">${token.text ?? ''}</a>`; };
+    renderer.image = (token) => { const title = token.title ? ` title="${token.title.replace(/"/g, '&quot;')}"` : ''; return `<img src="${safeHref(token.href ?? '')}" alt="${token.text ?? ''}"${title} loading="lazy">`; };
     const html = marked.parse(readme, {renderer, gfm:true, breaks:false});
     return {params:{slug:project.slug},props:{project,readmeHtml:html}};
   }));
