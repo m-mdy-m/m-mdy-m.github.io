@@ -915,3 +915,23 @@ a:hover { color: var(--text); }
   .home-copy, .home-portrait { animation: none !important; }
   .home-portrait::before, .portrait-card, .portrait-image img, .portrait-image::after { transition: none !important; }
 }
+
+
+/* Persian locale: retain the existing visual system while adapting type and direction. */
+html[lang="fa"] body { font-family: "Vazirmatn", Tahoma, sans-serif; letter-spacing: 0; }
+html[lang="fa"] :is(h1,h2,h3,h4,p,li,a,button,summary,figcaption,label) { letter-spacing: 0; }
+html[lang="fa"] .site-header, html[lang="fa"] .site-nav { direction: rtl; }
+.header-tools { display: flex; align-items: center; gap: 16px; }
+html[lang="fa"] .header-tools { direction: rtl; }
+.language-switch { display:inline-flex; min-width:34px; min-height:30px; align-items:center; justify-content:center; padding:0 8px; border:1px solid var(--line-soft); border-radius:5px; color:var(--text); font:10px/1 var(--mono); letter-spacing:.06em; transition:border-color .2s ease,background .2s ease; }
+.language-switch:hover { border-color:var(--line); background:rgba(255,255,255,.045); }
+html[lang="fa"] .language-switch { font-family:"Vazirmatn",sans-serif; }
+html[lang="fa"] .page-eyebrow, html[lang="fa"] .eyebrow, html[lang="fa"] .portrait-caption-meta, html[lang="fa"] .repo-browser-label, html[lang="fa"] .repo-full-name, html[lang="fa"] .row-meta { letter-spacing:0; }
+html[lang="fa"] .home-intro, html[lang="fa"] .repo-row, html[lang="fa"] .repo-summary, html[lang="fa"] .repo-stats, html[lang="fa"] .repo-panel-heading, html[lang="fa"] .repo-group-header, html[lang="fa"] .repo-group-panel, html[lang="fa"] .book-meta, html[lang="fa"] .book-links, html[lang="fa"] .book-downloads, html[lang="fa"] .project-meta-line { direction:rtl; }
+html[lang="fa"] .home-copy, html[lang="fa"] .article-content, html[lang="fa"] .page-header, html[lang="fa"] .content-section, html[lang="fa"] .book-feature, html[lang="fa"] .simple-list, html[lang="fa"] .simple-row { text-align:right; }
+html[lang="fa"] .home-actions, html[lang="fa"] .home-links, html[lang="fa"] .site-footer { direction:rtl; }
+html[lang="fa"] .home-portrait { justify-self:start; }
+html[lang="fa"] .home-portrait figcaption { direction:rtl; }
+html[lang="fa"] .portrait-caption-meta { text-align:left; }
+html[lang="fa"] .site-footer a { direction:ltr; unicode-bidi:isolate; }
+@media (max-width:760px) { .header-tools { gap:9px; } html[lang="fa"] .site-header { flex-wrap:wrap; } }
