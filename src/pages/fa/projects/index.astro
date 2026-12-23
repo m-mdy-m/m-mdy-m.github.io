@@ -37,7 +37,7 @@ const fmtStat = (n: number | null) => n === null ? '—' : fmt(n);
             <span class="repo-group-indicator" aria-hidden="true">+</span>
           </summary>
           <div class="repo-group-panel" dir="ltr">
-            <div class="repo-panel-heading">
+            <div class="repo-panel-heading" dir="ltr">
               <div>
                 <p class="page-eyebrow" dir="rtl">{group.kind === 'personal' ? 'ریپازیتوری‌های حساب شخصی' : 'ریپازیتوری‌های سازمانی'}</p>
                 <h2 dir={group.kind === 'personal' ? 'rtl' : 'ltr'}>{group.kind === 'personal' ? 'مهدی ممشلی' : group.account}</h2>
@@ -55,7 +55,7 @@ const fmtStat = (n: number | null) => n === null ? '—' : fmt(n);
                     <p class="repo-description" dir="auto">{project.description}</p>
                     <span class="repo-full-name" dir="ltr">{project.fullName}</span>
                   </div>
-                  <div class="repo-stats" aria-label="آمار ریپازیتوری">
+                  <div class="repo-stats" dir="ltr" aria-label="آمار ریپازیتوری">
                     <span><strong>{fmtStat(project.stars)}</strong><small dir="rtl">ستاره</small></span>
                     <span><strong>{fmtStat(project.forks)}</strong><small dir="rtl">فورک</small></span>
                     <span class="repo-language"><bdi>{project.language ?? '—'}</bdi></span>
