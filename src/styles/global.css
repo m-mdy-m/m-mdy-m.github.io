@@ -689,13 +689,13 @@ a:hover { color: var(--text); }
 }
 
 
-/* Small animated bubble portrait on the homepage */
+/* Compact rectangular portrait with a soft entrance, float and hover */
 .home-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 116px;
+  grid-template-columns: minmax(0, 1fr) 202px;
   align-items: center;
-  gap: clamp(26px, 5.5vw, 68px);
-  max-width: 860px;
+  gap: clamp(32px, 6vw, 72px);
+  max-width: 900px;
   padding-top: clamp(66px, 10vh, 105px);
 }
 .home-copy {
@@ -707,131 +707,83 @@ a:hover { color: var(--text); }
   to { opacity: 1; transform: translateY(0); }
 }
 .home-portrait {
-  width: 116px;
+  width: 202px;
   margin: 0;
   justify-self: end;
-  animation: portrait-bubble-arrive .82s .12s cubic-bezier(.2,.7,.25,1) both,
-             portrait-bubble-float 5.6s 1s ease-in-out infinite;
+  animation: portrait-arrive .72s .1s cubic-bezier(.2,.7,.25,1) both,
+             portrait-float 6s .9s ease-in-out infinite;
   transform-origin: center;
 }
-@keyframes portrait-bubble-arrive {
-  0% { opacity: 0; transform: scale(.28) rotate(-20deg); filter: blur(5px); }
-  70% { opacity: 1; transform: scale(1.08) rotate(4deg); filter: blur(0); }
-  100% { opacity: 1; transform: scale(1) rotate(0); filter: blur(0); }
+@keyframes portrait-arrive {
+  from { opacity: 0; transform: translateY(12px) scale(.94); filter: blur(3px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 }
-@keyframes portrait-bubble-float {
+@keyframes portrait-float {
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -5px; }
 }
-.portrait-bubble {
-  position: relative;
-  isolation: isolate;
-  width: 108px;
-  aspect-ratio: 1;
-  margin: 0 auto;
-  padding: 4px;
+.portrait-card {
+  width: 100%;
+  padding: 6px;
   overflow: hidden;
-  border: 1px solid rgba(242,244,247,.3);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 27% 18%, rgba(255,255,255,.2), transparent 34%),
-    linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.025));
-  box-shadow:
-    0 12px 34px rgba(0,0,0,.32),
-    inset 0 1px 5px rgba(255,255,255,.16),
-    0 0 0 1px rgba(255,255,255,.035);
-  transition:
-    transform .42s cubic-bezier(.2,.75,.25,1),
-    border-radius .55s cubic-bezier(.2,.75,.25,1),
-    border-color .3s ease,
-    box-shadow .4s ease;
+  border: 1px solid rgba(242,244,247,.2);
+  border-radius: 9px;
+  background: linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.018));
+  box-shadow: 0 14px 38px rgba(0,0,0,.3), inset 0 1px 3px rgba(255,255,255,.08);
+  transition: transform .35s cubic-bezier(.2,.75,.25,1), border-color .3s ease, box-shadow .35s ease;
 }
-@keyframes bubble-ring-breathe {
-  0%, 100% { opacity: .62; }
-  50% { opacity: .95; }
+.portrait-image {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 5px;
+  background: #191b1f;
 }
-.portrait-bubble::before {
-  position: absolute;
-  z-index: 2;
-  inset: 3px;
-  content: "";
-  border: 1px solid rgba(255,255,255,.2);
-  border-radius: inherit;
-  pointer-events: none;
-  transition: inset .45s ease, border-color .35s ease, opacity .35s ease;
-  animation: bubble-ring-breathe 4.8s ease-in-out infinite;
-}
-.portrait-bubble::after {
-  position: absolute;
-  z-index: 2;
-  top: 8%;
-  left: 15%;
-  width: 36%;
-  height: 22%;
-  content: "";
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(255,255,255,.28), rgba(255,255,255,0) 72%);
-  filter: blur(2px);
-  opacity: .8;
-  pointer-events: none;
-  transform: rotate(-28deg);
-  transition: opacity .35s ease, transform .45s ease;
-}
-.portrait-bubble img {
+.portrait-image img {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: inherit;
   object-fit: cover;
-  object-position: center 43%;
-  filter: grayscale(.18) saturate(.78) contrast(1.04) brightness(.94);
-  transition:
-    filter .4s ease,
-    transform .55s cubic-bezier(.2,.75,.25,1),
-    border-radius .55s cubic-bezier(.2,.75,.25,1);
+  object-position: center;
+  filter: saturate(.88) contrast(1.02) brightness(.96);
+  transition: filter .35s ease, transform .5s cubic-bezier(.2,.75,.25,1);
 }
 .home-portrait:hover { animation-play-state: paused; }
-.home-portrait:hover .portrait-bubble {
-  transform: translateY(-4px) scale(1.1) rotate(-3deg);
-  border-radius: 44% 56% 51% 49% / 50% 44% 56% 50%;
-  border-color: rgba(255,255,255,.62);
-  box-shadow:
-    0 19px 44px rgba(0,0,0,.4),
-    inset 0 1px 7px rgba(255,255,255,.22),
-    0 0 0 7px rgba(255,255,255,.035),
-    0 0 28px rgba(255,255,255,.09);
-  animation-play-state: paused;
+.home-portrait:hover .portrait-card {
+  transform: translateY(-4px) scale(1.025) rotate(-.6deg);
+  border-color: rgba(242,244,247,.48);
+  box-shadow: 0 22px 48px rgba(0,0,0,.4), 0 0 24px rgba(255,255,255,.055);
 }
-.home-portrait:hover .portrait-bubble::before {
-  inset: 6px;
-  border-color: rgba(255,255,255,.42);
+.home-portrait:hover .portrait-image img {
+  filter: saturate(1.02) contrast(1.04) brightness(1.02);
+  transform: scale(1.045);
 }
-.home-portrait:hover .portrait-bubble::after {
-  opacity: 1;
-  transform: translate(7px, 3px) rotate(-20deg) scale(1.25);
+.home-portrait figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 3px 0;
 }
-.home-portrait:hover .portrait-bubble img {
-  filter: grayscale(0) saturate(1) contrast(1.04) brightness(1.03);
-  transform: scale(1.12);
+.portrait-caption-title { color: #dce0e5; font-size: 10px; }
+.portrait-caption-meta {
+  color: #7f8792;
+  font: 8px/1.4 var(--mono);
+  letter-spacing: .06em;
+  text-align: right;
 }
 @media (max-width: 560px) {
   .home-intro {
-    grid-template-columns: minmax(0, 1fr) 82px;
-    align-items: start;
-    gap: 13px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
     padding-top: 58px;
   }
   .home-portrait {
-    width: 82px;
-    margin-top: 8px;
-  }
-  .portrait-bubble {
-    width: 78px;
-    padding: 3px;
+    width: min(100%, 210px);
+    justify-self: start;
+    margin-top: 27px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-copy, .home-portrait, .portrait-bubble, .portrait-bubble::before { animation: none !important; }
-  .portrait-bubble, .portrait-bubble::before, .portrait-bubble::after,
-  .portrait-bubble img { transition: none !important; }
+  .home-copy, .home-portrait { animation: none !important; }
+  .portrait-card, .portrait-image img { transition: none !important; }
 }
