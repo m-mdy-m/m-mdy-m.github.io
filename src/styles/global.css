@@ -939,3 +939,24 @@ html[lang="fa"] .site-footer a { direction:ltr; unicode-bidi:isolate; }
 html[lang="fa"] .translation-note { padding:12px 14px; border-inline-start:2px solid var(--line); color:var(--muted); font-size:.9em; }
 html[lang="fa"] .article-content :is(pre,code) { direction:ltr; text-align:left; }
 html[lang="fa"] .article-content pre { overflow-x:auto; }
+
+
+/* Persian pages: explicit LTR islands must override locale-wide RTL rules. */
+html[lang="fa"] .repo-group-panel[dir="ltr"],
+html[lang="fa"] .repo-row[dir="ltr"],
+html[lang="fa"] .repo-panel-heading[dir="ltr"],
+html[lang="fa"] .repo-stats[dir="ltr"],
+html[lang="fa"] .project-meta-line[dir="ltr"],
+html[lang="fa"] .simple-row[dir="ltr"],
+html[lang="fa"] .article-item[dir="ltr"],
+html[lang="fa"] .article-content[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+}
+html[lang="fa"] .repo-row[dir="ltr"] .repo-language { text-align: left; }
+html[lang="fa"] .simple-row[dir="ltr"] .row-meta[dir="ltr"],
+html[lang="fa"] .article-item[dir="ltr"] .article-meta {
+  direction: ltr;
+  text-align: left;
+}
+html[lang="fa"] .article-item[dir="ltr"] .article-meta { justify-content: flex-start; }
