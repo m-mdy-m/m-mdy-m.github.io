@@ -745,11 +745,10 @@ a:hover { color: var(--text); }
     border-radius .55s cubic-bezier(.2,.75,.25,1),
     border-color .3s ease,
     box-shadow .4s ease;
-  animation: bubble-shape 7s ease-in-out infinite;
 }
-@keyframes bubble-shape {
-  0%, 100% { border-radius: 48% 52% 50% 50% / 50% 46% 54% 50%; }
-  50% { border-radius: 53% 47% 48% 52% / 46% 53% 47% 54%; }
+@keyframes bubble-ring-breathe {
+  0%, 100% { inset: 3px; opacity: .68; }
+  50% { inset: 1px; opacity: 1; }
 }
 .portrait-bubble::before {
   position: absolute;
@@ -760,6 +759,7 @@ a:hover { color: var(--text); }
   border-radius: inherit;
   pointer-events: none;
   transition: inset .45s ease, border-color .35s ease, opacity .35s ease;
+  animation: bubble-ring-breathe 4.8s ease-in-out infinite;
 }
 .portrait-bubble::after {
   position: absolute;
