@@ -24,3 +24,5 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      - name: Verify generated GitHub statistics
+        run: node scripts/verify-github-stats.mjs
