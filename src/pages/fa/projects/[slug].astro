@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@layouts/Layout.astro';
+import { getPortfolioGroups } from '../../../utils/github';
+export async function getStaticPaths() {
+  const groups = await getPortfolioGroups();
+  return groups.flatMap((group) => group.repositories.map((project) => ({ params: { slug: project.slug }, props: { project } })));
+}
+const { project } = Astro.props;
+const repositoryUrl = 'https://github.com/' + project.owner + '/' + project.repo;
+---
+<BaseLayout title={project.name} description={project.description}>
+  <header class="page-header">
+    <p class="page-eyebrow">پروژه متن‌باز / {project.fullName}</p>
+    <h1>{project.name}</h1>
+    <p>{project.description}</p>
+  </header>
+  <div class="project-meta-line">
+    <span>{project.language ?? 'زبان اصلی مشخص نشده'}</span>
+    <span>{project.stars.toLocaleString('fa-IR')} ستاره</span>
+    <span>{project.forks.toLocaleString('fa-IR')} انشعاب</span>
+    {project.archived && <span>بایگانی‌شده</span>}
+  </div>
+  <article class="article-content">
+    <p>این صفحه نمای کلی پروژه را به فارسی ارائه می‌کند. مستندات فنی و README مخزن ممکن است به زبان اصلی نگهداری شوند تا اصطلاحات، نمونه‌کدها و دستورالعمل‌های پروژه دقیق باقی بمانند.</p>
+    <p><a href={repositoryUrl} target="_blank" rel="noreferrer">مشاهده مخزن و مستندات در GitHub ↗</a></p>
+  </article>
+  <div class="home-links"><a href="/fa/projects">بازگشت به فهرست پروژه‌ها</a></div>
+</BaseLayout>
