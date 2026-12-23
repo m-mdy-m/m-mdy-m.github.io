@@ -16,7 +16,7 @@ const formatStat = (value: number | null) => value === null ? '—' : value.toLo
     <h1 dir="ltr">{project.name}</h1>
     <p dir="ltr">{project.description}</p>
   </header>
-  <div class="project-meta-line">
+  <div class="project-meta-line" dir="ltr">
     {project.language && <span><bdi>{project.language}</bdi></span>}
     <span>{formatStat(project.stars)} ستاره</span>
     <span>{formatStat(project.forks)} فورک</span>
