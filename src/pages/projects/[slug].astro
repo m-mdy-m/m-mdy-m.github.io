@@ -44,8 +44,9 @@ export async function getStaticPaths() {
 
     const sanitizeReadmeHtml = (raw) => raw
       .replace(/<!--([\s\S]*?)-->/g, '')
-      .replace(/<(script|style|iframe|object|embed|form|input|button|textarea|video|audio|source|svg)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
-      .replace(/<(script|style|iframe|object|embed|form|input|button|textarea|video|audio|source|svg)\b[^>]*\/?\s*>/gi, '')
+      .replace(/<(script|style|iframe|object|embed|form|input|button|textarea|video|audio|source|svg|meta|link|base)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
+      .replace(/\s+(srcset|formaction|action|poster|background|xlink:href)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+      .replace(/<(script|style|iframe|object|embed|form|input|button|textarea|video|audio|source|svg|meta|link|base)\b[^>]*\/?\s*>/gi, '')
       .replace(/\s+on[a-z0-9_-]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
       .replace(/\s+style\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
       .replace(/\s+(href|src)\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/gi, (_match, attribute, _quoted, doubleValue, singleValue, bareValue) => {
