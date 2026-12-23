@@ -12,7 +12,9 @@ const orderedGroups = [...groups].sort((a, b) => {
 const totalRepositories = groups.reduce((total, group) => total + group.repositories.length, 0);
 const personalCount = groups.find((group) => group.kind === 'personal')?.repositories.length ?? 0;
 const organizationCount = groups.filter((group) => group.kind === 'organization').length;
-const formatNumber = (value) => value.toLocaleString('en');
+const usingFallback = groups.some((group) => !group.apiAvailable);
+const formatNumber = (value: number) => value.toLocaleString('en');
+const formatStat = (value: number | null) => value === null ? '—' : formatNumber(value);
 ---
 <BaseLayout title="Projects" description="A live index of public, non-fork repositories across Mahdi Mamashli's personal GitHub account and organizations.">
   <header class="page-header project-index-header">
@@ -26,7 +28,7 @@ const formatNumber = (value) => value.toLocaleString('en');
     </div>
   </header>
 
-  <section class="repo-browser" aria-label="Browse repositories by account">
+  <section class="repo-browser" aria-label="Browse repositories by account" data-repository-source={usingFallback ? 'fallback' : 'github'}>
     <p class="repo-browser-label">Choose an account</p>
     <div class="repo-groups">
       {orderedGroups.map((group) => (
@@ -52,13 +54,13 @@ const formatNumber = (value) => value.toLocaleString('en');
                       <h3>{project.name}</h3>
                       {project.archived && <span class="repo-status">Archived</span>}
                     </div>
-                    <p class="repo-description">{project.description}</p>
-                    <span class="repo-full-name">{project.fullName}</span>
+                    <p class="repo-description" dir="auto">{project.description}</p>
+                    <span class="repo-full-name" dir="ltr">{project.fullName}</span>
                   </div>
                   <div class="repo-stats" aria-label="Repository statistics">
-                    <span><strong>{formatNumber(project.stars)}</strong><small>stars</small></span>
-                    <span><strong>{formatNumber(project.forks)}</strong><small>forks</small></span>
-                    <span class="repo-language">{project.language ?? 'No primary language'}</span>
+                    <span><strong>{formatStat(project.stars)}</strong><small>stars</small></span>
+                    <span><strong>{formatStat(project.forks)}</strong><small>forks</small></span>
+                    <span class="repo-language"><bdi>{project.language ?? '—'}</bdi></span>
                   </div>
                   <span class="repo-open" aria-hidden="true">↗</span>
                 </a>
@@ -69,5 +71,9 @@ const formatNumber = (value) => value.toLocaleString('en');
       ))}
     </div>
   </section>
-  <p class="repo-index-note">Only public repositories are listed. Forks and private repositories are excluded. Archived repositories remain visible and are labelled.</p>
+  <p class="repo-index-note">
+    {usingFallback
+      ? 'GitHub is temporarily rate-limited. This page is using the curated project list; live counts will return when the API is available.'
+      : 'Only public repositories are listed. Forks and private repositories are excluded. Archived repositories remain visible and are labelled.'}
+  </p>
 </BaseLayout>
