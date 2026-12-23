@@ -2,36 +2,24 @@
 import BaseLayout from '@layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 const papers = await getCollection('papers');
-const persianDetails: Record<string, { title: string; abstract: string; keywords: string[] }> = {
-  '01-function-theoretic-definition-of-data': {
-    title: 'ماهیت داده',
-    abstract: 'این مقاله داده، بازنمایی و تفسیر را از سه زاویه بررسی می‌کند: ریشه و معنای واژهٔ داده، تعریف صوری داده به‌صورت تابعی از مجموعهٔ شاخص‌ها به مجموعهٔ مقادیر، و نسبت داده، اطلاعات و دانش. سپس پیامدهای این تعریف را برای تغییر تدریجی ساختار داده، خلط نوع‌ها، برابری و سریال‌سازی بررسی می‌کند و نشان می‌دهد که داده را نباید با شکلِ نمایش آن یکی گرفت.',
-    keywords: ['داده', 'بازنمایی', 'تفسیر', 'تعریف صوری', 'داده، اطلاعات و دانش', 'ایمنی نوع', 'تغییر ساختار داده', 'سریال‌سازی'],
-  },
-};
-const localized = (id: string, field: 'title' | 'abstract' | 'keywords', fallback: string | string[]) =>
-  persianDetails[id]?.[field] ?? fallback;
 ---
-<BaseLayout title="مقاله‌های پژوهشی" description="پژوهش‌ها و جستارهای فنی مهدی مامشلی دربارهٔ داده، بازنمایی و سامانه‌های محاسباتی.">
+<BaseLayout title="مقاله‌های پژوهشی" description="فهرست مقاله‌ها و جستارهای پژوهشی.">
   <header class="page-header">
     <p class="page-eyebrow">پژوهش و جستارهای فنی</p>
     <h1>مقاله‌های پژوهشی</h1>
-    <p>در این بخش نوشته‌هایی را می‌گذارم که مسئله‌ای را با تعریف دقیق‌تر، استدلال و ارجاع دنبال می‌کنند. موضوع‌ها بیشتر حول داده، بازنمایی، اطلاعات و مبانی نرم‌افزار می‌چرخند.</p>
+    <p>فهرست نوشته‌های پژوهشی و فنی. عنوان، چکیده و کلیدواژه‌ها مطابق نسخهٔ اصلی نگه داشته شده‌اند تا دقت علمی و امکان ارجاع حفظ شود.</p>
   </header>
   <section class="content-section">
     <div class="simple-list">
       {papers.map((paper) => {
-        const title = localized(paper.id, 'title', paper.data.title) as string;
-        const abstract = localized(paper.id, 'abstract', paper.data.abstract) as string;
-        const keywords = localized(paper.id, 'keywords', paper.data.keywords) as string[];
         const marker = '/papers/tree/main/papers/';
         const markerIndex = paper.data.repository.indexOf(marker);
         const slug = markerIndex >= 0 ? paper.data.repository.slice(markerIndex + marker.length) : paper.id;
         return <article class="simple-row">
-          <h2><a href={'/fa/papers/' + slug}>{title}</a></h2>
-          <p>{abstract}</p>
-          <div class="row-meta">{paper.data.status === 'published' ? 'منتشرشده' : 'پیش‌نویس'} · {paper.data.date ? new Date(paper.data.date).toLocaleDateString('fa-IR') : 'بدون تاریخ'}</div>
-          <div class="row-meta">{keywords.join(' · ')}</div>
+          <h2><a href={'/fa/papers/' + slug}><bdi dir="auto">{paper.data.title}</bdi></a></h2>
+          <p dir="auto">{paper.data.abstract}</p>
+          <div class="row-meta"><bdi>{paper.data.status}</bdi> · {paper.data.date ? new Date(paper.data.date).toLocaleDateString('fa-IR') : 'بدون تاریخ'}</div>
+          <div class="row-meta" dir="auto">{paper.data.keywords.join(' · ')}</div>
           <div class="row-meta"><a href={paper.data.repository} target="_blank" rel="noreferrer">متن و منابع در GitHub ↗</a>{paper.data.pdf && <> · <a href={paper.data.pdf} target="_blank" rel="noreferrer">نسخهٔ PDF ↗</a></>}</div>
         </article>;
       })}
