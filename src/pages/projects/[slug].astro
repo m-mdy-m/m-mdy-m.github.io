@@ -6,7 +6,6 @@ import {
   githubJson,
   type GitHubRepository,
   type GitHubIssue,
-  type GitHubPullRequest,
   type GitHubBranch,
   type GitHubLanguages,
 } from '../../utils/github';
@@ -23,14 +22,17 @@ export async function getStaticPaths() {
       if (response.ok) readme = await response.text();
     } catch {}
 
-    const [issuesResponse, pulls, branches, languages] = await Promise.all([
-      githubJson<GitHubIssue[]>(`${apiBase}/issues?state=open&per_page=100`),
-      githubJson<GitHubPullRequest[]>(`${apiBase}/pulls?state=open&per_page=100`),
-      githubJson<GitHubBranch[]>(`${apiBase}/branches?per_page=100`),
-      githubJson<GitHubLanguages>(`${apiBase}/languages`),
-    ]);
+    const [activity, branches, languages] = repository
+      ? await Promise.all([
+          githubJson<GitHubIssue[]>(`${apiBase}/issues?state=open&per_page=100`),
+          githubJson<GitHubBranch[]>(`${apiBase}/branches?per_page=100`),
+          githubJson<GitHubLanguages>(`${apiBase}/languages`),
+        ])
+      : [null, null, null];
 
-    const issues = (issuesResponse ?? []).filter((item) => !item.pull_request);
+    const issuesAndPulls = activity ?? [];
+    const issues = issuesAndPulls.filter((item) => !item.pull_request);
+    const pulls = issuesAndPulls.filter((item) => Boolean(item.pull_request));
     const repositoryLanguages = Object.entries(languages ?? {})
       .sort((a, b) => b[1] - a[1])
       .map(([name]) => name);
@@ -104,11 +106,14 @@ export async function getStaticPaths() {
         github: {
           repository,
           issues: issues.slice(0, 5),
-          pulls: (pulls ?? []).slice(0, 5),
+          pulls: pulls.slice(0, 5),
           branches: (branches ?? []).slice(0, 8),
           branchCount: branches?.length ?? null,
           languages: repositoryLanguages.slice(0, 5),
           available: Boolean(repository),
+          issuesAvailable: activity !== null,
+          branchesAvailable: branches !== null,
+          languagesAvailable: languages !== null,
         },
       },
     };
@@ -137,8 +142,8 @@ const formatNumber = (value) =>
     <div class="github-stats">
       <span><strong>{formatNumber(github.repository?.stargazers_count)}</strong><small>Stars</small></span>
       <span><strong>{formatNumber(github.repository?.forks_count)}</strong><small>Forks</small></span>
-      <span><strong>{github.repository?.language ?? 'No primary language'}</strong><small>Primary language</small></span>
-      <span class="github-language-breakdown">{github.languages.length ? github.languages.join(' · ') : 'Language data unavailable'}</span>
+      <span><strong>{github.repository?.language ?? (github.available ? 'No primary language' : 'Unavailable')}</strong><small>Primary language</small></span>
+      <span class="github-language-breakdown">{github.languages.length ? github.languages.join(' · ') : github.languagesAvailable ? 'No language data' : 'Language data unavailable'}</span>
     </div>
 
     <div class="github-activity-grid">
@@ -148,7 +153,7 @@ const formatNumber = (value) =>
           {github.issues.map((issue) => (
             <li><a href={issue.html_url} target="_blank" rel="noreferrer">{issue.title}</a><span class="feed-number">#{issue.number}</span></li>
           ))}
-          {!github.issues.length && <li>{github.available ? 'No open issues.' : 'GitHub data unavailable.'}</li>}
+          {!github.issues.length && <li>{github.issuesAvailable ? 'No open issues.' : 'Issue data unavailable.'}</li>}
         </ul>
       </section>
 
@@ -158,7 +163,7 @@ const formatNumber = (value) =>
           {github.pulls.map((pull) => (
             <li><a href={pull.html_url} target="_blank" rel="noreferrer">{pull.title}</a><span class="feed-number">#{pull.number}</span></li>
           ))}
-          {!github.pulls.length && <li>{github.available ? 'No open pull requests.' : 'GitHub data unavailable.'}</li>}
+          {!github.pulls.length && <li>{github.issuesAvailable ? 'No open pull requests.' : 'Pull request data unavailable.'}</li>}
         </ul>
       </section>
 
@@ -166,9 +171,9 @@ const formatNumber = (value) =>
         <header><h2>Branches</h2><a href={`${repoUrl}/branches`} target="_blank" rel="noreferrer">All branches ↗</a></header>
         <div class="branch-list">
           {github.branches.map((item) => (
-            <a href={`${repoUrl}/tree/${encodeURIComponent(item.name).replaceAll('%2F', '/')}`} target="_blank" rel="noreferrer">{item.name}</a>
+            <a href={`${repoUrl}/tree/${item.name.split('/').map(encodeURIComponent).join('/')}`} target="_blank" rel="noreferrer">{item.name}</a>
           ))}
-          {!github.branches.length && <span>{github.available ? 'No branches available.' : 'GitHub data unavailable.'}</span>}
+          {!github.branches.length && <span>{github.branchesAvailable ? 'No branches available.' : 'Branch data unavailable.'}</span>}
           {github.branchCount !== null && <span class="branch-count">{github.branchCount === 100 ? '100+' : github.branchCount} branches</span>}
         </div>
       </section>
