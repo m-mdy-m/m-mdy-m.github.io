@@ -126,7 +126,7 @@ const repoUrl = project.htmlUrl;
     <span>{project.status}</span>
   </div>
 
-  <section class="github-overview">
+  <section class="github-overview" data-repository-source={project.apiAvailable ? 'github' : 'fallback'}>
     <div class="github-stats">
       <span><strong>{formatNumber(project.stars)}</strong><small>Stars</small></span>
       <span><strong>{formatNumber(project.forks)}</strong><small>Forks</small></span>
