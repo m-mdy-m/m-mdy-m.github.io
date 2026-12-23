@@ -17,16 +17,16 @@ const { Content } = await render(paper);
 <ArticleLayout title={paper.data.title} description={paper.data.abstract} backLink="/fa/papers" backText="بازگشت به مقاله‌ها">
   <header class="page-header">
     <p class="page-eyebrow">مقالهٔ پژوهشی · {paper.data.date ? new Date(paper.data.date).toLocaleDateString('fa-IR') : 'بدون تاریخ'}</p>
-    <h1><bdi dir="auto">{paper.data.title}</bdi></h1>
-    <p dir="auto">{paper.data.abstract}</p>
+    <h1 dir="ltr"><bdi dir="ltr">{paper.data.title}</bdi></h1>
+    <p dir="ltr">{paper.data.abstract}</p>
   </header>
-  <div class="project-meta-line" dir="auto">
+  <div class="project-meta-line" dir="ltr">
     <span>{paper.data.style}</span>
     <span>{paper.data.status}</span>
     {paper.data.keywords.map((keyword) => <span>{keyword}</span>)}
   </div>
-  <article class="article-content">
-    <p class="translation-note">متن کامل مقاله به زبان اصلی نگارش آن نمایش داده می‌شود. در این بخش فقط عنوان‌های صفحه و ابزارهای پیمایش فارسی شده‌اند.</p>
+  <article class="article-content" dir="ltr">
+    <p class="translation-note" dir="rtl">متن کامل مقاله به زبان اصلی نگارش آن نمایش داده می‌شود. در این بخش فقط عنوان‌های صفحه و ابزارهای پیمایش فارسی شده‌اند.</p>
     <Content />
   </article>
   <div class="home-links">
