@@ -1,9 +1,34 @@
 ---
 import BaseLayout from '@layouts/Layout.astro';
 import { getAllArticles } from '../../../services/articles.service';
-const articles=await getAllArticles();
-const formatDate=(v:string)=>new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium'}).format(new Date(v));
+const articles = await getAllArticles();
+const formatDate = (value: string) => new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium' }).format(new Date(value));
 ---
-<BaseLayout title="نوشته‌ها" description="مقاله‌ها و نوشته‌های فنی مهدی مامشلی در DEV و Medium.">
-<header class="page-header"><p class="page-eyebrow">نوشتار / یادداشت‌ها</p><h1>نوشته‌ها</h1><p>مجموعه‌ای از مقاله‌ها و نوشته‌های منتشرشده در DEV و Medium. عنوان و توضیح اصلی نوشته‌ها به زبان انتشار باقی می‌ماند.</p></header>
-<section class="content-section"><div class="simple-list">{articles.map(a=><article class="simple-row"><h2><a href={a.url} target="_blank" rel="noreferrer">{a.title} ↗</a></h2><p>{a.description}</p><div class="row-meta">{a.platform==='devto'?'DEV':a.platform==='medium'?'Medium':'وب‌سایت'} · {formatDate(a.publishedAt)} · {a.readingTime} دقیقه مطالعه</div>{a.tags.length>0&&<div class="row-meta">{a.tags.join(' · ')}</div>}</article>)}</div></section></BaseLayout>
+<BaseLayout title="نوشته‌ها" description="یادداشت‌ها و مقاله‌های مهدی مامشلی دربارهٔ برنامه‌نویسی، نرم‌افزار و علوم کامپیوتر.">
+  <header class="page-header">
+    <p class="page-eyebrow">یادداشت‌ها و مقاله‌ها</p>
+    <h1>نوشته‌ها</h1>
+    <p>اینجا نوشته‌هایی را می‌بینی که در وبلاگ‌ها و نشریه‌های مختلف منتشر کرده‌ام؛ از نکته‌های فنی و تجربه‌های برنامه‌نویسی تا بحث‌های مربوط به معماری نرم‌افزار و مبانی محاسبات.</p>
+    <p>عنوان هر نوشته را مطابق نسخهٔ منتشرشده نگه داشته‌ام تا پیدا کردن و ارجاع دادن به متن اصلی آسان باشد. توضیح صفحه و اطلاعات انتشار فارسی‌اند؛ زبان خود مقاله را می‌توانی در مقصد ببینی.</p>
+  </header>
+  <section class="content-section">
+    {articles.length ? <div class="article-list">
+      {articles.map((article) => (
+        <article class="article-item">
+          <div class="article-meta">
+            <span>{article.platform === 'devto' ? 'DEV' : article.platform === 'medium' ? 'Medium' : 'وب‌سایت'}</span>
+            <span>{formatDate(article.publishedAt)}</span>
+            <span>{article.readingTime.toLocaleString('fa-IR')} دقیقه مطالعه</span>
+          </div>
+          <h2><a href={article.url} target="_blank" rel="noreferrer">{article.title} ↗</a></h2>
+          {article.description && article.description !== article.title && <p>{article.description}</p>}
+          {article.tags.length > 0 && <div class="row-meta">{article.tags.join(' · ')}</div>}
+        </article>
+      ))}
+    </div> : <p class="empty-note">در حال حاضر دریافت فهرست نوشته‌ها ممکن نیست. می‌توانی نوشته‌ها را در <a href="https://dev.to/m__mdy__m">DEV</a> و <a href="https://medium.com/@m-mdy-m">Medium</a> ببینی.</p>}
+  </section>
+  <div class="home-links">
+    <a href="https://dev.to/m__mdy__m" target="_blank" rel="noreferrer">نوشته‌ها در DEV ↗</a>
+    <a href="https://medium.com/@m-mdy-m" target="_blank" rel="noreferrer">نوشته‌ها در Medium ↗</a>
+  </div>
+</BaseLayout>
