@@ -37,9 +37,7 @@ const nav = isFa ? [
   <link rel="alternate" hreflang="en" href={new URL(englishPath, Astro.site)} />
   <link rel="alternate" hreflang="fa" href={new URL(persianPath, Astro.site)} />
   <link rel="alternate" hreflang="x-default" href={new URL(englishPath, Astro.site)} />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  {isFa && <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />}
+  {isFa && <link rel="preload" href="/fonts/Estedad-FD-Variable.woff2" as="font" type="font/woff2" crossorigin />}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 </head>
 <body>
